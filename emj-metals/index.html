@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMJ Metāls — Sheet metal service centre</title>
+<link rel="icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#017CC2;--blue-d:#0167A3;--navy:#002B4B;--navy-d:#001E35;--ink:#0D1F2D;--mut:#5A6B7A;--soft:#F2F6F9;--line:#DFE6EC;--steel:#9FB3C3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=lv] .en,html[lang=en] .lv{display:none!important}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Poppins,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{font:600 13px Poppins;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor}
+.h2{font-size:clamp(30px,3.8vw,48px);line-height:1.1;font-weight:700}
+.lead{color:var(--mut);font-size:18px;max-width:640px;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:14px 26px;border-radius:4px;font:600 15px Poppins;border:0;cursor:pointer;transition:transform .2s,background-color .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.b-blue{background:var(--blue);color:#fff}.b-blue:hover{background:var(--blue-d)}
+.b-ghost{border:1.5px solid rgba(255,255,255,.65);color:#fff}.b-ghost:hover{background:#fff;color:var(--navy)}
+.b-line{border:1.5px solid var(--navy);color:var(--navy)}.b-line:hover{background:var(--navy);color:#fff}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:50}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px}.brand .m{height:40px}.brand .w{height:16px}
+nav{display:flex;gap:26px;font:500 14px Poppins}nav a{position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--blue);transition:width .3s}nav a:hover::after{width:100%}
+.hr{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden}
+.lang button{border:0;background:#fff;font:600 13px Poppins;padding:8px 11px;cursor:pointer;color:var(--mut);min-height:38px}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+/* hero */
+.hero{position:relative;min-height:min(90vh,840px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,30,53,.95) 0%,rgba(0,30,53,.8) 45%,rgba(0,30,53,.3) 100%),linear-gradient(0deg,rgba(0,30,53,.9),transparent 50%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:110px 0}
+.hero .eyebrow{color:#7CC6F0}
+.hero h1{font-size:clamp(38px,5.3vw,72px);line-height:1.04;max-width:880px;font-weight:700}
+.hero h1 em{font-style:normal;color:#5DB8EC}
+.hero p{font-size:19px;color:#CFDCE6;max-width:580px;margin:24px 0 34px}
+.watermark{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);width:min(46vw,620px);opacity:.07;z-index:1;pointer-events:none;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.up{opacity:0;transform:translateY(26px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+@keyframes up{to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:70px;border-top:1px solid rgba(255,255,255,.2)}
+.stats div{padding:26px 20px 30px 0}
+.stats b{display:block;font:700 clamp(30px,3.4vw,46px)/1 Poppins}.stats span{color:#A9BCCB;font-size:14px}
+/* trust strip */
+.trust{background:var(--navy-d);color:#CFDCE6;overflow:hidden;border-top:1px solid rgba(255,255,255,.08)}
+.track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.trust:hover .track{animation-play-state:paused}
+.track div{display:flex;align-items:center;gap:12px;padding:20px 34px;font:500 14px Poppins;white-space:nowrap;border-right:1px solid rgba(255,255,255,.1)}
+.track b{color:#fff;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;text-align:left;padding:0;font:inherit;color:inherit}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(0,43,75,.55)}
+.vbox{position:relative;overflow:hidden;background:var(--navy);aspect-ratio:16/9}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
+.card:hover .vbox video{transform:scale(1.04)}
+.badge{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.95);color:var(--navy);font:600 12px Poppins;padding:7px 10px;border-radius:3px;display:flex;gap:8px;align-items:center}
+.live{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.25}}
+.play{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;transition:transform .25s}.card:hover .play{transform:scale(1.1)}
+.card .t{padding:24px 26px 26px}.card h3{font-size:22px;margin-bottom:8px;font-weight:600}.card p{margin:0;color:var(--mut)}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.specs span{background:var(--soft);color:var(--navy);font:600 12px Poppins;padding:7px 10px;border-radius:3px}
+.num{font:700 13px Poppins;color:var(--blue);letter-spacing:.08em}
+/* part check */
+.dark{background:var(--navy);color:#fff}.dark .lead{color:#A9BCCB}.dark .eyebrow{color:#5DB8EC}
+.pc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;margin-top:48px;align-items:start}
+.ctl{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:28px}
+.lbl{font:600 12px Poppins;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
+.dark .lbl{color:#A9BCCB}.lbl output{color:#fff;font-size:15px;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips button{min-height:42px;padding:9px 14px;border-radius:4px;border:1.5px solid var(--line);background:#fff;font:500 14px Poppins;color:var(--ink);cursor:pointer;transition:all .2s}
+.dark .chips button{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+.chips button:hover{border-color:var(--blue)}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+input[type=range]{width:100%;accent-color:var(--blue);margin:0 0 26px;height:28px}
+.tg{display:flex;gap:10px;align-items:center;font:500 15px Poppins;cursor:pointer;min-height:44px}
+.tg input{width:22px;height:22px;accent-color:var(--blue)}.dark .tg{color:#fff}
+.more{display:flex;justify-content:center;margin-top:28px}
+.out{background:#fff;color:var(--ink);border-radius:6px;overflow:hidden}
+.bed{background:#EAF1F6;padding:22px 22px 14px;position:relative}
+.bed svg{display:block;width:100%;height:auto}
+.route{display:flex;flex-wrap:wrap;gap:8px;padding:22px 24px 0}
+.route span{display:flex;align-items:center;gap:8px;font:600 13px Poppins;background:var(--soft);color:var(--navy);padding:8px 12px;border-radius:3px}
+.route span.on{background:var(--navy);color:#fff}
+.route i{font-style:normal;color:var(--steel)}
+.verd{padding:16px 24px 24px}.verd h3{font-size:22px;margin:4px 0 6px;font-weight:600}.verd p{margin:0 0 6px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.fade{animation:fd .45s ease}@keyframes fd{from{opacity:.25}}
+/* works */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 28px}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wk{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;transition:transform .3s,box-shadow .3s}
+.wk:hover{transform:translateY(-4px);box-shadow:0 20px 40px -28px rgba(0,43,75,.5)}
+.wk .pic{background:var(--soft);height:150px;display:flex;align-items:center;justify-content:center;padding:18px;position:relative}
+.wk .pic svg{width:100%;height:100%}
+.wk .pic .mat{position:absolute;left:12px;top:12px;font:600 11px Poppins;background:var(--navy);color:#fff;padding:5px 8px;border-radius:3px;letter-spacing:.04em}
+.wk .b{padding:18px 20px 20px}.wk h3{font-size:17px;font-weight:600;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kv div{font-size:12px;color:var(--mut)}.kv b{display:block;font:600 15px Poppins;color:var(--ink)}
+.wk.hide{display:none}
+/* numbers */
+.chart{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:30px 28px 22px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,2vw,26px);height:320px;align-items:end;border-bottom:1.5px solid var(--line);position:relative}
+.yr{display:flex;align-items:flex-end;gap:4px;height:100%}
+.yr i{flex:1;display:block;height:0;border-radius:3px 3px 0 0;transition:height 1.3s cubic-bezier(.2,.7,.2,1);position:relative;cursor:default}
+.yr i:nth-child(1){background:var(--blue)}.yr i:nth-child(2){background:var(--navy)}.yr i:nth-child(3){background:#9DD3F2}
+.yr i:hover::after{content:attr(data-v);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font:600 12px Poppins;padding:5px 8px;border-radius:3px;white-space:nowrap;z-index:3}
+.yl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,2vw,26px);margin-top:10px;font:500 13px Poppins;color:var(--mut);text-align:center}
+.leg{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;font-size:14px;color:var(--mut)}.leg span{display:flex;align-items:center;gap:8px}.leg i{width:12px;height:12px;border-radius:2px;display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:24px}
+.kpis div{background:#fff;padding:22px}.kpis b{display:block;font:700 30px Poppins;color:var(--navy)}.kpis span{color:var(--mut);font-size:14px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:48px;background:var(--line);border-radius:6px;overflow:hidden}
+.st{background:#fff;padding:28px 24px 30px;cursor:pointer;position:relative;transition:background .3s;border:0;text-align:left;font:inherit;color:inherit}
+.st::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--blue)}
+.st.on{background:var(--navy);color:#fff}.st.on::before{animation:fill 5s linear forwards}
+@keyframes fill{to{width:100%}}
+.st .n{font:700 40px/1 Poppins;color:var(--line)}.st.on .n{color:var(--blue)}
+.st h3{font-size:19px;margin:14px 0 8px;font-weight:600}.st p{margin:0;font-size:15px;color:var(--mut)}.st.on p{color:#B8C9D6}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.files span{font:600 13px Poppins;border:1.5px dashed var(--steel);padding:8px 12px;border-radius:4px;color:var(--navy)}
+/* sectors */
+.sect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+.tile{position:relative;border-radius:6px;overflow:hidden;min-height:460px;color:#fff;display:flex;align-items:flex-end;background:var(--navy)}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,30,53,.95),rgba(0,30,53,.15) 70%)}
+.tile .t{position:relative;z-index:2;padding:32px}.tile h3{font-size:30px;margin-bottom:10px;font-weight:600}.tile p{margin:0 0 16px;color:#CFDCE6;max-width:470px}
+.tile ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.tile li{font:600 12px Poppins;border:1px solid rgba(255,255,255,.35);padding:6px 10px;border-radius:3px}
+/* material */
+.mat2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.vround{border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(0,43,75,.6)}
+.grades{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.grades span{font:600 13px Poppins;background:var(--soft);padding:8px 12px;border-radius:3px;color:var(--navy);transition:background .2s,color .2s}.grades span:hover{background:var(--blue);color:#fff}
+.ticks{display:grid;gap:14px;margin-top:26px}.ticks div{display:flex;gap:12px;align-items:flex-start}.ticks svg{flex:none;margin-top:3px}
+/* story */
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px;position:relative}
+.story::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,255,255,.15)}
+.story .line{position:absolute;left:0;top:9px;height:2px;width:0;background:var(--blue);transition:width 2s cubic-bezier(.2,.7,.2,1)}
+.story.in .line{width:100%}
+.ev{position:relative;padding-top:36px}.ev::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--navy);border:3px solid var(--blue)}
+.ev b{font:700 30px Poppins;color:#5DB8EC;display:block}.ev h3{font-size:18px;font-weight:600;margin:6px 0}.ev p{margin:0;color:#A9BCCB;font-size:15px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 17px Poppins}
+summary::-webkit-details-marker{display:none}
+summary .pl{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:20px;transition:transform .3s,background .3s}
+details[open] summary .pl{transform:rotate(45deg);background:var(--blue);color:#fff}
+details p{margin:0 0 22px;color:var(--mut);max-width:640px;animation:fd .4s}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--soft);padding:32px;border-radius:6px}
+form .f{grid-column:1/-1}
+label{font:500 13px Poppins;color:var(--mut)}
+input,textarea,select{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--line);border-radius:4px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.drop{display:flex;align-items:center;gap:14px;border:2px dashed var(--steel);border-radius:6px;padding:18px;background:#fff;cursor:pointer;transition:border-color .2s}
+.drop:hover{border-color:var(--blue)}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.ok{display:none;background:#fff;border-left:4px solid var(--blue);padding:16px 18px;border-radius:0 4px 4px 0;font-weight:500}
+.ci{display:grid;gap:22px;font-size:17px;margin-top:30px}.ci small{display:block;font:600 12px Poppins;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.ci a{border-bottom:1px solid var(--line)}.ci a:hover{border-color:var(--blue);color:var(--blue)}
+footer{background:var(--navy-d);color:#A9BCCB;font-size:14px}
+footer .top{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start;padding-block:48px 28px}
+footer .bot{border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-block:22px 30px;font-size:13px}
+footer img{height:64px}
+.soc{display:flex;gap:10px}.soc a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;transition:background .2s}.soc a:hover{background:var(--blue)}
+.credit{color:#fff}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,20,36,.88);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex;animation:fd .25s}
+.modal .box{width:min(980px,100%);background:#fff;border-radius:6px;overflow:hidden;animation:zm .35s cubic-bezier(.2,.7,.2,1)}@keyframes zm{from{transform:scale(.95);opacity:0}}
+.modal video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+.modal .t{padding:22px 26px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.modal h3{font-size:22px;font-weight:600}
+.wa{position:fixed;right:18px;bottom:18px;z-index:45;display:none;align-items:center;gap:8px;background:var(--blue);color:#fff;font:600 14px Poppins;padding:14px 18px;border-radius:40px;box-shadow:0 14px 30px -12px rgba(0,43,75,.7)}
+@media(max-width:1080px){nav{display:none}}
+@media(max-width:960px){.pc,.mat2,.faq,.contact,.sect{grid-template-columns:1fr}.works{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.story{grid-template-columns:repeat(2,minmax(0,1fr))}.story::before,.story .line{display:none}}
+@media(max-width:640px){.svc,.works,.steps,.story,.kpis{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap{padding-top:90px}header .btn{display:none}.brand .w{display:none}form{grid-template-columns:1fr;padding:22px}.wa{display:flex}.bars{height:240px}.yl{font-size:11px}.tile{min-height:420px}.chart{padding:22px 14px 18px}.hero p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header><div class="wrap">
+<a href="#top" class="brand" aria-label="EMJ Metāls"><img class="m" src="assets/mark.png" alt="EMJ"><img class="w" src="assets/word.png" alt="EMJ Metals"></a>
+<nav aria-label="Main">
+<a href="#services"><span class="lv">Pakalpojumi</span><span class="en">Services</span></a>
+<a href="#check"><span class="lv">Detaļas pārbaude</span><span class="en">Part check</span></a>
+<a href="#works"><span class="lv">Mūsu darbi</span><span class="en">Our works</span></a>
+<a href="#numbers"><span class="lv">Skaitļos</span><span class="en">In numbers</span></a>
+<a href="#faq"><span class="lv">BUJ</span><span class="en">FAQ</span></a>
+<a href="#contact"><span class="lv">Kontakti</span><span class="en">Contacts</span></a>
+</nav>
+<div class="hr">
+<div class="lang" role="group" aria-label="Language"><button data-l="lv">LV</button><button data-l="en">EN</button></div>
+<a href="#contact" class="btn b-blue"><span class="lv">Nosūtīt rasējumu</span><span class="en">Send drawing</span></a>
+</div>
+</div></header>
+
+<section class="hero" id="top">
+<img class="poster" src="assets/hero.jpg" alt="">
+<video id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/hero.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
+<img class="watermark" src="assets/mark-white.png" alt="">
+<div class="wrap">
+<div class="eyebrow up"><span class="lv">Metāla lokšņu apstrādes centrs · Ķekava · kopš 2010</span><span class="en">Sheet metal service centre · Ķekava, Latvia · since 2010</span></div>
+<h1 class="up d1"><span class="lv">Baltijā lielākais metāla <em>lāzergriešanas un locīšanas</em> pakalpojumu sniedzējs</span><span class="en">The largest metal <em>laser cutting and bending</em> service in the Baltics</span></h1>
+<p class="up d2"><span class="lv">Metāla lokšņu detaļas pēc jūsu rasējuma civilajai un aizsardzības nozarei. Cenas piedāvājums 24 stundu laikā.</span><span class="en">Sheet metal parts made to your drawing for civil and defence industry. Quote within 24 hours.</span></p>
+<div class="up d3" style="display:flex;flex-wrap:wrap;gap:12px"><a href="#contact" class="btn b-blue"><span class="lv">Nosūtīt rasējumu</span><span class="en">Send your drawing</span></a><a href="#services" class="btn b-ghost"><span class="lv">Skatīt ražošanu</span><span class="en">See production</span></a></div>
+<div class="stats">
+<div><b data-n="40">0</b><span><span class="lv">tonnas metāla diennaktī</span><span class="en">tonnes of metal a day</span></span></div>
+<div><b data-n="10000" data-s="+">0</b><span><span class="lv">m² ražošanas platība</span><span class="en">m² production area</span></span></div>
+<div><b data-n="1000" data-s="+">0</b><span><span class="lv">klientu gadā</span><span class="en">clients a year</span></span></div>
+<div><b>24/7</b><span><span class="lv">nepārtraukts darbs</span><span class="en">non-stop production</span></span></div>
+</div>
+</div>
+</section>
+
+<div class="trust" aria-label="Certificates and partners"><div class="track" id="track"></div></div>
+
+<section class="band" id="services"><div class="wrap">
+<div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px"><div><div class="eyebrow"><span class="lv">Metālapstrāde</span><span class="en">Metalworking</span></div><h2 class="h2"><span class="lv">No metāla loksnes līdz gatavai detaļai.</span><span class="en">From metal sheet to finished part.</span></h2><p class="lead"><span class="lv">Viss vienā rūpnīcā Ķekavā. Nospiediet uz kartītes, lai redzētu iekārtas darbā.</span><span class="en">Everything under one roof in Ķekava. Tap a card to see the machines at work.</span></p></div><a class="btn b-line" href="https://www.youtube.com/channel/UClS3quJ9_5CdBpf2O0W_Jyg" target="_blank" rel="noopener">YouTube</a></div>
+<div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band dark" id="check"><div class="wrap">
+<div class="rv"><div class="eyebrow"><span class="lv">Detaļas pārbaude</span><span class="en">Part check</span></div><h2 class="h2"><span class="lv">Vai jūsu detaļu varam izgatavot?</span><span class="en">Can we make your part?</span></h2><p class="lead"><span class="lv">Izvēlieties materiālu un izmērus. Uzreiz redzēsiet, kurš process der.</span><span class="en">Choose material and size. See right away which process fits.</span></p></div>
+<div class="pc">
+<div class="ctl rv">
+<p class="lbl"><span class="lv">Materiāls</span><span class="en">Material</span></p><div class="chips" id="mats"></div>
+<p class="lbl"><label for="th"><span class="lv">Biezums</span><span class="en">Thickness</span></label><output id="tho">6 mm</output></p>
+<input type="range" id="th" min="1" max="60" value="6">
+<p class="lbl"><label for="ln"><span class="lv">Detaļas garums</span><span class="en">Part length</span></label><output id="lno">2 500 mm</output></p>
+<input type="range" id="ln" min="100" max="10000" step="50" value="2500">
+<label class="tg"><input type="checkbox" id="bd" checked><span class="lv">Nepieciešama locīšana</span><span class="en">Needs bending</span></label>
+<label class="tg"><input type="checkbox" id="wl"><span class="lv">Nepieciešama metināšana un krāsošana</span><span class="en">Needs welding and painting</span></label>
+</div>
+<div class="out rv" id="out">
+<div class="bed"><svg id="bed" viewBox="0 0 640 150" role="img" aria-label="Part length compared with 8000 mm capacity"></svg></div>
+<div class="route" id="route"></div>
+<div class="verd" id="verd"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="works"><div class="wrap">
+<div class="rv"><div class="eyebrow"><span class="lv">Mūsu darbi</span><span class="en">Our works</span></div><h2 class="h2"><span class="lv">Īstas detaļas. Īsti skaitļi.</span><span class="en">Real parts. Real numbers.</span></h2><p class="lead"><span class="lv">No 0,39 kg līdz 1,8 tonnām vienā detaļā. Kontūra parāda detaļas proporcijas.</span><span class="en">From 0.39 kg to 1.8 tonnes in a single part. The outline shows each part's proportions.</span></p></div>
+<div class="chips filt rv" id="filt"></div>
+<div class="works" id="wk"></div>
+<div class="more"><button class="btn b-line" id="more"></button></div>
+</div></section>
+
+<section class="band" id="numbers" style="background:var(--soft)"><div class="wrap">
+<div class="rv"><div class="eyebrow"><span class="lv">EMJ Metāls skaitļos</span><span class="en">EMJ Metāls in numbers</span></div><h2 class="h2"><span class="lv">Izaugsme, ko var izmērīt.</span><span class="en">Growth you can measure.</span></h2><p class="lead"><span class="lv">Apgrozījums gandrīz trīskāršojies kopš 2020. gada, un gandrīz puse no tā ir eksports.</span><span class="en">Turnover has nearly tripled since 2020, and almost half of it is export.</span></p></div>
+<div class="chart rv" id="chart">
+<div class="bars" id="bars"></div>
+<div class="yl" id="yl"></div>
+<div class="leg"><span><i style="background:var(--blue)"></i><span class="lv">Apgrozījums</span><span class="en">Turnover</span></span><span><i style="background:var(--navy)"></i><span class="lv">Eksports</span><span class="en">Export</span></span><span><i style="background:#9DD3F2"></i><span class="lv">Investīcijas</span><span class="en">Investments</span></span><span class="note"><span class="lv">Pēc grafika emjmetals.lv, vērtības aptuvenas. 2026 — prognoze.</span><span class="en">Based on the chart at emjmetals.lv, values approximate. 2026 is a forecast.</span></span></div>
+</div>
+<div class="kpis rv">
+<div><b>20+</b><span><span class="lv">lielgabarīta ražošanas iekārtas</span><span class="en">large production machines</span></span></div>
+<div><b>8000 mm</b><span><span class="lv">detaļas kopējais garums uz vietas</span><span class="en">total part length made on site</span></span></div>
+<div><b>±0,1 mm</b><span><span class="lv">lāzergriešanas tolerance</span><span class="en">laser cutting tolerance</span></span></div>
+</div>
+</div></section>
+
+<section class="band" id="order"><div class="wrap">
+<div class="rv"><div class="eyebrow"><span class="lv">Kā pasūtīt</span><span class="en">How to order</span></div><h2 class="h2"><span class="lv">Četri soļi no rasējuma līdz detaļai.</span><span class="en">Four steps from drawing to part.</span></h2></div>
+<div class="steps rv" id="steps"></div>
+<div class="files rv"><span>DXF</span><span>DWG</span><span>PDF</span><span>Excel</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="rv"><div class="eyebrow"><span class="lv">Nozares</span><span class="en">Sectors</span></div><h2 class="h2"><span class="lv">Civilajai un aizsardzības nozarei.</span><span class="en">For civil and defence industry.</span></h2></div>
+<div class="sect">
+<div class="tile rv"><video class="lazy" data-src="assets/stock.mp4" poster="assets/stock.jpg" muted loop playsinline preload="none"></video><div class="t"><h3><span class="lv">Civilā nozare</span><span class="en">Civil</span></h3><p><span class="lv">Detaļas līdz 8000 mm garumā: no atsevišķām sagatavēm līdz metinātām un krāsotām tērauda konstrukcijām. Varam griezt arī klienta materiālu.</span><span class="en">Parts up to 8000 mm long: from single blanks to welded and painted steel structures. We also cut customer-supplied material.</span></p><ul><li><span class="lv">Individuāli pasūtījumi</span><span class="en">One-off orders</span></li><li><span class="lv">Sērijas</span><span class="en">Series</span></li><li><span class="lv">Klienta materiāls</span><span class="en">Customer material</span></li></ul></div></div>
+<div class="tile rv"><video class="lazy" data-src="assets/weld.mp4" poster="assets/weld.jpg" muted loop playsinline preload="none"></video><div class="t"><h3><span class="lv">Aizsardzības nozare</span><span class="en">Defence</span></h3><p><span class="lv">Pilns ražošanas cikls: griešana, locīšana, metināšana, krāsošana un citas nepieciešamās operācijas.</span><span class="en">Full production cycle: cutting, bending, welding, painting and other required operations.</span></p><ul><li>AQAP 2110:2016</li><li>MASOC</li><li>Miltech</li></ul></div></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap mat2">
+<div class="rv vround"><div class="vbox"><video class="lazy" data-src="assets/about.mp4" poster="assets/about.jpg" muted loop playsinline preload="none"></video><div class="badge"><span class="live"></span>Ķekava, Latvija</div></div></div>
+<div class="rv"><div class="eyebrow"><span class="lv">Materiāls uz vietas</span><span class="en">Material on site</span></div><h2 class="h2"><span class="lv">Lieli krājumi. Izdevīga gala cena.</span><span class="en">Large stock. A better final price.</span></h2>
+<div class="ticks">
+<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#017CC2" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg><span><span class="lv">Populārākie lokšņu izmēri vienmēr noliktavā</span><span class="en">The most popular sheet sizes always in stock</span></span></div>
+<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#017CC2" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg><span><span class="lv">Izejmateriāls no ES metāla rūpnīcām un servisa centriem</span><span class="en">Raw material from EU metal mills and service centres</span></span></div>
+<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#017CC2" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg><span><span class="lv">Metāla tirdzniecība sadarbībā ar Baltic Steel Group</span><span class="en">Raw metal sales in partnership with Baltic Steel Group</span></span></div>
+</div>
+<p class="lbl" style="margin-top:30px"><span class="lv">Materiāli mūsu darbos</span><span class="en">Materials in our works</span></p>
+<div class="grades"><span>S235</span><span>S355</span><span>S355MC</span><span>DC01</span><span>Strenx 650</span><span>Strenx 700</span><span>Hardox 400</span><span>Hardox 450</span><span>AISI 304</span><span>AW5754</span><span>DX51+Z275</span><span>CORTEN</span></div>
+</div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+<div class="rv"><div class="eyebrow"><span class="lv">Mūsu stāsts</span><span class="en">Our story</span></div><h2 class="h2"><span class="lv">Sākām ar diviem klientiem un nomātām iekārtām.</span><span class="en">We started with two clients and rented machines.</span></h2></div>
+<div class="story rv" id="story"><div class="line"></div>
+<div class="ev"><b>2005</b><h3><span class="lv">Pieredze nozarē</span><span class="en">Industry experience</span></h3><p><span class="lv">Vadības komanda strādā metālapstrādē.</span><span class="en">Our management starts in metalworking.</span></p></div>
+<div class="ev"><b>2010</b><h3><span class="lv">EMJ Metāls</span><span class="en">EMJ Metāls</span></h3><p><span class="lv">Divi klienti un tikai nomātas iekārtas.</span><span class="en">Two clients and only rented equipment.</span></p></div>
+<div class="ev"><b>2017</b><h3><span class="lv">Eksports</span><span class="en">Export</span></h3><p><span class="lv">Līgums ar LIAA par starptautiskās konkurētspējas veicināšanu.</span><span class="en">LIAA support for international competitiveness.</span></p></div>
+<div class="ev"><b><span class="lv">Šodien</span><span class="en">Today</span></b><h3>20+ <span class="lv">iekārtas</span><span class="en">machines</span></h3><p><span class="lv">Vairāk nekā 1000 klientu gadā un 40 tonnas metāla diennaktī.</span><span class="en">Over 1000 clients a year and 40 tonnes of metal a day.</span></p></div>
+</div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faq">
+<div class="rv"><div class="eyebrow"><span class="lv">BUJ</span><span class="en">FAQ</span></div><h2 class="h2"><span class="lv">Īsas atbildes uz biežākajiem jautājumiem.</span><span class="en">Short answers to common questions.</span></h2><p class="lead"><span class="lv">Neatradāt atbildi? Zvaniet vai rakstiet WhatsApp.</span><span class="en">Didn't find an answer? Call or write on WhatsApp.</span></p></div>
+<div class="rv" id="faqs"></div>
+</div></section>
+
+<section class="band" id="contact" style="background:#fff;padding-top:0"><div class="wrap contact">
+<div class="rv"><div class="eyebrow"><span class="lv">Pieprasīt cenu</span><span class="en">Request a quote</span></div><h2 class="h2"><span class="lv">Nosūtiet rasējumu. Atbildēsim 24 stundu laikā.</span><span class="en">Send your drawing. We reply within 24 hours.</span></h2>
+<div class="ci">
+<div><small><span class="lv">Tālrunis un WhatsApp</span><span class="en">Phone and WhatsApp</span></small><a href="tel:+37126661153">+371 266 61 153</a></div>
+<div><small>E-pasts / Email</small><a href="mailto:info@emjmetals.lv">info@emjmetals.lv</a></div>
+<div><small><span class="lv">Adrese</span><span class="en">Address</span></small><a href="https://www.google.com/maps?q=56.797403,24.241836" target="_blank" rel="noopener">"Džipi", Ķekavas pagasts, Ķekavas novads, LV-2123</a></div>
+<div><small><span class="lv">Darba laiks</span><span class="en">Office hours</span></small><span class="lv">Pr.–Pk. 8:00–17:00 · ražošana 24/7</span><span class="en">Mon–Fri 8:00–17:00 · production 24/7</span></div>
+</div></div>
+<form class="rv" id="form">
+<label><span class="lv">Vārds</span><span class="en">Name</span><input required name="n" autocomplete="name"></label>
+<label><span class="lv">Uzņēmums</span><span class="en">Company</span><input name="c" autocomplete="organization"></label>
+<label><span class="lv">E-pasts</span><span class="en">Email</span><input required type="email" name="e" autocomplete="email"></label>
+<label><span class="lv">Tālrunis</span><span class="en">Phone</span><input type="tel" name="p" autocomplete="tel"></label>
+<label><span class="lv">Pakalpojums</span><span class="en">Service</span><select name="s" id="selS"></select></label>
+<label><span class="lv">Daudzums, gab.</span><span class="en">Quantity, pcs</span><input type="number" min="1" name="q" placeholder="10"></label>
+<label class="drop f"><input type="file" id="fl" multiple accept=".dxf,.dwg,.pdf,.xls,.xlsx"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#017CC2" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><span id="flt"><b style="color:var(--ink)"><span class="lv">Pievienot rasējumus</span><span class="en">Attach drawings</span></b><br><span class="lv">DXF vai DWG griešanai, PDF locīšanai, Excel vairākām detaļām</span><span class="en">DXF or DWG for cutting, PDF for bending, Excel for several parts</span></span></label>
+<label class="f"><span class="lv">Komentārs</span><span class="en">Comment</span><textarea rows="3" name="m"></textarea></label>
+<button class="btn b-blue f" type="submit" style="justify-content:center"><span class="lv">Pieprasīt cenu</span><span class="en">Request a quote</span></button>
+<div class="ok f" id="ok"><span class="lv">Paldies! Šī ir koncepta lapa, tāpēc nekas netika nosūtīts. Īstajā lapā pieprasījums nonāktu pie EMJ Metāls komandas.</span><span class="en">Thank you! This is a concept page, so nothing was sent. On the live site the request would reach the EMJ Metāls team.</span></div>
+</form>
+</div></section>
+
+<footer><div class="wrap">
+<div class="top">
+<img src="assets/logo-white.png" alt="EMJ Metals">
+<div style="max-width:420px"><span class="lv">"EMJ Metāls" SIA piedalās Atveseļošanas fonda projektā Nr. 5.1.1.2.i.0/3/24/A/CFLA/004 „Mašīnbūves klasteris”.</span><span class="en">"EMJ Metāls" SIA takes part in Recovery Fund project No. 5.1.1.2.i.0/3/24/A/CFLA/004 "Engineering cluster".</span></div>
+<div class="soc">
+<a href="https://www.linkedin.com/company/emj-metals-sia/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a>
+<a href="https://www.facebook.com/emjmetalslv" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-3.3 0-4 2.4-4 4v3H7v4h3v11h4V12h3.5l.5-4z"/></svg></a>
+<a href="https://www.youtube.com/channel/UClS3quJ9_5CdBpf2O0W_Jyg" target="_blank" rel="noopener" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12 31 31 0 001 16.8a3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.8 15.1V8.9l5.7 3.1z"/></svg></a>
+<a href="https://wa.me/37126661153" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+</div>
+</div>
+<div class="bot"><span>© 2026 SIA "EMJ Metāls" · info@emjmetals.lv · +371 266 61 153</span><span class="credit"><span class="lv">Mājaslapas koncepts:</span><span class="en">Website concept by</span> <b>Daniel Peterson</b> · +371 22025947</span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/37126661153" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>WhatsApp</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video">
+<div class="box"><video id="mVid" muted loop playsinline autoplay></video>
+<div class="t"><div><h3 id="mTitle"></h3><span id="mSub" style="color:var(--mut)"></span></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-line" href="#contact" id="mGo"></a><button class="btn b-blue" id="mClose"></button></div></div></div>
+</div>
+
+<script>
+{
+let L='lv';try{const s=localStorage.getItem('emj-l');if(s==='en'||s==='lv')L=s}catch(e){}
+const T=(lv,en)=>L==='lv'?lv:en;
+const $=id=>document.getElementById(id);
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+
+/* services */
+const SV=[
+{v:'laser',t:['Metāla lāzergriešana','Laser cutting'],d:['Griežam materiālus līdz 30 mm biezumā, atkarībā no materiāla tipa, markas un biezuma.','We cut materials up to 30 mm thick, depending on material type, grade and thickness.'],s:[['līdz 30 mm','up to 30 mm'],['±0,1 mm','±0.1 mm'],['24/7','24/7']]},
+{v:'bend',t:['CNC locīšana','CNC bending'],d:['Elektriskās un hidrauliskās CNC preses. Detaļas uz vietas līdz 8000 mm kopējā garumā.','Electric and hydraulic CNC press brakes. Parts up to 8000 mm total length on site.'],s:[['līdz 8000 mm','up to 8000 mm'],['pakāpeniskā locīšana','step bending'],['liels rādiuss','large radius']]},
+{v:'plasma',t:['Plazmas 3D griešana','Plasma 3D cutting'],d:['Biezām detaļām, kuras ar lāzeru griezt nav iespējams vai nav izdevīgi.','For thick parts that cannot be laser cut, or where laser is not economical.'],s:[['biezas loksnes','thick plate'],['CNC','CNC']]},
+{v:'weld',t:['Metināšana un krāsošana','Welding and painting'],d:['No detaļām līdz metinātām un krāsotām tērauda konstrukcijām. Aizsardzības nozarei pilns cikls.','From parts to welded and painted steel structures. Full cycle for defence.'],s:[['metināšana','welding'],['krāsošana','painting'],['pilns cikls','full cycle']]}
+];
+function renderSvc(){$('svc').innerHTML=SV.map((e,i)=>`<button class="card rv in" data-i="${i}"><div class="vbox"><video class="lazy" data-src="assets/${e.v}.mp4" poster="assets/${e.v}.jpg" muted loop playsinline preload="none"></video><span class="badge"><span class="live"></span>EMJ Metāls</span><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div><div class="t"><div class="num">0${i+1}</div><h3>${T(...e.t)}</h3><p>${T(...e.d)}</p><div class="specs">${e.s.map(x=>`<span>${T(...x)}</span>`).join('')}</div></div></button>`).join('');
+ document.querySelectorAll('#svc video.lazy').forEach(v=>vo.observe(v));}
+const modal=$('modal'),mVid=$('mVid');
+$('svc').addEventListener('click',ev=>{const b=ev.target.closest('.card');if(!b)return;const e=SV[+b.dataset.i];
+ mVid.src='assets/'+e.v+'.mp4';mVid.poster='assets/'+e.v+'.jpg';mVid.play().catch(()=>{});
+ $('mTitle').textContent=T(...e.t);$('mSub').textContent=e.s.map(x=>T(...x)).join(' · ');
+ $('mGo').textContent=T('Pieprasīt cenu','Request a quote');$('mClose').textContent=T('Aizvērt','Close');modal.classList.add('open');});
+const close=()=>{modal.classList.remove('open');mVid.pause();};
+$('mClose').onclick=close;$('mGo').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* trust strip */
+function renderTrust(){const it=[['TÜV Rheinland','ISO 9001:2015'],['TÜV Rheinland','ISO 14001:2015'],['TÜV Rheinland','ISO 50001:2018'],[T('Aizsardzība','Defence'),'AQAP 2110:2016'],[T('Biedrs','Member'),'MASOC'],[T('Partneris','Partner'),'LIAA'],[T('Partneris','Partner'),'Miltech'],[T('Metāls','Metal'),'Baltic Steel Group']];
+ const h=it.map(x=>`<div><span class="dot"></span>${x[0]} <b>${x[1]}</b></div>`).join('');$('track').innerHTML=h+h;}
+
+/* part check */
+const M=[['st',['Konstrukciju tērauds','Structural steel']],['wr',['Hardox / Strenx','Hardox / Strenx']],['ss',['Nerūsējošais tērauds','Stainless steel']],['al',['Alumīnijs','Aluminium']],['zn',['Cinkots tērauds','Galvanized steel']]];
+let mat='st';
+function renderMats(){$('mats').innerHTML=M.map(m=>`<button aria-pressed="${m[0]===mat}" data-k="${m[0]}">${T(...m[1])}</button>`).join('')}
+$('mats').onclick=e=>{const b=e.target.closest('button');if(b){mat=b.dataset.k;renderMats();check()}};
+['th','ln','bd','wl'].forEach(id=>$(id).addEventListener('input',check));
+function check(){const th=+$('th').value,ln=+$('ln').value,bd=$('bd').checked,wl=$('wl').checked;
+ $('tho').textContent=th+' mm';$('lno').textContent=fmt(ln)+' mm';
+ const laser=th<=30,longOk=ln<=8000;
+ const cut=laser?T('Lāzergriešana','Laser cutting'):T('Plazmas griešana','Plasma cutting');
+ const r=[cut];if(bd)r.push(T('CNC locīšana','CNC bending'));if(wl)r.push(T('Metināšana','Welding'),T('Krāsošana','Painting'));
+ $('route').innerHTML=r.map((x,i)=>`<span class="on">${i+1}. ${x}</span>`).join('<i>→</i>');
+ let h,p;
+ if(!longOk){h=T('Virs 8000 mm — individuāls risinājums','Over 8000 mm — custom solution');p=T('Uz vietas izgatavojam detaļas līdz 8000 mm kopējā garumā. Garākām detaļām risinājumu izvērtēs mūsu inženieris.','On site we make parts up to 8000 mm total length. For longer parts our engineer will assess a solution.')}
+ else if(laser){h=T('Jā, to varam izgatavot','Yes, we can make this');p=T(`Lāzergriešana līdz 30 mm ar toleranci ±0,1 mm${bd?', locīšana CNC presēs':''}.`,`Laser cutting up to 30 mm with ±0.1 mm tolerance${bd?', bending on CNC press brakes':''}.`)+(bd?' '+T('Locījumu sarežģītību un tehniskās iespējas nosakām pēc rasējuma.','Bending complexity and feasibility are confirmed from the drawing.'):'')+(th>20?' '+T('Pie šāda biezuma maksimālais biezums atkarīgs no materiāla markas.','At this thickness the limit depends on material grade.'):'')}
+ else{h=T('Jā, ar plazmas griešanu','Yes, with plasma cutting');p=T('Biezām detaļām, kuras ar lāzeru griezt nav iespējams vai nav izdevīgi, izmantojam CNC plazmu.','For thick parts where laser is not possible or not economical, we use CNC plasma.')+(bd?' '+T('Locījumu sarežģītību un tehniskās iespējas nosakām pēc rasējuma.','Bending complexity and feasibility are confirmed from the drawing.'):'')}
+ $('verd').innerHTML=`<div class="lbl" style="margin:0;color:var(--blue)">${T('Rezultāts','Result')}</div><h3>${h}</h3><p>${p}</p><p class="note">${T('Orientējoši, pēc publicētajām jaudām. Galīgo atbildi sniegsim pēc rasējuma.','Indicative, based on published capacities. Final answer after we see the drawing.')}</p><a href="#contact" class="btn b-blue" style="margin-top:12px">${T('Nosūtīt rasējumu','Send drawing')}</a>`;
+ // bed svg: 0..10000 mm scale, 8000 limit
+ const W=600,x0=20,sc=W/10000,pl=Math.max(ln*sc,4),ph=Math.max(8,Math.min(60,th*1.6+10)),y=78-ph/2;
+ const col=longOk?'#017CC2':'#C0392B';
+ $('bed').innerHTML=`<line x1="${x0}" y1="120" x2="${x0+W}" y2="120" stroke="#9FB3C3"/>${[0,2000,4000,6000,8000,10000].map(v=>`<line x1="${x0+v*sc}" y1="116" x2="${x0+v*sc}" y2="124" stroke="#9FB3C3"/><text x="${x0+v*sc}" y="140" font-size="11" text-anchor="middle" fill="#5A6B7A" font-family="Inter">${v/1000} m</text>`).join('')}
+ <rect x="${x0}" y="20" width="${8000*sc}" height="96" fill="rgba(1,124,194,.06)" stroke="#017CC2" stroke-dasharray="4 4"/><text x="${x0+8000*sc-6}" y="34" font-size="12" text-anchor="end" fill="#017CC2" font-family="Poppins" font-weight="600">8000 mm</text>
+ <rect x="${x0}" y="${y}" width="${pl}" height="${ph}" rx="2" fill="${col}" style="transition:all .4s"><title>${fmt(ln)} mm</title></rect>
+ <text x="${x0+6}" y="${y-6}" font-size="12" fill="#0D1F2D" font-family="Poppins" font-weight="600">${fmt(ln)} × ${th} mm</text>`;
+ const o=$('verd');o.classList.remove('fade');void o.offsetWidth;o.classList.add('fade');}
+
+/* works */
+const WK=[
+{m:'S355 MC',g:'st',w:6300,h:1942,t:20,kg:'1787',p:['Lāzergriešana un locīšana līdz 8000 mm','Laser cutting and bending up to 8000 mm']},
+{m:'Hardox 450',g:'wr',w:6840,t:10,kg:'1368',p:['Hardox lokšņu apstrāde','Hardox sheet processing']},
+{m:'Hardox 450',g:'wr',w:6700,t:8,kg:'1072',p:['Hardox lokšņu apstrāde','Hardox sheet processing']},
+{m:'S355',g:'st',w:7362,h:957,t:10,kg:'530',p:['8 m lāzergriešana un locīšana','8 m laser cutting and bending']},
+{m:'S355',g:'st',w:3910,h:1970,t:5,kg:'308',p:['Pakāpeniskā locīšana','Step bending']},
+{m:'S355',g:'st',w:5980,h:1796,t:8,kg:'258',p:['Liela izmēra tērauda profils','Large steel profile']},
+{m:'S355',g:'st',w:2985,h:1392,t:5,kg:'164',p:['Liela rādiusa un pakāpeniskā locīšana','Large-radius and step bending']},
+{m:'S355',g:'st',w:4690,h:1063,t:3,kg:'120',p:['Pakāpeniskā locīšana','Step bending']},
+{m:'Strenx 650',g:'wr',w:5960,h:365,t:6,kg:'105',p:['Locīšana 8000 mm presē','Bending on 8000 mm press']},
+{m:'S355MC',g:'st',w:6500,h:317,t:5,kg:'82',p:['Lāzergriešana un locīšana','Laser cutting and bending']},
+{m:'AW5754 H111',g:'al',w:7600,t:1.5,kg:'35–40',p:['Lāzergriešana un locīšana','Laser cutting and bending']},
+{m:'DX51+Z275',g:'zn',w:2765,h:398,t:4,kg:'24',p:['Lāzergriešana un locīšana','Laser cutting and bending']},
+{m:'Hardox 400',g:'wr',w:1700,h:260,t:6,kg:'~22',p:['Lāzergriešana un locīšana','Laser cutting and bending']},
+{m:'CORTEN',g:'st',t:6,kg:'22',p:['Lāzergriešana un pakāpeniskā locīšana','Laser cutting and step bending']},
+{m:'Strenx 650',g:'wr',w:1984,h:284,t:2,kg:'8,6',p:['Lāzergriešana un locīšana','Laser cutting and bending']},
+{m:'AISI 304',g:'ss',t:4,kg:'~1',p:['Lāzergriešana un locīšana','Laser cutting and bending']},
+{m:'Hardox 450',g:'wr',w:222,h:30,t:15,kg:'0,7',p:['Lāzergriešana, elektrocinkošana','Laser cutting, electro-zinc coating']},
+{m:'DC01',g:'st',w:175,h:171,t:2,kg:'0,39',p:['Metināšana, elektrocinkošana','Welding, electro-zinc coating']}
+];
+const G=[['all',['Visi','All']],['st',['Konstrukciju tērauds','Structural steel']],['wr',['Hardox / Strenx','Hardox / Strenx']],['al',['Alumīnijs','Aluminium']],['ss',['Nerūsējošais','Stainless']],['zn',['Cinkots','Galvanized']]];
+let gf='all',all=false;
+function shape(w){if(!w.w)return `<svg viewBox="0 0 300 100"><rect x="110" y="20" width="80" height="60" rx="3" fill="none" stroke="#9FB3C3" stroke-width="2" stroke-dasharray="5 4"/></svg>`;
+ if(!w.h)return `<svg viewBox="0 0 300 100"><rect x="10" y="44" width="280" height="12" rx="2" fill="#017CC2"/><text x="150" y="80" text-anchor="middle" font-size="13" fill="#5A6B7A" font-family="Inter">${fmt(w.w)} mm</text></svg>`;
+ const a=w.w/w.h,mw=280,mh=86;let rw=mw,rh=mw/a;if(rh>mh){rh=mh;rw=mh*a}rw=Math.max(rw,3);rh=Math.max(rh,3);
+ return `<svg viewBox="0 0 300 100"><rect x="${(300-rw)/2}" y="${(100-rh)/2}" width="${rw}" height="${rh}" rx="2" fill="#017CC2"/></svg>`}
+function renderWorks(){$('filt').innerHTML=G.map(g=>`<button aria-pressed="${g[0]===gf}" data-k="${g[0]}">${T(...g[1])}</button>`).join('');
+ const vis=WK.filter(w=>gf==='all'||w.g===gf);$('more').parentElement.style.display=vis.length>9&&!all?'flex':'none';$('more').textContent=T('Rādīt visus darbus','Show all works')+' ('+vis.length+')';
+ $('wk').innerHTML=WK.map(w=>`<div class="wk${(gf!=='all'&&w.g!==gf)||(!all&&vis.indexOf(w)>8)?' hide':''}"><div class="pic"><span class="mat">${w.m}</span>${shape(w)}</div><div class="b"><h3>${T(...w.p)}</h3><div class="kv"><div>${T('Izmērs','Size')}<b>${w.w?(w.h?fmt(w.w)+'×'+fmt(w.h):fmt(w.w)):'—'}</b></div><div>${T('Biezums','Thickness')}<b>${String(w.t).replace('.',T(',','.'))} mm</b></div><div>${T('Svars','Weight')}<b>${L==='en'?w.kg.replace(',','.'):w.kg} kg</b></div></div></div></div>`).join('');}
+$('more').onclick=()=>{all=true;renderWorks()};
+$('filt').onclick=e=>{const b=e.target.closest('button');if(b){gf=b.dataset.k;renderWorks()}};
+
+/* chart: values read from emjmetals.lv chart, € million */
+const CH=[['2020',12.0,3.4,1.1],['2021',24.2,8.1,1.6],['2022',33.0,12.1,2.1],['2023',30.2,13.9,3.1],['2024',29.7,12.7,1.6],['2025',30.9,15.1,1.1],['2026*',35.0,15.1,1.1]];
+let chartOn=false;
+function renderChart(){const n=T(['Apgrozījums','Eksports','Investīcijas'],['Turnover','Export','Investments']);
+ $('bars').innerHTML=CH.map(c=>`<div class="yr">${[1,2,3].map(k=>`<i data-h="${c[k]/36*100}" data-v="${n[k-1]}: ≈ €${String(c[k]).replace('.',T(',','.'))}M" style="height:${chartOn?c[k]/36*100:0}%"></i>`).join('')}</div>`).join('');
+ $('yl').innerHTML=CH.map(c=>`<span>${c[0]}</span>`).join('');}
+
+/* steps */
+const ST=[[['Nosūtiet rasējumu','Send your drawing'],['DXF vai DWG griešanai, PDF locīšanai. Vairākām detaļām Excel ar nosaukumiem, daudzumiem un materiāliem.','DXF or DWG for cutting, PDF for bending. For several parts, an Excel list with names, quantities and materials.']],
+[['Cena 24 h laikā','Quote within 24 h'],['Ja informācija ir pilnīga, cenas piedāvājumu sūtām 24 stundu laikā.','With complete information, we send a quote within 24 hours.']],
+[['Ražošana','Production'],['Standarta izpilde 3–4 darba dienas. Termiņu saskaņojam iepriekš, ražošana strādā 24/7.','Standard lead time is 3–4 working days. The deadline is agreed in advance, production runs 24/7.']],
+[['Gatavas detaļas','Finished parts'],['Detaļas gatavas jūsu konstrukcijai. Apmaksas noteikumi pēc vienošanās.','Parts ready for your assembly. Payment terms by agreement.']]];
+let si=0,stT;
+function renderSteps(){$('steps').innerHTML=ST.map((s,i)=>`<button class="st${i===si?' on':''}" data-i="${i}"><div class="n">0${i+1}</div><h3>${T(...s[0])}</h3><p>${T(...s[1])}</p></button>`).join('')}
+function stepAuto(){clearInterval(stT);stT=setInterval(()=>{si=(si+1)%4;renderSteps()},5000)}
+$('steps').onclick=e=>{const b=e.target.closest('.st');if(b){si=+b.dataset.i;renderSteps();stepAuto()}};
+/* faq */
+const FQ=[[['Kādus metālus apstrādājat?','Which metals do you process?'],['Melno tēraudu, nerūsējošo tēraudu, alumīniju un citus metālus.','Carbon steel, stainless steel, aluminium and other metals.']],
+[['Kādā formātā sūtīt rasējumus?','In which format should I send drawings?'],['Griešanai DXF vai DWG, katrai detaļai atsevišķs izklājums. Locīšanas rasējumus var sūtīt PDF. Vairākām detaļām pievienojiet Excel ar nosaukumiem, daudzumiem un materiāliem.','DXF or DWG for cutting, a separate layout for each part. Bending drawings can be sent as PDF. For several parts, add an Excel file with names, quantities and materials.']],
+[['Cik ātri saņemšu cenas piedāvājumu?','How fast will I get a quote?'],['24 stundu laikā, ja pieprasījumā ir pareiza informācija.','Within 24 hours if the request has correct information.']],
+[['Cik ilgi tiek izpildīts pasūtījums?','How long does an order take?'],['Atkarīgs no daudzuma un sarežģītības, termiņu saskaņojam iepriekš. Standarta izpilde 3–4 darba dienas.','It depends on quantity and complexity; the deadline is agreed in advance. Standard lead time is 3–4 working days.']],
+[['Vai varat griezt klienta materiālu?','Can you cut customer-supplied material?'],['Jā.','Yes.']],
+[['Kāds ir minimālais pasūtījums?','What is the minimum order?'],['Pēc vienošanās.','By agreement.']],
+[['Vai izgatavojat caurules un leņķus?','Do you make pipes and angles?'],['Paši tos neražojam, jo specializējamies metāla lokšņu griešanā un locīšanā. Ja vajag, pasūtījumu pabeidzam ar apakšuzņēmējiem.','We don\'t make them ourselves, since we specialise in sheet cutting and bending. When needed, we complete the order with subcontractors.']],
+[['Vai pārdodat metālu?','Do you sell raw metal?'],['Jā, sadarbībā ar Baltic Steel Group.','Yes, in partnership with Baltic Steel Group.']]];
+function renderFaq(){$('faqs').innerHTML=FQ.map((f,i)=>`<details${i===0?' open':''}><summary>${T(...f[0])}<span class="pl" aria-hidden="true">+</span></summary><p>${T(...f[1])}</p></details>`).join('')}
+function renderSel(){$('selS').innerHTML=[T('Lāzergriešana','Laser cutting'),T('CNC locīšana','CNC bending'),T('Plazmas griešana','Plasma cutting'),T('Metināšana un krāsošana','Welding and painting'),T('Pilns cikls','Full cycle')].map(x=>`<option>${x}</option>`).join('')}
+$('fl').addEventListener('change',e=>{const f=[...e.target.files].map(x=>x.name);if(f.length)$('flt').innerHTML=`<b style="color:var(--ink)">${f.length} ${T('fails(-i)','file(s)')}</b><br>${f.join(', ')}`});
+$('form').addEventListener('submit',e=>{e.preventDefault();$('ok').style.display='block'});
+
+/* lazy video, reveal */
+const vo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.2});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);if(x.target.id==='chart'){chartOn=true;document.querySelectorAll('#bars i').forEach(i=>i.style.height=i.dataset.h+'%')}}}),{threshold:.15});
+
+function setLang(l){L=l;document.documentElement.lang=l;try{localStorage.setItem('emj-l',l)}catch(e){}
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ renderSvc();renderTrust();renderMats();check();renderWorks();renderChart();renderSteps();renderFaq();renderSel();}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(L);stepAuto();
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('video.lazy').forEach(v=>vo.observe(v));
+document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,suf=el.dataset.s||'',t0=performance.now()+600;
+ const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1600));el.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+const prog=$('prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});clearInterval(stT)}
+}
+</script>
+</body>
+</html>
