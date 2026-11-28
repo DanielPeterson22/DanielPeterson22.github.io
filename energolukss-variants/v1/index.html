@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energolukss — Variant A</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#A51C30;--ink:#16181B;--mut:#62666C;--paper:#F6F4F0;--line:#D9D5CD;--max:1280px;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}
+.wrap{max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.serif{font-family:Lora,Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.lab{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:40px;height:88px}
+header img{height:42px}
+nav{display:flex;gap:32px;margin-left:auto;font-size:14px;font-weight:500}
+nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 26px;font-size:14px;font-weight:600;letter-spacing:.04em;border:1px solid var(--ink);transition:.2s}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.p:hover{background:#8E1330}
+.btn:hover{background:var(--ink);color:#fff}
+.hero{padding:clamp(56px,7vw,96px) 0 0}
+.hero .top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.hero h1{grid-column:1/9;font-size:clamp(48px,6.4vw,96px);line-height:1.02}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero .side{grid-column:9/13;padding-bottom:12px}
+.hero .side p{color:var(--mut);font-size:17px}
+.hero .side .btn{margin-top:28px}
+.hero .ph{margin-top:clamp(48px,6vw,80px);height:min(62vh,600px);background:url(../img/news-delska.jpg) center 60%/cover;position:relative}
+.hero .ph span{position:absolute;left:24px;bottom:20px;color:#fff;font-size:13px;letter-spacing:.06em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.nums div{padding:40px 24px 40px 0;border-right:1px solid var(--line)}.nums div+div{padding-left:28px}.nums div:last-child{border-right:0}
+.nums b{display:block;font:500 clamp(40px,4vw,60px)/1 Lora,serif;color:var(--red)}
+.nums span{display:block;margin-top:12px;font-size:14px;color:var(--mut)}
+.sec{padding:clamp(72px,9vw,120px) 0}
+.sh{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:48px}
+.sh .lab{grid-column:1/4;padding-top:14px}.sh h2{grid-column:4/13;font-size:clamp(34px,3.6vw,52px);line-height:1.1}
+.list{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:center;transition:background .3s}
+.row:hover{background:#EFECE6}
+.row .n{grid-column:1/2;font-size:13px;color:var(--mut)}
+.row h3{grid-column:2/6;font:500 28px/1.15 Lora,serif}
+.row p{grid-column:6/11;color:var(--mut)}
+.row img{grid-column:11/13;height:70px;width:100%;object-fit:contain;mix-blend-mode:multiply}
+.inds{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ind{background:var(--paper)}
+.ind img{aspect-ratio:3/2;width:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .6s}
+.ind:hover img{filter:none}
+.ind div{padding:20px 22px 26px}.ind h3{font:500 22px Lora,serif}.ind p{color:var(--mut);font-size:14px;margin-top:6px}
+.cta{background:var(--ink);color:#fff}
+.cta .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-block:88px;align-items:end}
+.cta h2{grid-column:1/9;font-size:clamp(36px,4vw,60px);line-height:1.08}
+.cta .r{grid-column:9/13}.cta .r a{display:block}.cta .t{font:500 34px Lora,serif;color:#fff}.cta .m{color:#B9BEC4;margin-top:6px}
+.cta .btn{margin-top:28px;border-color:#fff;color:#fff}.cta .btn:hover{background:#fff;color:var(--ink)}
+footer{background:var(--ink);color:#8C9298;font-size:13px;border-top:1px solid #2A2D31}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:24px}footer b{color:#fff;font-weight:500}
+.rv{opacity:0;transform:translateY(18px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){nav{display:none}.hero h1,.hero .side,.sh .lab,.sh h2,.cta h2,.cta .r{grid-column:1/-1}.row{grid-template-columns:40px 1fr}.row h3,.row p{grid-column:2}.row img{display:none}.inds{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr}.nums div{border-right:0;padding-left:0!important;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.inds{grid-template-columns:1fr}header .btn{display:none}}
+</style></head><body>
+<header><div class="wrap"><img src="../img/logo-red.png" alt="Energolukss"><nav><a href="#">Solutions</a><a href="#">Equipment</a><a href="#">Service</a><a href="#">Rental</a><a href="#">Projects</a><a href="#">Contact</a></nav><a class="btn p" href="#c">Request a quote</a></div></header>
+<section class="hero"><div class="wrap">
+<div class="top"><h1 class="serif rv">Power supply that does not <em>fail</em>.</h1>
+<div class="side rv"><div class="lab" style="margin-bottom:14px">Since 1997 · Latvia</div><p>Generators, UPS, BESS and power conversion. Engineered, installed and serviced by one team.</p><a class="btn" href="#e">Equipment</a></div></div>
+<div class="ph rv"><span>Backup power plant · DELSKA data centre, Riga</span></div>
+<div class="nums"><div><b>1997</b><span>Founded</span></div><div><b>3,654</b><span>Generators sold</span></div><div><b>2,923</b><span>Projects delivered</span></div><div><b>24/7</b><span>Support for contract clients</span></div></div>
+</div></section>
+<section class="sec" id="e"><div class="wrap">
+<div class="sh"><div class="lab">01 — Equipment</div><h2 class="serif">Six product lines. One engineering standard.</h2></div>
+<div class="list">
+<div class="row rv"><span class="n">01</span><h3>Generators</h3><p>Portable and stationary gensets for standby and prime power.</p><img src="../img/p-generators.jpg" alt=""></div>
+<div class="row rv"><span class="n">02</span><h3>UPS</h3><p>Uninterruptible power for critical and IT loads.</p><img src="../img/p-ups.jpg" alt=""></div>
+<div class="row rv"><span class="n">03</span><h3>Batteries &amp; BESS</h3><p>Battery systems and energy storage.</p><img src="../img/p-batteries.jpg" alt=""></div>
+<div class="row rv"><span class="n">04</span><h3>Solar energy</h3><p>PV systems with storage.</p><img src="../img/p-solar.jpg" alt=""></div>
+<div class="row rv"><span class="n">05</span><h3>EV charging</h3><p>AC and DC charging infrastructure.</p><img src="../img/p-ev.jpg" alt=""></div>
+<div class="row rv"><span class="n">06</span><h3>Power conversion</h3><p>Frequency converters, reactive power compensation, components.</p><img src="../img/p-components.jpg" alt=""></div>
+</div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sh"><div class="lab">02 — Industries</div><h2 class="serif">Where downtime is not an option.</h2></div>
+<div class="inds">
+<div class="ind rv"><img src="../img/ind-it.jpg" alt=""><div><h3>IT &amp; telecom</h3><p>UPS, gensets and switchboards as one system.</p></div></div>
+<div class="ind rv"><img src="../img/ind-critical.jpg" alt=""><div><h3>Critical infrastructure</h3><p>Long-term responsibility for operation.</p></div></div>
+<div class="ind rv"><img src="../img/ind-defence.jpg" alt=""><div><h3>Defence</h3><p>Power solutions for crisis situations.</p></div></div>
+<div class="ind rv"><img src="../img/ind-manufacturing.jpg" alt=""><div><h3>Manufacturing</h3><p>Production continuity during outages.</p></div></div>
+<div class="ind rv"><img src="../img/ind-energy.jpg" alt=""><div><h3>Energy</h3><p>Grid stability and energy storage.</p></div></div>
+<div class="ind rv"><img src="../img/ind-construction.jpg" alt=""><div><h3>Construction &amp; events</h3><p>Temporary power, 24/7/365 rental.</p></div></div>
+</div></div></section>
+<section class="cta" id="c"><div class="wrap"><h2 class="serif">Specify the load. We engineer the rest.</h2><div class="r"><a class="t" href="tel:+37167542223">+371 67542223</a><a class="m" href="mailto:info@energolukss.lv">info@energolukss.lv</a><a class="btn" href="#">Request a quote</a></div></div></section>
+<footer><div class="wrap"><span>© 2026 SIA Energolukss</span><span>Website concept by <b>Daniel Peterson</b> · +371 22025947</span></div></footer>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e))</script>
+</body></html>
