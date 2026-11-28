@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel PROFI — Sheet metal processing in Latvia</title>
+<meta name="description" content="Laser cutting, bending, welding and final assembly of sheet metal parts. Send a drawing, get a quote within 4 hours.">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0F3B45;--mid:#1F6168;--teal:#00AEBB;--teal-d:#008F99;--ink:#101719;--bg:#0D1315;--panel:#141C1F;--line:#24302F;--mut:#8FA3A6;--light:#F1F5F5;--spark:#FF9A3C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--bg);color:#E9F0F0;font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(72px,9vw,128px) 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.h2{font-size:clamp(30px,4vw,50px);line-height:1.08;font-weight:500}
+.lead{color:var(--mut);font-size:18px;max-width:620px;margin:18px 0 0;font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;font:600 15px Montserrat;letter-spacing:.02em;border:0;cursor:pointer;transition:transform .2s,background-color .2s,color .2s,border-color .2s;border-radius:2px}
+.btn:hover{transform:translateY(-2px)}
+.b-teal{background:var(--teal);color:#04262B}.b-teal:hover{background:#19C6D3}
+.b-line{border:1.5px solid rgba(255,255,255,.5);color:#fff}.b-line:hover{border-color:var(--teal);color:var(--teal)}
+.b-dark{background:var(--deep);color:#fff}.b-dark:hover{background:var(--mid)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(13,19,21,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+header .logo img{height:34px;width:auto}
+nav{display:flex;gap:30px;font-size:14px;font-weight:500}
+nav a{position:relative;padding:6px 0;color:#C9D6D7}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--teal);transition:width .3s}
+nav a:hover{color:#fff}nav a:hover::after{width:100%}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--teal);z-index:50}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#2E7372 0%,#164F59 45%,#0D1315 100%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000 40%,#000);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-block:clamp(64px,8vw,110px) clamp(56px,7vw,90px)}
+.hero h1{font-size:clamp(38px,5.2vw,70px);line-height:1.04;font-weight:600}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:19px;color:#D2E0E1;max-width:540px;margin:24px 0 34px;font-weight:400}
+.up{opacity:0;transform:translateY(24px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}
+@keyframes up{to{opacity:1;transform:none}}
+.cutter{position:relative;aspect-ratio:10/7;background:rgba(5,20,24,.55);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -40px #000}
+.cutter svg{width:100%;height:100%;display:block}
+.cutter .tag{position:absolute;left:16px;top:14px;font-size:12px;font-weight:600;letter-spacing:.12em;color:#BFE9EC;display:flex;gap:8px;align-items:center}
+.cutter .tag i{width:8px;height:8px;border-radius:50%;background:var(--spark);box-shadow:0 0 10px var(--spark);animation:blink 1.2s infinite}
+.cutter .read{position:absolute;right:16px;bottom:14px;font:500 12px Montserrat;color:#BFE9EC;letter-spacing:.06em}
+@keyframes blink{50%{opacity:.3}}
+/* stats */
+.stats{background:#11191B;border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats div{padding:38px 18px 40px 0;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats div+div{padding-left:28px}
+.stats b{display:block;font-size:clamp(32px,4vw,54px);font-weight:500;line-height:1;color:#fff}
+.stats span{display:block;margin-top:10px;color:var(--mut);font-size:14px}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+/* services */
+.svc-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:48px;background:var(--line)}
+.svc-tabs button{background:var(--panel);border:0;color:#C9D6D7;text-align:left;padding:22px 22px 20px;cursor:pointer;font:500 17px Montserrat;position:relative;transition:background .25s,color .25s}
+.svc-tabs button small{display:block;font-size:12px;color:var(--mut);letter-spacing:.12em;margin-bottom:6px}
+.svc-tabs button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--teal);transition:width .4s}
+.svc-tabs button[aria-selected=true]{background:#1A2528;color:#fff}.svc-tabs button[aria-selected=true]::after{width:100%}
+.svc-tabs button:hover{color:#fff}
+.svc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2px;background:var(--line)}
+.svc>div{background:#1A2528}
+.anim{position:relative;aspect-ratio:16/11;background:radial-gradient(ellipse at 50% 70%,#163A40,#0F1A1D 70%)}
+.anim svg{position:absolute;inset:0;width:100%;height:100%}
+.svc .info{padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:18px}
+.svc .info h3{font-size:clamp(26px,2.6vw,34px);font-weight:500}
+.svc .info p{margin:0;color:#B8C8CA}
+.svc .photo{aspect-ratio:16/10;overflow:hidden;background:#0F1A1D}
+.svc .photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.svc .info:hover .photo img{transform:scale(1.05)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{border:1px solid #2F4246;padding:8px 12px;font-size:13px;font-weight:500;color:#DDEBEC}
+.fade{animation:fd .5s ease}@keyframes fd{from{opacity:.15}}
+/* route */
+.route{background:var(--light);color:var(--ink)}
+.route .lead{color:#51656A}
+.route-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:48px}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stages button{min-height:92px;border:1.5px solid #C9D5D7;background:#fff;text-align:left;padding:18px 20px;cursor:pointer;font:600 17px Montserrat;color:var(--ink);transition:all .25s;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stages button i{width:24px;height:24px;border:1.5px solid #9AAEB1;display:flex;align-items:center;justify-content:center;flex:none;transition:all .25s}
+.stages button[aria-pressed=true]{border-color:var(--deep);background:var(--deep);color:#fff}
+.stages button[aria-pressed=true] i{background:var(--teal);border-color:var(--teal)}
+.stages button[aria-pressed=true] i::after{content:"";width:6px;height:11px;border:solid #04262B;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.routeviz{background:var(--deep);color:#fff;padding:32px;position:relative}
+.routeviz svg{width:100%;height:auto;display:block}
+.routeviz .res{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-top:18px}
+.routeviz .res b{font-size:clamp(28px,3vw,40px);font-weight:500;line-height:1}
+.routeviz .res span{color:#A9CFD3;font-size:15px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:34px;height:2px;background:var(--line)}
+.steps .bar{position:absolute;left:0;top:34px;height:2px;background:var(--teal);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.step{position:relative;padding-right:22px;cursor:pointer;background:none;border:0;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.step .n{width:70px;height:70px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:300;transition:all .35s;position:relative;z-index:1}
+.step.on .n,.step.done .n{border-color:var(--teal)}
+.step.on .n{background:var(--teal);color:#04262B;font-weight:600;transform:scale(1.08)}
+.step h3{font-size:16px;font-weight:600;margin:22px 0 8px;letter-spacing:.02em}
+.step p{margin:0;color:var(--mut);font-size:14px}
+.step.on h3{color:var(--teal)}
+.files{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px;align-items:center}
+.file{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:14px 18px;background:var(--panel)}
+.file b{font-size:14px;letter-spacing:.06em}.file span{color:var(--mut);font-size:13px}
+.clock{display:flex;align-items:center;gap:14px;margin-left:auto}
+.clock svg{width:56px;height:56px}
+.clock b{font-size:28px;font-weight:500}.clock span{display:block;color:var(--mut);font-size:13px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:48px}
+.gal button{padding:0;border:0;background:#0F1A1D;cursor:zoom-in;overflow:hidden;aspect-ratio:3/5;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(.85)}
+.gal button:hover img{transform:scale(1.08);filter:saturate(1.05)}
+.gal button span{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(0deg,rgba(6,16,18,.9),transparent);font-size:13px;font-weight:500;text-align:left;color:#fff;transform:translateY(100%);transition:transform .4s}
+.gal button:hover span{transform:none}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(5,10,12,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.open{display:flex;animation:fd .25s}
+.lb img{max-height:86vh;max-width:min(92vw,900px);width:auto;object-fit:contain}
+.lb .x{position:absolute;top:18px;right:18px}
+/* industries */
+.inds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);margin-top:48px}
+.ind{background:var(--panel);padding:34px 30px;position:relative;overflow:hidden;transition:background .3s}
+.ind:hover{background:#1A2528}
+.ind .mk{width:40px;opacity:.9;transition:transform .8s}
+.ind:hover .mk{transform:rotate(90deg)}
+.ind h3{font-size:22px;font-weight:500;margin:22px 0 8px}.ind p{margin:0;color:var(--mut)}
+/* reviews */
+.reviews{background:linear-gradient(120deg,#164F59,#0F3B45)}
+.revs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+.rev{border-top:2px solid var(--teal);padding-top:28px}
+.rev blockquote{margin:0;font-size:clamp(20px,2.2vw,28px);line-height:1.35;font-weight:400}
+.rev cite{display:block;margin-top:20px;font-style:normal;font-weight:600}
+.rev cite span{color:var(--teal);margin-left:10px;font-weight:500}
+.note{color:#9FC4C8;font-size:13px;margin-top:28px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.ci{display:grid;gap:22px;margin-top:36px;font-size:17px}
+.ci small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:4px;font-weight:600}
+form{display:grid;gap:14px;background:var(--panel);padding:34px;border:1px solid var(--line)}
+label{font-size:13px;font-weight:500;color:var(--mut)}
+input,textarea,select{display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #2F4246;background:#0F1719;color:#fff;font:16px Montserrat}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+.ok{display:none;border-left:3px solid var(--teal);padding:14px 16px;background:#0F1719;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding-block:34px}
+footer img{height:28px;width:auto}
+.credit{color:#fff}.credit b{font-weight:600}
+@media(max-width:980px){nav{display:none}.hero .wrap,.svc,.route-box,.contact,.revs{grid-template-columns:1fr}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:1fr;gap:18px}.steps::before,.steps .bar{display:none}.step{display:grid;grid-template-columns:70px 1fr;gap:4px 18px;align-items:center}.step h3{margin:0}.step p{grid-column:2}.inds{grid-template-columns:1fr}}
+@media(max-width:640px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-right:0;padding-left:0!important}.svc-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:1fr}header .btn{display:none}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.clock{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header><div class="wrap">
+<a href="#top" class="logo" aria-label="Steel PROFI home"><img src="img/logo-white.png" alt="Steel PROFI"></a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#route">Your route</a><a href="#process">How we work</a><a href="#workshop">Workshop</a><a href="#contact">Contact</a></nav>
+<a href="#contact" class="btn b-teal">Get a quote</a>
+</div></header>
+
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<div class="eyebrow up">Sheet metal processing · Latvia</div>
+<h1 class="up d1">Cut. Bent. Welded. Assembled. <em>One partner.</em></h1>
+<p class="up d2">Steel PROFI makes metal parts and structures to your drawing: fully automated laser cutting, CNC bending, certified welding and final assembly, on time.</p>
+<div class="up d3" style="display:flex;flex-wrap:wrap;gap:12px"><a href="#contact" class="btn b-teal">Send a drawing</a><a href="#services" class="btn b-line">See what we do</a></div>
+</div>
+<div class="cutter up d4" aria-label="Animation: laser cutting a part">
+<svg id="laserSvg" viewBox="0 0 600 420" aria-hidden="true">
+<defs>
+<pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.06)"/></pattern>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#FFD7A8"/><stop offset=".6" stop-color="#FF9A3C" stop-opacity=".5"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="40" y="50" width="520" height="320" fill="#1D3439" stroke="#3E6067"/>
+<rect x="40" y="50" width="520" height="320" fill="url(#gr)"/>
+<g id="partFill" opacity="0"><path id="partShape" fill="#2B5158" stroke="none"/></g>
+<path id="cutDone" fill="none" stroke="#FF9A3C" stroke-width="2.4" stroke-linecap="round"/>
+<path id="cutPath" fill="none" stroke="none" d="M150 120 H400 L470 190 V300 H150 Z M215 190 m-28 0 a28 28 0 1 0 56 0 a28 28 0 1 0 -56 0 M330 250 m-18 0 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 M400 250 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0"/>
+<g id="sparks"></g>
+<g id="head">
+<line x1="0" y1="-220" x2="0" y2="-24" stroke="rgba(255,255,255,.15)" stroke-width="18"/>
+<rect x="-16" y="-48" width="32" height="30" fill="#C9D6D7"/><path d="M-10 -18 L10 -18 L4 -4 L-4 -4Z" fill="#9FB1B3"/>
+<circle r="26" fill="url(#glow)"/>
+<g stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9" id="rays"><line x1="0" y1="-10" x2="0" y2="-16"/><line x1="10" y1="0" x2="18" y2="0"/><line x1="0" y1="10" x2="0" y2="16"/><line x1="7" y1="7" x2="13" y2="13"/><line x1="-7" y1="7" x2="-13" y2="13"/><line x1="7" y1="-7" x2="13" y2="-13"/><line x1="-7" y1="-7" x2="-13" y2="-13"/></g>
+<circle r="4" fill="#fff"/>
+</g>
+</svg>
+<div class="tag"><i></i>LASER CUTTING · LIVE</div>
+<div class="read" id="readout">X 150.0 · Y 120.0</div>
+</div>
+</div>
+</section>
+
+<section class="stats" aria-label="Steel PROFI in numbers"><div class="wrap">
+<div><b><span data-n="2000">0</span> m²</b><span>production area</span></div>
+<div><b>&gt;<span data-n="200">0</span> t</b><span>raw material in stock</span></div>
+<div><b><span data-n="3">0</span> days</b><span>minimum delivery time</span></div>
+<div><b>24/7</b><span>working hours</span></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+<div class="rv"><div class="eyebrow">Services</div><h2 class="h2">Four processes. One order. One contact.</h2><p class="lead">Pick a process to see how it works and what we can do.</p></div>
+<div class="svc-tabs rv" role="tablist" id="svcTabs"></div>
+<div class="svc rv" id="svc">
+<div class="anim" id="anim"></div>
+<div class="info" id="svcInfo"></div>
+</div>
+</div></section>
+
+<section class="band route" id="route"><div class="wrap">
+<div class="rv"><div class="eyebrow">Build your route</div><h2 class="h2">What does your part need?</h2><p class="lead">Select the steps. Every step stays under one roof, from a flat sheet to a finished structure.</p></div>
+<div class="route-box">
+<div class="stages rv" id="stages"></div>
+<div class="routeviz rv">
+<svg viewBox="0 0 520 170" id="routeSvg" aria-hidden="true"></svg>
+<div class="res"><div><b id="rN">4 steps</b><br><span id="rT">One partner. No hand-offs between suppliers.</span></div><a href="#contact" class="btn b-teal">Request this route</a></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+<div class="rv"><div class="eyebrow">How we work</div><h2 class="h2">From drawing to delivery in five steps.</h2></div>
+<div class="steps rv" id="steps"><div class="bar" id="stepBar"></div></div>
+<div class="files rv">
+<div class="file"><b>DWG</b><span>scale 1:1</span></div>
+<div class="file"><b>STEP</b><span>3D model</span></div>
+<div class="clock"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="#24302F" stroke-width="3"/><circle id="clk" cx="28" cy="28" r="25" fill="none" stroke="#00AEBB" stroke-width="3" stroke-dasharray="157" stroke-dashoffset="157" transform="rotate(-90 28 28)" stroke-linecap="round"/></svg><div><b>4 hours</b><span>to prepare your quote</span></div></div>
+</div>
+</div></section>
+
+<section class="band" id="workshop" style="padding-top:0"><div class="wrap">
+<div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px"><div><div class="eyebrow">Workshop</div><h2 class="h2">Inside Steel PROFI.</h2></div><p class="lead" style="max-width:420px;margin:0">TRUMPF TruBend bending, automated laser cutting, raw material in stock.</p></div>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="rv"><div class="eyebrow">Industries</div><h2 class="h2">For clients with high quality requirements.</h2></div>
+<div class="inds">
+<div class="ind rv"><img class="mk" src="img/mark.png" alt=""><h3>Machine building</h3><p>Sheet metal parts and welded assemblies for equipment manufacturers.</p></div>
+<div class="ind rv"><img class="mk" src="img/mark.png" alt=""><h3>Food industry</h3><p>Stainless steel parts and structures, welded by certified specialists.</p></div>
+<div class="ind rv"><img class="mk" src="img/mark.png" alt=""><h3>Defense</h3><p>Technically demanding projects with strict quality control.</p></div>
+</div>
+</div></section>
+
+<section class="band reviews"><div class="wrap">
+<div class="rv"><div class="eyebrow" style="color:#7FE3EA">What clients say</div><h2 class="h2">Trusted by manufacturers.</h2></div>
+<div class="revs">
+<div class="rev rv"><blockquote>“We have been working with Steel PROFI for several years and are very satisfied. A professional approach, modern systems and transparency. I definitely recommend them.”</blockquote><cite>Mārtiņš<span>SIA “PERUZA”</span></cite></div>
+<div class="rev rv"><blockquote>“Quality as expected, good communication.”</blockquote><cite>Oskar Helgason<span>ISTAK</span></cite></div>
+</div>
+<p class="note rv">Reviews from steelprofi.lv, translated from Latvian.</p>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+<div class="rv"><div class="eyebrow">Get a quote</div><h2 class="h2">Send a drawing.<br>Get a price within 4 hours.</h2>
+<div class="ci">
+<div><small>Email</small><a href="mailto:sales@steelprofi.lv">sales@steelprofi.lv</a></div>
+<div><small>Laser cutting, bending</small><a href="tel:+37127885882">+371 27 885 882</a></div>
+<div><small>Assembly</small><a href="tel:+37125711811">+371 25 711 811</a></div>
+<div><small>Address</small>Noliktavu iela 7, Dreiliņi, Stopiņu pagasts, Ropažu novads, LV-2130, Latvia</div>
+<div><small>Hours</small>Mon–Fri 8:00–17:00</div>
+</div></div>
+<form class="rv" id="form">
+<label>Name<input name="n" required autocomplete="name"></label>
+<label>Email<input name="e" type="email" required autocomplete="email"></label>
+<label>Phone<input name="p" type="tel" autocomplete="tel"></label>
+<label>Service<select name="s"><option>Laser cutting</option><option>Bending</option><option>Welding</option><option>Final assembly</option><option>Full cycle</option></select></label>
+<label>Drawing (DWG 1:1 or STEP)<input type="file" name="f" accept=".dwg,.step,.stp,.pdf,.dxf"></label>
+<label>Message<textarea name="m" rows="4" required placeholder="Material, thickness, quantity, deadline"></textarea></label>
+<button class="btn b-teal" type="submit">Send request</button>
+<div class="ok" id="ok">Thank you. This is a concept page, so nothing was sent. On the live site this request would go to the Steel PROFI sales team.</div>
+</form>
+</div></section>
+
+<footer><div class="wrap">
+<img src="img/logo-white.png" alt="Steel PROFI">
+<span>SIA Steel PROFI · Dreiliņi, Latvia · sales@steelprofi.lv</span>
+<span class="credit">Website concept by <b>Daniel Peterson</b> · +371 22025947</span>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img id="lbImg" alt=""><button class="btn b-line x" id="lbX">Close</button></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const vis=new Set();const visObs=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target)));
+
+/* ---------- HERO LASER ---------- */
+const svg=document.getElementById('laserSvg'),path=document.getElementById('cutPath'),done=document.getElementById('cutDone'),head=document.getElementById('head'),sparksG=document.getElementById('sparks'),readout=document.getElementById('readout'),pf=document.getElementById('partFill');
+document.getElementById('partShape').setAttribute('d',path.getAttribute('d'));document.getElementById('partShape').setAttribute('fill-rule','evenodd');
+visObs.observe(svg);
+const L=path.getTotalLength();done.setAttribute('d',path.getAttribute('d'));done.style.strokeDasharray=L;done.style.strokeDashoffset=L;
+const sp=[];for(let i=0;i<26;i++)sp.push({c:el('circle',{r:1.6,fill:'#FFC27A',opacity:0},sparksG),x:0,y:0,vx:0,vy:0,l:0});
+let t0=performance.now(),last=t0;const CUT=7000,HOLD=1800;
+function laser(now){
+ const dt=Math.min(50,now-last);last=now;
+ if(vis.has(svg)){
+  let t=(now-t0)%(CUT+HOLD);const k=Math.min(1,t/CUT);const d=k*L;
+  const p=path.getPointAtLength(Math.max(.01,d));
+  head.setAttribute('transform',`translate(${p.x} ${p.y})`);
+  done.style.strokeDashoffset=L-d;
+  pf.setAttribute('opacity',k>=1?Math.min(1,(t-CUT)/500):0);
+  head.style.opacity=k>=1?Math.max(0,1-(t-CUT)/400):1;
+  readout.textContent=`X ${(p.x-40).toFixed(1)} · Y ${(p.y-50).toFixed(1)}`;
+  sp.forEach(s=>{if(s.l<=0&&k<1&&Math.random()<.35){s.x=p.x;s.y=p.y;const a=Math.random()*Math.PI*2,v=.08+Math.random()*.22;s.vx=Math.cos(a)*v;s.vy=Math.sin(a)*v-.05;s.l=300+Math.random()*400}
+   if(s.l>0){s.l-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=.0006*dt;s.c.setAttribute('cx',s.x);s.c.setAttribute('cy',s.y);s.c.setAttribute('opacity',Math.max(0,s.l/700))}else s.c.setAttribute('opacity',0)});
+ }
+ requestAnimationFrame(laser);
+}
+if(RM){done.style.strokeDashoffset=0;pf.setAttribute('opacity',1);head.style.opacity=0}else requestAnimationFrame(laser);
+
+/* ---------- SERVICES ---------- */
+const S=[
+{k:'laser',n:'01',t:'Laser cutting',p:'A fully automated sheet metal laser cutting system that makes your parts with the highest precision.',f:['Fully automated','Sheet metal','To your drawing'],img:'laser'},
+{k:'bend',n:'02',t:'Sheet bending',p:'Bending of metal parts for medium and large repeat orders.',f:['Up to 3000 mm','Up to 1000 kN','TRUMPF TruBend'],img:'bending'},
+{k:'weld',n:'03',t:'Welding',p:'Certified TIG / MIG welding specialists produce steel parts and structures of different complexity, with quality and on time. Stainless steel welding since 2019.',f:['TIG / MIG','Certified welders','Stainless steel'],img:'welding'},
+{k:'asm',n:'04',t:'Final assembly',p:'Design, prototyping and assembly services. We also consult on how to build your structure.',f:['Design','Prototyping','Assembly'],img:'assembly'}];
+const tabs=document.getElementById('svcTabs'),anim=document.getElementById('anim'),info=document.getElementById('svcInfo');
+tabs.innerHTML=S.map((s,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><small>${s.n}</small>${s.t}</button>`).join('');
+let cur=-1,auto=true,animFn=null;visObs.observe(anim);
+function showSvc(i){if(i===cur)return;cur=i;tabs.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));const s=S[i];
+ info.innerHTML=`<div class="eyebrow" style="margin:0">${s.n} / 04</div><h3>${s.t}</h3><p>${s.p}</p><div class="facts">${s.f.map(x=>`<span>${x}</span>`).join('')}</div><div class="photo"><img src="img/${s.img}.jpg" alt="${s.t} at Steel PROFI"></div><div><a href="#contact" class="btn b-teal">Ask about ${s.t.toLowerCase()}</a></div>`;
+ info.classList.remove('fade');void info.offsetWidth;info.classList.add('fade');
+ anim.innerHTML='';const g=el('svg',{viewBox:'0 0 640 440'},anim);animFn=BUILD[s.k](g);anim.classList.remove('fade');void anim.offsetWidth;anim.classList.add('fade');}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){auto=false;showSvc(+b.dataset.i)}});
+setInterval(()=>{if(auto&&vis.has(anim))showSvc((cur+1)%4)},7000);
+
+const BUILD={
+laser(g){
+ el('rect',{x:70,y:250,width:500,height:16,fill:'#3E6067'},g);
+ for(let i=0;i<14;i++)el('path',{d:`M${90+i*36} 266 l12 40 l12 -40`,fill:'#22383C'},g);
+ el('rect',{x:70,y:236,width:500,height:14,fill:'#7E9EA3'},g);
+ const cut=el('line',{x1:120,y1:243,x2:120,y2:243,stroke:'#FF9A3C','stroke-width':3},g);
+ const h=el('g',{},g);el('rect',{x:-26,y:-150,width:52,height:90,fill:'#C9D6D7'},h);el('rect',{x:-26,y:-150,width:52,height:12,fill:'#00AEBB'},h);el('path',{d:'M-16 -60 H16 L6 -18 H-6Z',fill:'#9FB1B3'},h);
+ const beam=el('line',{x1:0,y1:-18,x2:0,y2:0,stroke:'#FFE2C2','stroke-width':3},h);el('circle',{r:22,fill:'url(#glow)'},h);
+ const ps=[];for(let i=0;i<30;i++)ps.push({c:el('line',{stroke:'#FFB15C','stroke-width':1.6,'stroke-linecap':'round',opacity:0},g),l:0});
+ const lab=el('text',{x:70,y:380,fill:'#8FA3A6','font-size':15,'font-family':'Montserrat'},g);lab.textContent='Automated cutting · sheet metal';
+ return (t,dt)=>{const k=(t%4200)/4200,x=120+k*400;h.setAttribute('transform',`translate(${x} 243)`);cut.setAttribute('x2',x);
+  ps.forEach(p=>{if(p.l<=0&&Math.random()<.5){p.x=x;p.y=250;const a=Math.PI/2+(Math.random()-.5)*1.4,v=.15+Math.random()*.3;p.vx=Math.cos(a)*v-.1;p.vy=Math.sin(a)*v;p.l=350+Math.random()*300}
+   if(p.l>0){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.0005*dt;p.c.setAttribute('x1',p.x);p.c.setAttribute('y1',p.y);p.c.setAttribute('x2',p.x-p.vx*25);p.c.setAttribute('y2',p.y-p.vy*25);p.c.setAttribute('opacity',p.l/600)}else p.c.setAttribute('opacity',0)})}},
+bend(g){
+ el('path',{d:'M250 330 H390 V420 H250Z',fill:'#3E6067'},g);
+ const die=el('path',{d:'M250 330 L300 330 L320 372 L340 330 L390 330',fill:'none',stroke:'#7E9EA3','stroke-width':4},g);
+ const punch=el('g',{},g);el('rect',{x:270,y:60,width:100,height:120,fill:'#C9D6D7'},punch);el('rect',{x:270,y:60,width:100,height:10,fill:'#00AEBB'},punch);el('path',{d:'M290 180 H350 L320 250Z',fill:'#9FB1B3'},punch);
+ const sheet=el('polyline',{fill:'none',stroke:'#E2ECED','stroke-width':7,'stroke-linejoin':'round','stroke-linecap':'round'},g);
+ const ang=el('text',{x:430,y:200,fill:'#00AEBB','font-size':34,'font-family':'Montserrat','font-weight':500},g);
+ const lab=el('text',{x:70,y:60,fill:'#8FA3A6','font-size':15,'font-family':'Montserrat'},g);lab.textContent='up to 3000 mm · up to 1000 kN';
+ return t=>{const c=(t%3600)/3600;let k=c<.15?0:c<.55?(c-.15)/.4:c<.75?1:1-(c-.75)/.25;k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  const d=k*42;punch.setAttribute('transform',`translate(0 ${80+d})`);
+  const a=k*Math.PI/4,len=200;
+  const ex=Math.cos(a)*len,ey=Math.sin(a)*len;sheet.setAttribute('points',`${320-ex},${330+d-ey} 320,${330+d} ${320+ex},${330+d-ey}`);
+  ang.textContent=Math.round(180-2*a*180/Math.PI)+'°'}},
+weld(g){
+ el('path',{d:'M80 300 L320 300 L320 230 L80 230Z',fill:'#5D7C81'},g);el('path',{d:'M320 300 L560 300 L560 230 L320 230Z',fill:'#6F9096'},g);
+ el('path',{d:'M80 230 L130 190 L370 190 L320 230Z',fill:'#88A7AC'},g);el('path',{d:'M320 230 L370 190 L610 190 L560 230Z',fill:'#97B4B8'},g);
+ const bead=el('line',{x1:120,y1:212,x2:120,y2:212,stroke:'#D8C9A0','stroke-width':8,'stroke-linecap':'round'},g);
+ const heat=el('line',{x1:120,y1:212,x2:120,y2:212,stroke:'#FF9A3C','stroke-width':8,'stroke-linecap':'round',opacity:.7},g);
+ const torch=el('g',{},g);el('path',{d:'M0 -8 L-40 -120 L-22 -126 L10 -12Z',fill:'#C9D6D7'},torch);el('rect',{x:-58,y:-150,width:40,height:34,fill:'#00AEBB',transform:'rotate(-20 -38 -133)'},torch);
+ const arc=el('circle',{r:30,fill:'url(#glow)'},torch);el('circle',{r:5,fill:'#fff'},torch);
+ const lab=el('text',{x:70,y:380,fill:'#8FA3A6','font-size':15,'font-family':'Montserrat'},g);lab.textContent='TIG / MIG · certified welders';
+ return t=>{const k=(t%5200)/5200,x=120+k*330,y=212-k*0;torch.setAttribute('transform',`translate(${x} ${y})`);bead.setAttribute('x2',x);heat.setAttribute('x1',Math.max(120,x-60));heat.setAttribute('x2',x);arc.setAttribute('r',24+Math.random()*12)}},
+asm(g){
+ const parts=[['M170 300 H470 V330 H170Z','#88A7AC',0,140],['M170 170 H200 V300 H170Z','#6F9096',-160,0],['M440 170 H470 V300 H440Z','#6F9096',160,0],['M170 140 H470 V170 H170Z','#C9D6D7',0,-140]];
+ const ps=parts.map(p=>({e:el('path',{d:p[0],fill:p[1]},g),dx:p[2],dy:p[3]}));
+ const bolts=[[185,315],[455,315],[185,155],[455,155]].map(b=>el('circle',{cx:b[0],cy:b[1],r:5,fill:'#00AEBB',opacity:0},g));
+ const ok=el('text',{x:320,y:395,fill:'#00AEBB','font-size':18,'font-family':'Montserrat','font-weight':600,'text-anchor':'middle',opacity:0},g);ok.textContent='READY TO SHIP';
+ const lab=el('text',{x:70,y:60,fill:'#8FA3A6','font-size':15,'font-family':'Montserrat'},g);lab.textContent='Design · prototyping · assembly';
+ return t=>{const c=(t%5000)/5000;ps.forEach((p,i)=>{let k=Math.min(1,Math.max(0,(c-i*.12)/.25));if(c>.88)k=1-(c-.88)/.12*1;k=1-Math.pow(1-k,3);p.e.setAttribute('transform',`translate(${p.dx*(1-k)} ${p.dy*(1-k)})`);p.e.setAttribute('opacity',.25+.75*k)});
+  const b=c>.62&&c<.88;bolts.forEach((x,i)=>x.setAttribute('opacity',b&&c>.62+i*.04?1:0));ok.setAttribute('opacity',c>.75&&c<.88?1:0)}}
+};
+let a0=performance.now(),al=a0;
+function loopAnim(now){const dt=Math.min(50,now-al);al=now;if(animFn&&vis.has(anim))animFn(now-a0,dt);requestAnimationFrame(loopAnim)}
+showSvc(0);if(!RM)requestAnimationFrame(loopAnim);else animFn(1800,16);
+
+/* ---------- ROUTE ---------- */
+const R=[['Laser cutting','cut'],['Bending','bend'],['Welding','weld'],['Assembly','asm']];
+const on=[true,true,true,true];const stages=document.getElementById('stages'),rs=document.getElementById('routeSvg');
+function route(){stages.innerHTML=R.map((r,i)=>`<button aria-pressed="${on[i]}" data-i="${i}">${r[0]}<i></i></button>`).join('');
+ rs.innerHTML='';const xs=[60,190,320,450];
+ el('line',{x1:20,y1:70,x2:500,y2:70,stroke:'rgba(255,255,255,.15)','stroke-width':2,'stroke-dasharray':'4 6'},rs);
+ const sel=xs.filter((x,i)=>on[i]);
+ if(sel.length){const pl=el('path',{d:`M20 70 H${sel[sel.length-1]}`,stroke:'#00AEBB','stroke-width':3,fill:'none'},rs);const l=sel[sel.length-1]-20;pl.style.strokeDasharray=l;pl.style.strokeDashoffset=l;pl.getBoundingClientRect();pl.style.transition='stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)';pl.style.strokeDashoffset=0}
+ el('rect',{x:4,y:58,width:16,height:24,fill:'#C9D6D7'},rs);
+ xs.forEach((x,i)=>{const g=el('g',{opacity:on[i]?1:.35},rs);el('circle',{cx:x,cy:70,r:24,fill:on[i]?'#00AEBB':'#0F3B45',stroke:'#00AEBB','stroke-width':2},g);
+  const t=el('text',{x:x,y:76,'text-anchor':'middle','font-size':16,'font-weight':600,'font-family':'Montserrat',fill:on[i]?'#04262B':'#7FE3EA'},g);t.textContent=i+1;
+  const tl=el('text',{x:x,y:126,'text-anchor':'middle','font-size':14,'font-family':'Montserrat',fill:'#fff'},g);tl.textContent=R[i][0]});
+ const n=on.filter(Boolean).length;document.getElementById('rN').textContent=n?`${n} step${n>1?'s':''} · one partner`:'Choose a step';
+ document.getElementById('rT').textContent=n>1?'No hand-offs between suppliers. One quote, one contact.':n===1?'Done in-house, with strict quality control.':'Select what your part needs.';}
+stages.addEventListener('click',e=>{const b=e.target.closest('button');if(b){on[+b.dataset.i]=!on[+b.dataset.i];route()}});route();
+
+/* ---------- PROCESS ---------- */
+const P=[['Send drawings','Drawings in DWG at 1:1 scale or as a STEP file.'],['Quote in 4 hours','We prepare a quote with the delivery date within 4 hours.'],['Production','After you approve the quote, parts go into production.'],['Quality control','Finished parts go through careful quality control.'],['Delivery','Delivery as agreed with you.']];
+const st=document.getElementById('steps');st.insertAdjacentHTML('beforeend',P.map((p,i)=>`<button class="step" data-i="${i}"><div class="n">${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p></button>`).join(''));
+let s=0,sAuto=true;visObs.observe(st);
+function step(){st.querySelectorAll('.step').forEach((b,i)=>{b.classList.toggle('on',i===s);b.classList.toggle('done',i<s)});document.getElementById('stepBar').style.width=(s/4*100)+'%'}
+st.addEventListener('click',e=>{const b=e.target.closest('.step');if(b){sAuto=false;s=+b.dataset.i;step()}});step();
+setInterval(()=>{if(sAuto&&vis.has(st)){s=(s+1)%5;step()}},2600);
+const clk=document.getElementById('clk');const co=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){clk.style.transition='stroke-dashoffset 2.4s ease-out';clk.style.strokeDashoffset=0;co.disconnect()}}));co.observe(clk);
+
+/* ---------- GALLERY ---------- */
+const G=[['g1','Bending on TRUMPF TruBend 3100'],['g2','Bent and welded parts'],['g3','Raw material warehouse'],['g4','Laser-cut parts'],['g5','Precise bending'],['g6','Machining and finishing']];
+const gal=document.getElementById('gal');gal.innerHTML=G.map((g,i)=>`<button class="rv" data-i="${i}" style="transition-delay:${i*.07}s"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></button>`).join('');
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=G[+b.dataset.i];lbImg.src=`img/${g[0]}.jpg`;lbImg.alt=g[1];lb.classList.add('open')});
+const close=()=>lb.classList.remove('open');document.getElementById('lbX').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* ---------- FORM, REVEAL, COUNTERS, PROGRESS ---------- */
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const cn=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cn.unobserve(x.target);const e=x.target,n=+e.dataset.n,t0=performance.now();
+ const f=t=>{const k=Math.min(1,(t-t0)/1600);e.textContent=fmt(Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};RM?e.textContent=fmt(n):requestAnimationFrame(f)}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(e=>cn.observe(e));
+const prog=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+</script>
+</body>
+</html>
