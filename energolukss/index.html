@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energolukss — Secure energy. Equipment, service and rental.</title>
+<meta name="description" content="Generators, batteries, UPS, BESS and EV charging for uninterrupted power supply. Design, installation, 24/7 service and rental. In Latvia since 1997.">
+<meta name="theme-color" content="#8E1330">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --red:#A51C30;--crim:#8E1330;--acc:#D23A55;--ink:#15181C;--ink2:#2A2F36;--tx:#1E2329;--mut:#5C6670;--mut2:#8A939C;
+ --bg:#FFFFFF;--gray:#F1F3F5;--gray2:#E4E8EC;--line:#DDE2E7;--dark:#121519;--dline:rgba(255,255,255,.12);
+ --max:1280px;--pad:clamp(20px,4vw,48px);--sec:clamp(80px,9vw,128px);--r:6px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.6 "Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.sec{padding-block:var(--sec)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.h2{font-size:clamp(32px,3.8vw,52px);margin-top:14px}
+.lead{font-size:19px;color:var(--mut);max-width:620px;margin-top:18px}
+.shead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:end;gap:24px 56px;margin-bottom:clamp(40px,5vw,60px)}
+.shead .lead{margin-top:0;max-width:440px;justify-self:end}
+.shead>.btn{justify-self:end}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r);font-size:16px;font-weight:700;border:1.5px solid transparent;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px;transition:transform .25s}.btn:hover svg{transform:translateX(3px)}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:var(--crim)}
+.b-w{background:#fff;color:var(--ink)}.b-w:hover{background:var(--gray2)}
+.b-ol{border-color:rgba(255,255,255,.55);color:#fff}.b-ol:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.b-ol-d{border-color:var(--line);color:var(--ink)}.b-ol-d:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:100;background:#fff;padding:10px 14px}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.hdr.sh{box-shadow:0 6px 24px rgba(21,24,28,.07)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:80px}
+.logo img{height:44px;width:auto}
+.nav{display:flex;gap:28px;margin-left:auto;font-size:16px;font-weight:600}
+.nav a{position:relative;padding:8px 0;color:var(--ink2)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover,.nav a.act{color:var(--red)}.nav a:hover::after,.nav a.act::after{transform:scaleX(1)}
+.hdr .tel{font-weight:700;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.hdr .tel svg{width:18px;height:18px;color:var(--red)}
+.hdr .btn{min-height:46px;padding:0 20px;font-size:15px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;position:relative;cursor:pointer}
+.burger i{position:absolute;left:12px;right:12px;height:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+.burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:28px}
+.mo .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.mo .burger i:nth-child(2){opacity:0}.mo .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{position:fixed;inset:80px 0 0;z-index:49;background:#fff;padding:12px var(--pad) 40px;display:flex;flex-direction:column;overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility .3s}
+.mo .mnav{visibility:visible;opacity:1;transform:none}.mo{overflow:hidden}
+.mnav a:not(.btn){font-size:24px;font-weight:700;padding:16px 0;border-bottom:1px solid var(--line)}
+.mnav .btn{margin-top:28px}
+.mnav .mc{margin-top:24px;color:var(--mut);line-height:2}
+
+/* hero */
+.hero{position:relative;background:var(--dark);color:#fff;padding:80px 0 0;overflow:hidden}
+.hero .bg{position:absolute;top:80px;right:0;bottom:0;width:62%;background:url(img/hero.jpg) center/cover no-repeat;animation:kb 24s ease-in-out infinite alternate}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,rgba(18,21,25,.86) 30%,rgba(18,21,25,.25) 70%,rgba(18,21,25,.1)),linear-gradient(0deg,var(--dark),transparent 40%)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero .wrap{position:relative;z-index:2;padding-block:clamp(72px,10vw,132px) 0}
+.hero .eyebrow{color:#fff;opacity:.85;display:flex;align-items:center;gap:12px}
+.hero .eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
+.hero h1{font-size:clamp(48px,7vw,104px);line-height:.98;font-weight:800;margin-top:26px;letter-spacing:-.025em}
+.hero h1 span{display:block;color:var(--acc)}
+.hero h1 small{display:block;font-size:.52em;color:#fff;font-weight:700;letter-spacing:-.01em;margin-top:18px}
+.hero p{font-size:clamp(18px,1.5vw,21px);color:#C9D0D7;max-width:600px;margin-top:28px;font-weight:300}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.tiles{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(56px,6vw,80px);background:#fff;color:var(--ink);border-radius:var(--r) var(--r) 0 0;overflow:hidden;box-shadow:0 -20px 60px -30px rgba(0,0,0,.5)}
+.tile{display:flex;align-items:center;gap:18px;padding:30px 28px;border-right:1px solid var(--line);transition:background-color .3s,color .3s;position:relative}
+.tile:last-child{border-right:0;background:var(--red);color:#fff}
+.tile:hover{background:var(--gray)}.tile:last-child:hover{background:var(--crim)}
+.tile svg{width:40px;height:40px;flex:none;color:var(--red)}.tile:last-child svg{color:#fff}
+.tile b{display:block;font-size:22px;font-weight:700;line-height:1.1}
+.tile span{display:block;font-size:15px;color:var(--mut);margin-top:4px}.tile:last-child span{color:#F6D4DA}
+.tile .ar{position:absolute;right:22px;top:50%;width:18px;height:18px;transform:translate(-6px,-50%);opacity:0;transition:opacity .3s,transform .3s}
+.tile:hover .ar{opacity:1;transform:translate(0,-50%)}
+
+/* reveal */
+.in1,.in2,.in3,.in4{opacity:0;transform:translateY(22px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.in2{animation-delay:.12s}.in3{animation-delay:.24s}.in4{animation-delay:.36s}
+@keyframes rise{to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* stats */
+.stats{background:var(--gray)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.st{padding:44px 24px 44px 0;border-right:1px solid var(--line)}
+.st+.st{padding-left:32px}.st:last-child{border-right:0}
+.st b{display:block;font-size:clamp(38px,4vw,58px);font-weight:800;color:var(--red);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.st span{display:block;margin-top:10px;font-size:16px;color:var(--mut);font-weight:600}
+
+/* blackout */
+.bo{background:var(--dark);color:#fff}
+.bo .lead{color:#AEB7C0}
+.bo .eyebrow{color:var(--acc)}
+.bo-box{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2px;background:var(--dline);border:1px solid var(--dline);border-radius:var(--r);overflow:hidden}
+.bo-scene{background:#191D22;position:relative}
+.bo-scene svg{width:100%;height:auto}
+.bo-side{background:#16191E;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:22px}
+.stat-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--dline)}
+.stat-row:first-of-type{border-top:1px solid var(--dline)}
+.stat-row .lbl{font-size:16px;font-weight:600}
+.stat-row svg{width:26px;height:26px;color:#7E8893;transition:color .3s}
+.pill{font-size:13px;font-weight:700;letter-spacing:.08em;padding:6px 12px;border-radius:999px;background:#2A3038;color:#AEB7C0;transition:background-color .3s,color .3s;min-width:104px;text-align:center}
+.pill.ok{background:rgba(46,180,110,.16);color:#5BD99A}.pill.bad{background:rgba(210,58,85,.2);color:#FF7D93}.pill.warn{background:rgba(255,184,0,.16);color:#FFC94D}
+.stat-row.on svg{color:#fff}
+.bo-side .note{font-size:15px;color:#AEB7C0}
+.bo-side .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.bo-side .btn{flex:1 1 auto}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:2px}
+.tl div{padding:20px 22px;background:#16191E;font-size:15px;color:#8A939C;border-top:3px solid #2A3038;transition:border-color .4s,color .4s}
+.tl div b{display:block;color:#fff;font-size:16px;margin-bottom:4px;opacity:.55;transition:opacity .4s}
+.tl div.on{border-color:var(--acc);color:#C9D0D7}.tl div.on b{opacity:1}
+
+/* products */
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.prod{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:box-shadow .35s,transform .35s,border-color .35s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(21,24,28,.45);border-color:transparent}
+.prod .im{position:relative;aspect-ratio:16/10;background:linear-gradient(180deg,#fff,#F4F6F8);border-bottom:1px solid var(--line);overflow:hidden}
+.prod .im img{position:absolute;inset:8% 10%;width:80%;height:84%;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.prod:hover .im img{transform:scale(1.05)}
+.prod .bd{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.prod h3{font-size:24px}
+.prod p{color:var(--mut);margin-top:8px;font-size:16px}
+.prod .lnk{margin-top:auto;padding-top:20px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--red)}
+.prod .lnk svg{width:16px;height:16px;transition:transform .25s}.prod:hover .lnk svg{transform:translateX(4px)}
+
+/* service scenes */
+.svc{background:var(--gray)}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.scn{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.scn .art{background:#F7F8FA;border-bottom:1px solid var(--line);aspect-ratio:12/7}
+.scn .art svg{width:100%;height:100%}
+.scn .bd{padding:26px 26px 28px}
+.scn .n{font-size:14px;font-weight:700;color:var(--red);letter-spacing:.1em}
+.scn h3{font-size:24px;margin-top:8px}.scn p{color:var(--mut);margin-top:8px;font-size:16px}
+.chain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin-top:40px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--line)}
+.chain div{background:#fff;padding:18px 20px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px}
+.chain i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;display:grid;place-items:center;flex:none}
+
+/* rental */
+.rent{background:var(--crim);color:#fff;overflow:hidden}
+.rent .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.rent .eyebrow{color:#F6D4DA}
+.rent .lead{color:#F3DCE0}
+.rent ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.rent li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.rent li svg{width:22px;height:22px;flex:none;margin-top:2px}
+.rent .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.rent .art{background:rgba(0,0,0,.18);border-radius:var(--r);border:1px solid rgba(255,255,255,.14);overflow:hidden}
+.rent .art svg{width:100%;height:auto}
+
+/* industries */
+.inds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ind{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4;color:#fff;background:#222;isolation:isolate}
+.ind img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.ind::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(14,16,19,.92) 0%,rgba(14,16,19,.55) 45%,rgba(14,16,19,.05) 75%);transition:background-color .5s}
+.ind::after{content:"";position:absolute;inset:0;z-index:1;background:var(--crim);opacity:0;transition:opacity .45s}
+.ind:hover img{transform:scale(1.06)}.ind:hover::after{opacity:.88}
+.ind .t{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:28px}
+.ind .k{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#F6D4DA}
+.ind h3{font-size:clamp(24px,2.2vw,30px);margin-top:8px}
+.ind p{font-size:16px;color:#E9ECEF;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s,margin .4s}
+.ind:hover p,.ind:focus-within p{max-height:120px;opacity:1;margin-top:10px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.wy{padding:30px 26px 6px 0}
+.wy+.wy{padding-left:26px;border-left:1px solid var(--line)}
+.wy svg{width:40px;height:40px;color:var(--red)}
+.wy h3{font-size:24px;margin-top:20px}.wy p{color:var(--mut);margin-top:8px}
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,104px)}
+.team .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:5/3}
+.team .ph img{width:100%;height:100%;object-fit:cover}
+.brands{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.brands span{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;color:var(--ink2)}
+
+/* projects */
+.news{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:24px}
+.nw{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;transition:box-shadow .35s}
+.nw:hover{box-shadow:0 26px 50px -30px rgba(21,24,28,.45)}
+.nw.big{grid-row:span 2}
+.nw .im{overflow:hidden;aspect-ratio:16/9}.nw.big .im{aspect-ratio:auto;flex:1;min-height:300px}
+.nw img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.nw:hover img{transform:scale(1.04)}
+.nw .bd{padding:22px 24px 24px}
+.nw .meta{display:flex;gap:14px;font-size:14px;color:var(--mut2);font-weight:600}
+.nw .meta b{color:var(--red)}
+.nw h3{font-size:21px;margin-top:8px;line-height:1.2}.nw.big h3{font-size:clamp(24px,2.4vw,32px)}
+.nw.big .bd{padding:28px 30px 30px}
+
+/* contact */
+.ct{background:var(--gray)}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px)}
+.big-tel{display:inline-flex;align-items:center;gap:14px;margin-top:32px;font-size:clamp(28px,3vw,40px);font-weight:800;color:var(--red);letter-spacing:-.01em}
+.big-tel svg{width:32px;height:32px}
+.ct .mail{display:block;margin-top:10px;font-size:19px;font-weight:600}
+.ct .mail:hover{color:var(--red)}
+.ct .eshop{margin-top:36px;display:flex;align-items:center;gap:18px;padding:22px 24px;background:#fff;border-radius:var(--r);border:1px solid var(--line)}
+.ct .eshop svg{width:36px;height:36px;color:var(--red);flex:none}
+.ct .eshop b{display:block;font-size:18px}.ct .eshop span{color:var(--mut);font-size:15px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;background:#fff;padding:clamp(24px,3vw,40px);border-radius:var(--r);border:1px solid var(--line)}
+.f{display:flex;flex-direction:column;gap:7px}.f.w{grid-column:1/-1}
+.f label{font-size:15px;font-weight:600;color:var(--ink2)}
+.f label i{color:var(--red);font-style:normal}
+.f input,.f select,.f textarea{width:100%;min-height:52px;padding:13px 15px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;font:400 17px "Source Sans 3",Arial,sans-serif;color:var(--tx);transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6670' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+.f textarea{min-height:130px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--red)}
+.cb{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mut);cursor:pointer}
+.cb input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);flex:none}
+.fs{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.fs small{color:var(--mut2);font-size:14px}
+.ok{grid-column:1/-1;display:none;padding:14px 16px;border-left:3px solid var(--red);background:var(--gray);font-size:15px}
+
+/* footer */
+.ftr{background:var(--dark);color:#AEB7C0;font-size:15px}
+.ftr .top{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px;padding-block:64px 44px}
+.ftr .top img{height:46px;width:auto}
+.ftr .top p{margin-top:18px;max-width:320px}
+.ftr h4{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ftr a:hover{color:#fff}
+.ftr .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding-block:22px;border-top:1px solid var(--dline);font-size:14px;color:#7E8893}
+.ftr .bot b{color:#fff;font-weight:600}
+
+/* cartoon */
+.cartoon text{font-family:"Source Sans 3",Arial,sans-serif;font-weight:700}
+
+/* responsive */
+@media (max-width:1180px){
+ .nav{gap:22px}.hdr .tel{display:none}
+ .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wy:nth-child(3){padding-left:0;border-left:0}.wy:nth-child(n+3){border-top:1px solid var(--line);margin-top:24px;padding-top:30px}
+ .ftr .top{grid-template-columns:repeat(3,minmax(0,1fr))}.ftr .top>div:first-child{grid-column:1/-1}
+}
+@media (max-width:1024px){
+ .nav,.hdr .btn{display:none}.burger{display:block}
+ .bo-box,.rent .wrap,.team,.ct .wrap,.shead{grid-template-columns:1fr}
+ .shead .lead,.shead>.btn{justify-self:start}
+ .prods,.inds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scenes{gap:16px}.scn .bd{padding:20px}.scn h3{font-size:20px}
+ .chain{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tile:nth-child(2){border-right:0}.tile:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .hero .bg{width:100%}
+ .hero .bg::after{background:linear-gradient(90deg,rgba(18,21,25,.92),rgba(18,21,25,.6)),linear-gradient(0deg,var(--dark),transparent 50%)}
+ .news{grid-template-columns:1fr 1fr}.nw.big{grid-column:1/-1;grid-row:auto}.nw.big .im{aspect-ratio:16/8;flex:none;min-height:0}
+ .ind p{max-height:none;opacity:1;margin-top:10px}
+}
+@media (max-width:720px){
+ .hdr .wrap{height:68px}.mnav{inset:68px 0 0}.logo img{height:36px}
+ .hero{padding-top:68px}.hero .bg{top:68px}
+ .hero .cta .btn{flex:1 1 100%}
+ .tiles{grid-template-columns:1fr}.tile{border-right:0!important;border-bottom:1px solid var(--line)}.tile:last-child{border-bottom:0}
+ .stats .wrap{grid-template-columns:1fr 1fr}
+ .st{padding:30px 14px 30px 0!important;border-right:0!important}
+ .st:nth-child(even){padding-left:20px!important;border-left:1px solid var(--line)}
+ .st:nth-child(n+3){border-top:1px solid var(--line)}
+ .prods,.scenes,.inds,.why,.news{grid-template-columns:1fr}
+ .wy,.wy+.wy{padding:26px 0 0!important;border-left:0!important;margin-top:0!important}
+ .wy+.wy{border-top:1px solid var(--line)!important;margin-top:26px!important}
+ .tl{grid-template-columns:1fr 1fr}
+ form{grid-template-columns:1fr}
+ .fs .btn{width:100%}
+ .chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ftr .top{grid-template-columns:1fr 1fr}
+ .ind{aspect-ratio:4/3.6}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.in1,.in2,.in3,.in4{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="hdr"><div class="wrap">
+<a href="#top" class="logo" aria-label="Energolukss — home"><img src="img/logo-red.png" alt="Energolukss — Droša enerģija" width="1026" height="269"></a>
+<nav class="nav" aria-label="Main"><a href="#backup">Backup power</a><a href="#products">Products</a><a href="#service">Service</a><a href="#rental">Rental</a><a href="#industries">Industries</a><a href="#contact">Contact</a></nav>
+<a class="tel" href="tel:+37167542223"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>+371 67542223</a>
+<a href="#contact" class="btn b-red">Request a quote</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+</div></header>
+<nav class="mnav" id="mnav" aria-label="Mobile">
+<a href="#backup">Backup power</a><a href="#products">Products</a><a href="#service">Service</a><a href="#rental">Rental</a><a href="#industries">Industries</a><a href="#contact">Contact</a>
+<a href="#contact" class="btn b-red">Request a quote</a>
+<div class="mc">+371 67542223<br>info@energolukss.lv</div>
+</nav>
+
+<main id="main">
+<section class="hero" id="top">
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+<div class="eyebrow in1">Power supply solutions · since 1997</div>
+<h1 class="in2"><span>Secure energy.</span><small>Equipment. Service. Rental.</small></h1>
+<p class="in3">Generators, batteries, UPS, BESS and other equipment for uninterrupted power supply. Professional generator service and rental, from design to support in operation.</p>
+<div class="cta in4">
+<a href="#contact" class="btn b-red">Request a consultation<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+<a href="#backup" class="btn b-ol">See how backup power works</a>
+</div>
+</div>
+<div class="wrap"><nav class="tiles in4" aria-label="Quick links">
+<a class="tile" href="#products"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="32" height="22" rx="2"/><path d="M10 11V7h6v4M24 11V7h6v4M21 15l-4 7h6l-4 7"/></svg><div><b>Equipment</b><span>Products and solutions</span></div><svg class="ar" viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+<a class="tile" href="#service"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 6a8 8 0 00-7.6 10.4L6 28.8a3 3 0 004.2 4.2l12.4-12.4A8 8 0 0034 14l-5 5-4-1-1-4 5-5a8 8 0 00-3-3z"/></svg><div><b>Service</b><span>Maintenance, repair, installation</span></div><svg class="ar" viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+<a class="tile" href="#rental"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="8" width="30" height="27" rx="2"/><path d="M5 15h30M12 5v6M28 5v6M11 21h4M18 21h4M25 21h4M11 27h4M18 27h4"/></svg><div><b>Rental</b><span>Short and long term</span></div><svg class="ar" viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+<a class="tile" href="https://www.energolukss.lv" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h5l4 19h20l3-13H10"/><circle cx="15" cy="32" r="2.5"/><circle cx="29" cy="32" r="2.5"/></svg><div><b>E-shop</b><span>Buy online</span></div><svg class="ar" viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</nav></div>
+</section>
+
+<section class="stats" aria-label="Energolukss in numbers"><div class="wrap">
+<div class="st rv"><b>1997</b><span>Power supply solutions since</span></div>
+<div class="st rv"><b data-n="3654">3,654</b><span>Generators sold</span></div>
+<div class="st rv"><b data-n="2923">2,923</b><span>Projects completed</span></div>
+<div class="st rv"><b data-n="11070">11,070</b><span>Products in the e-shop</span></div>
+</div></section>
+
+<section class="sec bo" id="backup"><div class="wrap">
+<div class="shead">
+<div class="rv"><div class="eyebrow">Backup power</div><h2 class="h2">When the grid goes down, your business keeps running.</h2></div>
+<p class="lead rv">A UPS carries the load the moment the grid fails. The generator starts and takes over. Press the button to see it happen.</p>
+</div>
+<div class="bo-box rv">
+<div class="bo-scene"><svg id="boSvg" class="cartoon" viewBox="0 0 640 400" role="img" aria-label="Animation: a building keeps its power during a grid failure thanks to UPS and generator"></svg></div>
+<div class="bo-side">
+<div>
+<div class="stat-row" id="sGrid"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2l-6 22M13 2l6 22M8 9h10M6 15h14"/></svg><span class="lbl">Grid</span><span class="pill ok">ONLINE</span></div>
+<div class="stat-row" id="sUps"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="1.5"/><path d="M20 11h2v4h-2M8 11v4M11 11v4"/></svg><span class="lbl">UPS</span><span class="pill">STANDBY</span></div>
+<div class="stat-row" id="sGen"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="20" height="13" rx="1.5"/><path d="M14 9l-3 5h4l-3 5"/></svg><span class="lbl">Generator</span><span class="pill">STANDBY</span></div>
+<div class="stat-row on" id="sBiz"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="16" height="21"/><path d="M9 8h2M15 8h2M9 13h2M15 13h2M11 24v-5h4v5"/></svg><span class="lbl">Your business</span><span class="pill ok">RUNNING</span></div>
+</div>
+<p class="note" id="boNote">Everything is powered from the grid.</p>
+<div class="btns"><button class="btn b-red" id="boCut">Simulate a power cut</button><button class="btn b-ol" id="boRestore">Restore grid</button></div>
+</div>
+</div>
+<div class="tl rv" id="boTl"><div><b>1 · Grid failure</b>The mains supply drops.</div><div><b>2 · UPS bridges</b>Batteries carry the load instantly.</div><div><b>3 · Generator takes over</b>Starts automatically and powers the site.</div><div><b>4 · Business as usual</b>Lights, servers and production stay on.</div></div>
+</div></section>
+
+<section class="sec" id="products"><div class="wrap">
+<div class="shead">
+<div class="rv"><div class="eyebrow">Products</div><h2 class="h2">Equipment for uninterrupted power.</h2></div>
+<p class="lead rv">Generators, UPS, batteries, BESS, EV charging and electrical components from leading manufacturers.</p>
+</div>
+<div class="prods">
+<article class="prod rv"><div class="im"><img src="img/p-generators.jpg" alt="Portable and stationary generators" loading="lazy" width="520" height="438"></div><div class="bd"><h3>Generators</h3><p>Portable and stationary generators for backup and continuous power.</p><a class="lnk" href="https://www.energolukss.lv" target="_blank" rel="noopener">View in e-shop<svg viewBox="0 0 16 16"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div></article>
+<article class="prod rv"><div class="im"><img src="img/p-ups.jpg" alt="UPS systems" loading="lazy" width="488" height="438"></div><div class="bd"><h3>UPS</h3><p>Uninterruptible power supplies that protect critical loads from the first millisecond.</p><a class="lnk" href="https://www.energolukss.lv" target="_blank" rel="noopener">View in e-shop<svg viewBox="0 0 16 16"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div></article>
+<article class="prod rv"><div class="im"><img src="img/p-batteries.jpg" alt="Battery products" loading="lazy" width="490" height="438"></div><div class="bd"><h3>Batteries</h3><p>Batteries for UPS systems, security and telecom equipment.</p><a class="lnk" href="https://www.energolukss.lv" target="_blank" rel="noopener">View in e-shop<svg viewBox="0 0 16 16"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div></article>
+<article class="prod rv"><div class="im"><img src="img/p-solar.jpg" alt="Solar panels, inverter and energy storage" loading="lazy" width="500" height="402"></div><div class="bd"><h3>Solar energy &amp; BESS</h3><p>Solar systems and battery energy storage for lower costs and energy independence.</p><a class="lnk" href="https://www.energolukss.lv" target="_blank" rel="noopener">View in e-shop<svg viewBox="0 0 16 16"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div></article>
+<article class="prod rv"><div class="im"><img src="img/p-ev.jpg" alt="EV charging stations" loading="lazy" width="520" height="438"></div><div class="bd"><h3>EV charging</h3><p>Charging stations for homes, businesses and fleets, from wallboxes to fast chargers.</p><a class="lnk" href="https://www.energolukss.lv" target="_blank" rel="noopener">View in e-shop<svg viewBox="0 0 16 16"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div></article>
+<article class="prod rv"><div class="im"><img src="img/p-components.jpg" alt="Electrical components" loading="lazy" width="498" height="438"></div><div class="bd"><h3>Components</h3><p>Electrical components, frequency converters and reactive power compensation.</p><a class="lnk" href="https://www.energolukss.lv" target="_blank" rel="noopener">View in e-shop<svg viewBox="0 0 16 16"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div></article>
+</div>
+</div></section>
+
+<section class="sec svc" id="service"><div class="wrap">
+<div class="shead">
+<div class="rv"><div class="eyebrow">Full service</div><h2 class="h2">From design to support in operation.</h2></div>
+<p class="lead rv">One partner for the whole life of your power system: we design it, deliver it, install it and keep it running.</p>
+</div>
+<div class="scenes">
+<article class="scn rv"><div class="art"><svg id="scDeliver" class="cartoon" viewBox="0 0 480 280" aria-hidden="true"></svg></div><div class="bd"><div class="n">01</div><h3>Delivered to your door</h3><p>Equipment arrives where you need it, on time and ready for installation.</p></div></article>
+<article class="scn rv"><div class="art"><svg id="scInstall" class="cartoon" viewBox="0 0 480 280" aria-hidden="true"></svg></div><div class="bd"><div class="n">02</div><h3>Installed and commissioned</h3><p>Our engineers install, connect and test the system on site.</p></div></article>
+<article class="scn rv"><div class="art"><svg id="scService" class="cartoon" viewBox="0 0 480 280" aria-hidden="true"></svg></div><div class="bd"><div class="n">03</div><h3>Service around the clock</h3><p>Maintenance and repairs, with 24/7 technical support for contract clients.</p></div></article>
+</div>
+<div class="chain rv"><div><i>1</i>Consultation</div><div><i>2</i>Design</div><div><i>3</i>Supply</div><div><i>4</i>Installation</div><div><i>5</i>Commissioning</div><div><i>6</i>Maintenance</div></div>
+</div></section>
+
+<section class="sec rent" id="rental"><div class="wrap">
+<div class="rv">
+<div class="eyebrow">Rental</div><h2 class="h2">Power where and when you need it.</h2>
+<p class="lead">Generator and UPS rental for construction sites, events and emergencies. Short or long term.</p>
+<ul>
+<li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5l4.5 4.5L18 6"/></svg>Available 24/7/365</li>
+<li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5l4.5 4.5L18 6"/></svg>Short-term and long-term contracts</li>
+<li><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5l4.5 4.5L18 6"/></svg>Delivery, connection and service included in the plan you choose</li>
+</ul>
+<div class="cta"><a href="#contact" class="btn b-w">Ask about rental<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><a href="tel:+37167542223" class="btn b-ol">Call +371 67542223</a></div>
+</div>
+<div class="art rv"><svg id="scRent" class="cartoon" viewBox="0 70 640 290" aria-hidden="true"></svg></div>
+</div></section>
+
+<section class="sec" id="industries"><div class="wrap">
+<div class="shead">
+<div class="rv"><div class="eyebrow">Industries</div><h2 class="h2">Solutions for every industry.</h2></div>
+<p class="lead rv">Power supply solutions adapted to the specifics and standards of each industry.</p>
+</div>
+<div class="inds">
+<article class="ind rv" tabindex="0"><img src="img/ind-manufacturing.jpg" alt="" loading="lazy" width="920" height="684"><div class="t"><div class="k">Solutions</div><h3>Manufacturing &amp; agriculture</h3><p>Production continuity, even during power outages.</p></div></article>
+<article class="ind rv" tabindex="0"><img src="img/ind-it.jpg" alt="" loading="lazy" width="923" height="684"><div class="t"><div class="k">Solutions</div><h3>IT &amp; telecom infrastructure</h3><p>UPS, generators and switchboards in one unified power system. From design to service.</p></div></article>
+<article class="ind rv" tabindex="0"><img src="img/ind-critical.jpg" alt="" loading="lazy" width="920" height="638"><div class="t"><div class="k">Solutions</div><h3>Critical infrastructure</h3><p>Secure power supply and long-term responsibility for the solution’s operation.</p></div></article>
+<article class="ind rv" tabindex="0"><img src="img/ind-energy.jpg" alt="" loading="lazy" width="920" height="755"><div class="t"><div class="k">Solutions</div><h3>Energy</h3><p>Engineering solutions for grid stability and energy storage.</p></div></article>
+<article class="ind rv" tabindex="0"><img src="img/ind-defence.jpg" alt="" loading="lazy" width="923" height="704"><div class="t"><div class="k">Solutions</div><h3>Defence</h3><p>A reliable manufacturer in Latvia. Power supply solutions for crisis situations.</p></div></article>
+<article class="ind rv" tabindex="0"><img src="img/ind-construction.jpg" alt="" loading="lazy" width="920" height="704"><div class="t"><div class="k">Solutions</div><h3>Construction &amp; events</h3><p>Reliable temporary power supply in the right place at the right time.</p></div></article>
+</div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="shead"><div class="rv"><div class="eyebrow">Why Energolukss</div><h2 class="h2">A reliable partner for secure energy.</h2></div></div>
+<div class="why">
+<div class="wy rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 30l6-6M6 34h12M20 6l14 14-10 10L10 16z"/></svg><h3>Competence</h3><p>Technical knowledge and long-standing experience.</p></div>
+<div class="wy rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="30" height="30" rx="3"/><path d="M12 20.5l6 6L29 14"/></svg><h3>Reliability</h3><p>We deliver what we promise, responsibly.</p></div>
+<div class="wy rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg><h3>Availability</h3><p>24/7 technical support for contract clients.</p></div>
+<div class="wy rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M33 20a13 13 0 11-4-9.4M33 6v8h-8"/></svg><h3>Full service</h3><p>From design to support in operation.</p></div>
+</div>
+<div class="team">
+<div class="ph rv"><img src="img/team.jpg" alt="Energolukss service engineer arriving at a client site with a branded vehicle" loading="lazy" width="1154" height="692"></div>
+<div class="rv"><div class="eyebrow">About us</div><h2 class="h2">Full-cycle energy solutions since 1997.</h2><p class="lead">From consultation and equipment supply to installation, commissioning, maintenance and repair. We work with leading manufacturers of power supply equipment.</p>
+<div class="brands" aria-label="Partner brands"><span>Rehlko</span><span>Socomec</span><span>Delta</span><span>Etrel</span><span>GS Yuasa</span></div></div>
+</div>
+</div></section>
+
+<section class="sec" style="padding-top:0" id="projects"><div class="wrap">
+<div class="shead"><div class="rv"><div class="eyebrow">Projects &amp; insights</div><h2 class="h2">Latest from Energolukss.</h2></div><a class="btn b-ol-d rv" href="https://www.energolukss.lv" target="_blank" rel="noopener">All articles</a></div>
+<div class="news">
+<a class="nw big rv" href="https://www.energolukss.lv" target="_blank" rel="noopener"><div class="im"><img src="img/news-delska.jpg" alt="Generator room at the DELSKA data centre" loading="lazy" width="1146" height="670"></div><div class="bd"><div class="meta"><b>Project</b><span>1 Oct 2026</span></div><h3>Guaranteed power supply for the DELSKA data centre in Riga</h3></div></a>
+<a class="nw rv" href="https://www.energolukss.lv" target="_blank" rel="noopener"><div class="im"><img src="img/news-rehlko.jpg" alt="Engineer servicing a Rehlko generator" loading="lazy" width="1144" height="670"></div><div class="bd"><div class="meta"><b>Expert advice</b><span>15 Nov 2026</span></div><h3>Why choose Rehlko generators</h3></div></a>
+<a class="nw rv" href="https://www.energolukss.lv" target="_blank" rel="noopener"><div class="im"><img src="img/news-generators.jpg" alt="Rehlko portable and stationary generators" loading="lazy" width="1144" height="670"></div><div class="bd"><div class="meta"><b>Expert advice</b><span>29 Sep 2026</span></div><h3>Generators for business: how to choose backup power</h3></div></a>
+</div>
+</div></section>
+
+<section class="sec ct" id="contact"><div class="wrap">
+<div class="rv">
+<div class="eyebrow">Contact</div><h2 class="h2">Need help or a consultation?</h2>
+<p class="lead">Fill in the form, write to us or call. We will find the right solution for your site.</p>
+<a class="big-tel" href="tel:+37167542223"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>+371 67542223</a>
+<a class="mail" href="mailto:info@energolukss.lv">info@energolukss.lv</a>
+<a class="eshop" href="https://www.energolukss.lv" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h5l4 19h20l3-13H10"/><circle cx="15" cy="32" r="2.5"/><circle cx="29" cy="32" r="2.5"/></svg><span><b>Prefer to buy online?</b><span>Over 11,000 products in the Energolukss e-shop.</span></span></a>
+</div>
+<form class="rv" id="form" novalidate>
+<div class="f"><label for="f1">Full name <i>*</i></label><input id="f1" required autocomplete="name"></div>
+<div class="f"><label for="f2">Company</label><input id="f2" autocomplete="organization"></div>
+<div class="f"><label for="f3">Phone</label><input id="f3" type="tel" value="+371 " autocomplete="tel"></div>
+<div class="f"><label for="f4">Email <i>*</i></label><input id="f4" type="email" required autocomplete="email"></div>
+<div class="f w"><label for="f5">Topic <i>*</i></label><select id="f5"><option>Backup power / generators</option><option>UPS and batteries</option><option>Solar energy and BESS</option><option>EV charging</option><option>Service and maintenance</option><option>Rental</option><option>Other</option></select></div>
+<div class="f w"><label for="f6">Your message <i>*</i></label><textarea id="f6" required placeholder="Tell us about your site and the power you need"></textarea></div>
+<label class="cb"><input type="checkbox" required>I agree to the processing of my personal data.</label>
+<div class="fs"><small>Concept page: the form does not send data.</small><button class="btn b-red" type="submit">Send message<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+<div class="ok" id="ok" role="status">Thank you. On the live site this message would reach the Energolukss team.</div>
+</form>
+</div></section>
+</main>
+
+<footer class="ftr">
+<div class="wrap top">
+<div><img src="img/logo-white.png" alt="Energolukss" width="1026" height="269"><p>Full-service provider of backup and continuous power supply solutions in Latvia since 1997.</p></div>
+<div><h4>Solutions</h4><ul><li><a href="#backup">Backup power</a></li><li><a href="#products">Products</a></li><li><a href="#industries">Industries</a></li><li><a href="#projects">Projects</a></li></ul></div>
+<div><h4>Services</h4><ul><li><a href="#service">Installation</a></li><li><a href="#service">Maintenance &amp; repair</a></li><li><a href="#rental">Rental</a></li><li><a href="https://www.energolukss.lv" target="_blank" rel="noopener">E-shop</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+37167542223">+371 67542223</a></li><li><a href="mailto:info@energolukss.lv">info@energolukss.lv</a></li></ul></div>
+</div>
+<div class="wrap"><div class="bot"><span>© 2026 SIA Energolukss</span><span>Website concept by <b>Daniel Peterson</b> · +371 22025947</span></div></div>
+</footer>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const E=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const lerp=(a,b,k)=>a+(b-a)*k,cl=k=>Math.max(0,Math.min(1,k)),seg=(t,a,b)=>cl((t-a)/(b-a)),eo=k=>1-Math.pow(1-k,3),eio=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const C={red:'#A51C30',crim:'#8E1330',ink:'#15181C',skin:'#F2C9A5',skin2:'#E3AE86',box:'#C99A63',boxd:'#A97B47',gray:'#C9D0D7',gray2:'#E4E8EC',dark:'#2A2F36',win:'#FFD45C',grn:'#3CC47C'};
+
+/* header / menu / nav state */
+const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('sh',scrollY>10),{passive:true});
+const bur=$('#burger');const menu=o=>{document.body.classList.toggle('mo',o);bur.setAttribute('aria-expanded',o);bur.setAttribute('aria-label',o?'Close menu':'Open menu')};
+bur.onclick=()=>menu(!document.body.classList.contains('mo'));$$('#mnav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('resize',()=>{if(innerWidth>1024)menu(false)});addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const na=$$('.nav a');const no=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)na.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['backup','products','service','rental','industries','contact'].forEach(id=>no.observe(document.getElementById(id)));
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*70+'ms';io.observe(el)});
+const fmt=n=>n.toLocaleString('en-US');
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.n;if(RM){el.textContent=fmt(n);return}const t0=performance.now();
+ const f=t=>{const k=cl((t-t0)/1600);el.textContent=fmt(Math.round(n*eo(k)));if(k<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)}),{threshold:.6});
+$$('[data-n]').forEach(e=>co.observe(e));
+
+/* ---------- cartoon kit ---------- */
+function person(p,o){o=Object.assign({shirt:C.red,pants:C.ink,skin:C.skin,cap:null,s:1},o);
+ const g=E('g',{},p),body=E('g',{},g);
+ const legs=[0,1].map(i=>E('line',{x1:0,y1:-30,x2:0,y2:0,stroke:o.pants,'stroke-width':7,'stroke-linecap':'round'},body));
+ const armB=E('line',{x1:0,y1:-58,x2:0,y2:-36,stroke:o.shirt,'stroke-width':6,'stroke-linecap':'round',opacity:.85},body);
+ E('rect',{x:-12,y:-66,width:24,height:40,rx:11,fill:o.shirt},body);
+ const head=E('g',{},body);E('circle',{cx:0,cy:-79,r:11,fill:o.skin},head);
+ if(o.cap)E('path',{d:'M-11 -82a11 11 0 0122 0z',fill:o.cap},head),E('rect',{x:2,y:-84,width:13,height:3.5,rx:1.5,fill:o.cap},head);
+ E('circle',{cx:4,cy:-80,r:1.4,fill:C.ink},head);
+ const armF=E('line',{x1:0,y1:-58,x2:0,y2:-36,stroke:o.shirt,'stroke-width':6,'stroke-linecap':'round'},body);
+ const hand=E('circle',{cx:0,cy:-36,r:3.6,fill:o.skin},body);
+ const api={g,body,x:0,y:0,f:1,
+  pos(x,y,f){this.x=x;this.y=y;if(f!==undefined)this.f=f;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${this.f} 1)`)},
+  legs(a){const L=30;legs.forEach((l,i)=>{const r=(i?-a:a)*Math.PI/180;l.setAttribute('x2',(Math.sin(r)*L).toFixed(1));l.setAttribute('y2',(-30+Math.cos(r)*L).toFixed(1))})},
+  arm(line,a,len=22){const r=a*Math.PI/180;const x=Math.sin(r)*len,y=-58+Math.cos(r)*len;line.setAttribute('x2',x.toFixed(1));line.setAttribute('y2',y.toFixed(1));if(line===armF){hand.setAttribute('cx',x.toFixed(1));hand.setAttribute('cy',y.toFixed(1))}},
+  arms(a,b){this.arm(armF,a);this.arm(armB,b===undefined?a:b)},
+  walk(ph){const s=Math.sin(ph);this.legs(s*22);this.arms(-s*20,s*20);body.setAttribute('transform',`translate(0 ${(-Math.abs(Math.cos(ph))*2).toFixed(1)})`)},
+  stand(){this.legs(0);body.setAttribute('transform','')},
+  handPos(){const x2=+armF.getAttribute('x2'),y2=+armF.getAttribute('y2');return{x:this.x+x2*this.f,y:this.y+y2}}};
+ api.stand();api.arms(0);return api}
+function crate(p,w=30,h=24){const g=E('g',{},p);E('rect',{x:-w/2,y:-h,width:w,height:h,rx:2,fill:C.box},g);E('rect',{x:-w/2,y:-h,width:w,height:6,fill:C.boxd,opacity:.5},g);E('rect',{x:-3,y:-h,width:6,height:h,fill:'#E8D3B3',opacity:.9},g);return g}
+function generator(p,w=120,h=64,label=true){const g=E('g',{},p);
+ E('rect',{x:0,y:-h,width:w,height:h,rx:5,fill:'#EEF1F4',stroke:'#C9D0D7','stroke-width':2},g);
+ for(let i=0;i<5;i++)E('rect',{x:w-44+i*7,y:-h+14,width:3.5,height:h-28,rx:1.5,fill:'#C9D0D7'},g);
+ E('rect',{x:10,y:-h+12,width:30,height:18,rx:2,fill:C.dark},g);
+ const led=E('circle',{cx:50,cy:-h+21,r:4,fill:'#7E8893'},g);
+ if(label)E('rect',{x:0,y:-14,width:w,height:6,fill:C.red},g);
+ E('rect',{x:6,y:0,width:16,height:5,fill:C.dark},g);E('rect',{x:w-22,y:0,width:16,height:5,fill:C.dark},g);
+ const ex=E('g',{},g);E('rect',{x:w-24,y:-h-10,width:8,height:12,fill:'#9AA4AE'},ex);
+ const puffs=[0,1,2].map(()=>E('circle',{cx:w-20,cy:-h-12,r:5,fill:'#C9D0D7',opacity:0},g));
+ return{g,led,puffs,w,h}}
+function puff(gen,t,on){gen.puffs.forEach((c,i)=>{const k=((t/1100)+i/3)%1;c.setAttribute('cy',(-gen.h-14-k*40).toFixed(1));c.setAttribute('cx',(gen.w-20+k*14).toFixed(1));c.setAttribute('r',(4+k*9).toFixed(1));c.setAttribute('opacity',on?(.65*(1-k)).toFixed(2):0)})}
+function building(p,x,y,w,h,cols,rows,o={}){const g=E('g',{transform:`translate(${x} ${y})`},p);
+ E('rect',{x:0,y:-h,width:w,height:h,fill:o.fill||'#DDE2E7'},g);if(o.roof)E('rect',{x:-4,y:-h-6,width:w+8,height:6,fill:o.roof},g);
+ const wins=[];const pw=(w-16)/cols,ph=(h-40)/rows;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)wins.push(E('rect',{x:10+c*pw,y:-h+12+r*ph,width:pw-8,height:ph-8,rx:1.5,fill:o.off||'#9AA4AE'},g));
+ return{g,wins}}
+const scenes=[];const vis=new Map();
+const vo=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)),{rootMargin:'80px'});
+function scene(svg,fn){vo.observe(svg);scenes.push({svg,fn,t0:performance.now()})}
+let last=performance.now();
+function loop(now){const dt=Math.min(50,now-last);last=now;scenes.forEach(s=>{if(vis.get(s.svg))s.fn(now-s.t0,dt)});requestAnimationFrame(loop)}
+
+/* ---------- scene: delivery ---------- */
+(()=>{const s=$('#scDeliver');
+ E('rect',{x:0,y:236,width:480,height:44,fill:'#E4E8EC'},s);E('line',{x1:0,y1:236,x2:480,y2:236,stroke:'#C9D0D7','stroke-width':2},s);
+ E('rect',{x:300,y:96,width:180,height:140,fill:'#fff',stroke:'#DDE2E7','stroke-width':2},s);
+ E('path',{d:'M290 100 L390 40 L490 100 Z',fill:C.crim},s);
+ E('rect',{x:420,y:130,width:40,height:36,rx:2,fill:'#CFE6F5'},s);E('line',{x1:440,y1:130,x2:440,y2:166,stroke:'#fff','stroke-width':3},s);
+ E('rect',{x:346,y:146,width:54,height:90,fill:'#3A2E2A'},s);
+ const cust=person(s,{shirt:'#3B6EA8',skin:C.skin2});cust.pos(378,236,-1);
+ const door=E('g',{},s);const dr=E('rect',{x:346,y:146,width:54,height:90,fill:'#7A4E3A',stroke:'#5E3B2C','stroke-width':2},door);E('circle',{cx:390,cy:192,r:3,fill:'#E8C26A'},door);
+ E('text',{x:373,y:138,'text-anchor':'middle','font-size':12,fill:C.mut2||'#8A939C'},s).textContent='12';
+ const knock=E('g',{opacity:0},s);[[0,0],[8,-10],[8,10]].forEach(([dx,dy])=>E('path',{d:`M${334+dx} ${178+dy} l8 -3`,stroke:C.ink,'stroke-width':2.5,'stroke-linecap':'round'},knock));
+ const cour=person(s,{shirt:C.red,cap:C.crim});
+ const box=crate(s,30,24);
+ const tick=E('g',{opacity:0},s);E('circle',{cx:350,cy:92,r:16,fill:C.grn},tick);E('path',{d:'M342 92l6 6 10-11',fill:'none',stroke:'#fff','stroke-width':3,'stroke-linecap':'round'},tick);
+ const lab=E('text',{x:24,y:34,'font-size':15,fill:C.red},s);lab.textContent='DELIVERED TO YOUR DOOR';
+ const T=9500;
+ scene(s,t=>{t%=T;let x,f=1;
+  if(t<3300){const k=seg(t,0,3300);x=lerp(-40,318,k);cour.walk(t/130);cour.arms(-75,-70)}
+  else if(t<7300){x=318;cour.stand();if(t<4900)cour.arms(-75,-70)}
+  else{const k=seg(t,7300,9300);x=lerp(318,-50,k);f=-1;cour.walk(t/130);cour.arms(-20,20)}
+  cour.pos(x,236,f);
+  // knock 3300-4300
+  const kn=t>3400&&t<4300;knock.setAttribute('opacity',kn&&Math.floor(t/170)%2?1:0);
+  if(t>=3300&&t<4300){cour.arms(Math.floor(t/170)%2?-95:-80,-70)}
+  // door open 4300-4900
+  const dk=eo(seg(t,4300,4900))*(t<7600?1:1-seg(t,7600,8200));
+  door.setAttribute('transform',`translate(346 0) scale(${(1-dk*.82).toFixed(3)} 1) translate(-346 0)`);
+  door.style.transform='';dr.setAttribute('fill',dk>0?'#6A4232':'#7A4E3A');
+  if(t>3400&&t<4300)door.setAttribute('transform',`translate(${Math.floor(t/85)%2?1:-1} 0)`);
+  cust.g.setAttribute('opacity',dk>.3?1:0);cust.pos(378,236,-1);cust.stand();
+  // handover 4900-5700
+  const hk=eio(seg(t,4900,5700));
+  let bx,by;
+  if(t<4900){bx=x+20*f;by=212-24+24}else{bx=lerp(338,360,hk);by=212}
+  if(t>=7300){bx=360;by=212}
+  if(t>4900){cour.arms(lerp(-75,-30,hk),lerp(-70,-20,hk));cust.arms(lerp(0,-75,hk),lerp(0,-70,hk))}else{cust.arms(0)}
+  if(t<4900){const hp=cour.handPos();bx=hp.x+8;by=hp.y+14}
+  if(t>=4900&&t<7300){const a=cour.handPos(),c=cust.handPos();bx=lerp(a.x+8,c.x-8,hk);by=lerp(a.y,c.y,hk)+14}
+  if(t>=7300){const c=cust.handPos();bx=c.x-8;by=c.y+14}
+  box.setAttribute('transform',`translate(${bx.toFixed(1)} ${by.toFixed(1)})`);
+  box.setAttribute('opacity',t>8000?1-seg(t,8000,8300):1);
+  tick.setAttribute('opacity',t>5700&&t<8000?1:0);tick.setAttribute('transform',t>5700?`translate(0 ${(-eo(seg(t,5700,6100))*6).toFixed(1)})`:'');
+ });
+})();
+
+/* ---------- scene: installation ---------- */
+(()=>{const s=$('#scInstall');
+ E('rect',{x:0,y:236,width:480,height:44,fill:'#E4E8EC'},s);E('line',{x1:0,y1:236,x2:480,y2:236,stroke:'#C9D0D7','stroke-width':2},s);
+ const b=building(s,320,236,150,180,3,4,{fill:'#fff',roof:C.crim,off:'#C9D0D7'});E('rect',{x:320,y:56,width:150,height:180,fill:'none',stroke:'#DDE2E7','stroke-width':2},s);
+ E('rect',{x:40,y:228,width:150,height:8,fill:'#AEB7C0'},s);
+ E('rect',{x:0,y:8,width:250,height:8,fill:'#F2B705'},s);for(let i=0;i<12;i++)E('line',{x1:i*20+6,y1:8,x2:i*20+16,y2:16,stroke:'#C99100','stroke-width':2},s);
+ E('rect',{x:104,y:16,width:22,height:8,fill:'#5C6670'},s);
+ const rope=E('line',{x1:115,y1:24,x2:115,y2:40,stroke:'#5C6670','stroke-width':2.5},s);
+ const hook=E('path',{d:'M-7 0 h14 l-7 10z',fill:'#5C6670'},s);
+ const gen=generator(s,130,70);
+ const cable=E('path',{d:'M180 222 C 230 222, 250 214, 320 214',fill:'none',stroke:C.ink,'stroke-width':4,'stroke-linecap':'round'},s);
+ const CL=cable.getTotalLength();cable.style.strokeDasharray=CL;
+ const w=person(s,{shirt:C.red,cap:'#F2B705'});
+ const ok=E('g',{opacity:0},s);E('rect',{x:300,y:22,width:150,height:30,rx:15,fill:C.grn},ok);E('text',{x:375,y:42,'text-anchor':'middle','font-size':14,fill:'#fff'},ok).textContent='COMMISSIONED';
+ const lab=E('text',{x:24,y:268,'font-size':14,fill:C.red},s);
+ const T=9500;
+ scene(s,t=>{t%=T;
+  const dk=eio(seg(t,0,2400));const gy=lerp(60,228,dk);
+  gen.g.setAttribute('transform',`translate(50 ${gy.toFixed(1)})`);
+  const hv=t<2700;rope.setAttribute('y2',hv?(gy-80).toFixed(1):lerp(148,34,seg(t,2400,3000)).toFixed(1));
+  hook.setAttribute('transform',`translate(115 ${hv?(gy-80).toFixed(1):lerp(148,34,seg(t,2400,3000)).toFixed(1)})`);
+  // worker walks in
+  let wx;if(t<2400)wx=-40;else if(t<4300){wx=lerp(-40,230,seg(t,2400,4300));w.walk(t/130);w.arms(-20,20)}else{wx=230;w.stand();w.arms(t<6000?-60+Math.sin(t/90)*12:0,0)}
+  w.pos(wx,236,t<8600?1:1);
+  // cable 4300-6000
+  const ck=seg(t,4300,6000);cable.style.strokeDashoffset=(CL*(1-ck)).toFixed(1);
+  const on=t>6100;
+  gen.led.setAttribute('fill',on?C.grn:'#7E8893');puff(gen,t,on&&t<9000);
+  b.wins.forEach((win,i)=>win.setAttribute('fill',t>6100+i*70?C.win:'#C9D0D7'));
+  ok.setAttribute('opacity',t>6900&&t<9200?1:0);
+  lab.textContent=t<2400?'1 · SUPPLY':t<6100?'2 · INSTALLATION':'3 · COMMISSIONING';
+  const fade=t>9200?1-seg(t,9200,9500):1;s.style.opacity=fade<1?fade:'';
+ });
+})();
+
+/* ---------- scene: service 24/7 ---------- */
+(()=>{const s=$('#scService');
+ E('rect',{x:0,y:0,width:480,height:280,fill:'#1E2430'},s);
+ [[40,40],[90,70],[150,30],[220,60],[300,26],[360,80],[420,44],[260,100]].forEach(([x,y])=>E('circle',{cx:x,cy:y,r:1.6,fill:'#fff',opacity:.7},s));
+ E('circle',{cx:420,cy:60,r:20,fill:'#F4E7B8'},s);E('circle',{cx:430,cy:54,r:18,fill:'#1E2430'},s);
+ E('rect',{x:0,y:236,width:480,height:44,fill:'#2A3038'},s);
+ const clk=E('text',{x:24,y:40,'font-size':22,fill:'#fff'},s);clk.textContent='02:47';
+ E('text',{x:24,y:62,'font-size':13,fill:'#AEB7C0'},s).textContent='SERVICE 24/7';
+ const gen=generator(s,130,70);gen.g.setAttribute('transform','translate(320 236)');
+ const warn=E('g',{},s);E('path',{d:'M385 110 l14 24 h-28z',fill:'#FFC94D'},warn);E('rect',{x:383.5,y:118,width:3,height:8,fill:C.ink},warn);E('circle',{cx:385,cy:130,r:1.6,fill:C.ink},warn);
+ const van=E('g',{},s);E('rect',{x:0,y:-58,width:110,height:50,rx:6,fill:'#fff'},van);E('path',{d:'M110 -46 h22 l14 18 v20 h-36z',fill:'#fff'},van);E('rect',{x:116,y:-42,width:16,height:14,rx:2,fill:'#9FC7E8'},van);
+ E('rect',{x:0,y:-30,width:146,height:6,fill:C.red},van);E('text',{x:12,y:-38,'font-size':13,fill:C.red},van).textContent='Energolukss';
+ const wh=[22,114].map(x=>{const g=E('g',{transform:`translate(${x} -6)`},van);E('circle',{r:12,fill:C.ink},g);E('circle',{r:5,fill:'#AEB7C0'},g);E('line',{x1:-5,y1:0,x2:5,y2:0,stroke:C.ink,'stroke-width':2},g);return g});
+ const beam=E('path',{d:'M146 -22 l60 -14 v30z',fill:'#FFF3C4',opacity:.25},van);
+ const tech=person(s,{shirt:C.red,cap:'#F2B705'});
+ const wrench=E('g',{},s);E('path',{d:'M0 0 l14 -14 m0 0 a5 5 0 1 0 6 -6',fill:'none',stroke:'#C9D0D7','stroke-width':4,'stroke-linecap':'round'},wrench);
+ const T=9500;
+ scene(s,t=>{t%=T;
+  const vk=eo(seg(t,0,2200));const vx=lerp(-170,40,vk)+(t>8400?lerp(0,-260,eio(seg(t,8400,9400))):0);
+  van.setAttribute('transform',`translate(${vx.toFixed(1)} 236)`);wh.forEach((w,i)=>w.setAttribute('transform',`translate(${i?114:22} -6) rotate(${(vx*3).toFixed(0)})`));
+  beam.setAttribute('opacity',.25);
+  let tx;if(t<2400){tx=-60;tech.g.setAttribute('opacity',0)}else if(t<4000){tech.g.setAttribute('opacity',1);tx=lerp(190,300,seg(t,2400,4000));tech.walk(t/130);tech.arms(-20,20)}else if(t<7400){tx=300;tech.stand();tech.arms(-75+Math.sin(t/110)*16,-30)}else if(t<8400){tx=lerp(300,190,seg(t,7400,8400));tech.pos(tx,236,-1);tech.walk(t/130);tech.arms(-20,20)}else{tech.g.setAttribute('opacity',0);tx=190}
+  if(t<7400)tech.pos(tx,236,1);
+  const hp=tech.handPos();wrench.setAttribute('transform',`translate(${hp.x.toFixed(1)} ${hp.y.toFixed(1)}) rotate(${(t>4000&&t<7400?Math.sin(t/110)*25:0).toFixed(0)})`);
+  wrench.setAttribute('opacity',t>2400&&t<8400?1:0);
+  const fixed=t>6600;warn.setAttribute('opacity',fixed?0:(Math.floor(t/400)%2?1:.35));
+  gen.led.setAttribute('fill',fixed?C.grn:'#E5484D');puff(gen,t,fixed);
+  const mm=47+Math.floor(t/1000);clk.textContent='02:'+String(mm%60).padStart(2,'0');
+ });
+})();
+
+/* ---------- scene: rental truck ---------- */
+(()=>{const s=$('#scRent');
+ E('rect',{x:0,y:0,width:640,height:360,fill:'rgba(0,0,0,0)'},s);
+ E('rect',{x:0,y:296,width:640,height:64,fill:'rgba(0,0,0,.22)'},s);
+ for(let i=0;i<12;i++)E('rect',{x:i*60+10,y:326,width:30,height:4,fill:'rgba(255,255,255,.35)'},s);
+ // stage
+ const st=E('g',{transform:'translate(430 296)'},s);
+ E('rect',{x:0,y:-120,width:190,height:120,fill:'rgba(255,255,255,.1)',stroke:'rgba(255,255,255,.4)','stroke-width':2},st);
+ E('rect',{x:-8,y:-134,width:206,height:14,fill:'#fff'},st);
+ const lamps=[20,70,120,170].map(x=>{E('rect',{x:x-6,y:-120,width:12,height:10,fill:'#fff'},st);return E('path',{d:`M${x-6} -110 L${x-30} -10 L${x+30} -10 L${x+6} -110z`,fill:'#FFE9A8',opacity:0},st)});
+ const crowd=[30,62,94,126,158].map((x,i)=>{const p=person(st,{shirt:['#F6D4DA','#fff','#F2B705','#9FC7E8','#fff'][i],pants:'#3A2E2A',skin:i%2?C.skin2:C.skin});p.pos(x,0,1);p.g.setAttribute('transform',`translate(${x} 0) scale(.62)`);return p});
+ const truck=E('g',{},s);
+ E('rect',{x:0,y:-74,width:56,height:58,rx:6,fill:'#fff'},truck);E('rect',{x:30,y:-66,width:20,height:20,rx:2,fill:'#9FC7E8'},truck);E('rect',{x:0,y:-30,width:56,height:6,fill:C.red},truck);
+ E('rect',{x:-150,y:-24,width:150,height:10,fill:'#E4E8EC'},truck);
+ const gen=generator(truck,124,62);gen.g.setAttribute('transform','translate(-142 -24)');
+ const whs=[-126,-30,34].map(x=>{const g=E('g',{transform:`translate(${x} -10)`},truck);E('circle',{r:13,fill:C.ink},g);E('circle',{r:5,fill:'#AEB7C0'},g);E('line',{x1:-6,y1:0,x2:6,y2:0,stroke:C.ink,'stroke-width':2},g);return{g,x}});
+ const cable=E('path',{d:'M282 272 V306 H440 V292',fill:'none',stroke:'#fff','stroke-width':3.5,'stroke-linecap':'round'},s);const CL=cable.getTotalLength();cable.style.strokeDasharray=CL;
+ const tag=E('g',{opacity:0},s);E('rect',{x:24,y:92,width:176,height:34,rx:17,fill:'#fff'},tag);E('text',{x:112,y:114,'text-anchor':'middle','font-size':15,fill:C.crim},tag).textContent='POWER ON · 24/7/365';
+ const T=9000;
+ scene(s,t=>{t%=T;
+  const k=eio(seg(t,0,3400));const x=lerp(-60,360,k);truck.setAttribute('opacity',t>8300?(1-seg(t,8300,8900)).toFixed(2):1);
+  truck.setAttribute('transform',`translate(${x.toFixed(1)} 296)`);
+  whs.forEach(w=>w.g.setAttribute('transform',`translate(${w.x} -10) rotate(${(x*2.6).toFixed(0)})`));
+  const ck=seg(t,3400,4400);cable.style.strokeDashoffset=(CL*(1-ck)).toFixed(1);cable.setAttribute('opacity',t<8000?1:0);
+  const on=t>4500&&t<8000;gen.led.setAttribute('fill',on?C.grn:'#7E8893');puff(gen,t,on);
+  lamps.forEach((l,i)=>l.setAttribute('opacity',on&&t>4500+i*120?.55:0));
+  crowd.forEach((p,i)=>{const j=on?Math.abs(Math.sin(t/220+i))*6:0;p.g.setAttribute('transform',`translate(${30+i*32} ${-j.toFixed(1)}) scale(.62)`);p.arms(on?-150+Math.sin(t/200+i)*20:0,on?150:0)});
+  tag.setAttribute('opacity',on?1:0);
+ });
+})();
+
+/* ---------- blackout simulation ---------- */
+(()=>{const s=$('#boSvg');
+ E('rect',{x:0,y:0,width:640,height:400,fill:'#191D22'},s);
+ const sky=E('rect',{x:0,y:0,width:640,height:330,fill:'#1E2430'},s);
+ [[60,40],[140,80],[250,30],[330,70],[470,40],[560,90],[600,30]].forEach(([x,y])=>E('circle',{cx:x,cy:y,r:1.5,fill:'#fff',opacity:.55},s));
+ E('rect',{x:0,y:330,width:640,height:70,fill:'#2A3038'},s);
+ // pylon
+ const py=E('g',{transform:'translate(70 330)'},s);
+ E('path',{d:'M-24 0 L-5 -200 L5 -200 L24 0 M-16 -60 h32 M-11 -120 h22 M-34 -162 h68 M-26 -186 h52 M-20 0 L11 -120 M20 0 L-11 -120 M-14 -60 L8 -120 M14 -60 L-8 -120',fill:'none',stroke:'#8A939C','stroke-width':3.5,'stroke-linejoin':'round'},py);
+ const wire=E('path',{d:'M92 168 C 180 196, 230 200, 280 192',fill:'none',stroke:'#7E8893','stroke-width':2.5},s);
+ const flowG=E('path',{d:'M92 168 C 180 196, 230 200, 280 192',fill:'none',stroke:'#FFD45C','stroke-width':3,'stroke-dasharray':'8 14'},s);
+ const cutX=E('g',{opacity:0,transform:'translate(190 194)'},s);E('circle',{r:16,fill:'#D23A55'},cutX);E('path',{d:'M-6 -6l12 12M6 -6l-12 12',stroke:'#fff','stroke-width':3,'stroke-linecap':'round'},cutX);
+ // building
+ const b=building(s,280,330,170,230,4,6,{fill:'#E4E8EC',roof:'#A51C30',off:'#3A414A'});
+ E('rect',{x:345,y:296,width:40,height:34,fill:'#5C6670'},s);
+ E('text',{x:365,y:88,'text-anchor':'middle','font-size':13,fill:'#fff'},s).textContent='YOUR BUSINESS';
+ // UPS cabinet
+ const ups=E('g',{transform:'translate(466 330)'},s);E('rect',{x:0,y:-74,width:44,height:74,rx:3,fill:'#EEF1F4'},ups);E('rect',{x:8,y:-64,width:28,height:12,rx:2,fill:C.dark},ups);
+ const bars=[0,1,2,3].map(i=>E('rect',{x:10+i*6.5,y:-61,width:5,height:6,fill:C.grn},ups));
+ const upsLed=E('circle',{cx:22,cy:-40,r:4,fill:'#7E8893'},ups);E('text',{x:22,y:50,'text-anchor':'middle','font-size':12,fill:'#AEB7C0'},ups).textContent='UPS';
+ // generator
+ const genG=E('g',{transform:'translate(526 330)'},s);const g2=generator(genG,96,58);
+ E('text',{x:574,y:380,'text-anchor':'middle','font-size':12,fill:'#AEB7C0'},s).textContent='GENERATOR';
+ const flowU=E('path',{d:'M488 334 V346 H420 V334',fill:'none',stroke:'#5BD99A','stroke-width':3,'stroke-dasharray':'5 7',opacity:0},s);
+ const flowGen=E('path',{d:'M574 334 V356 H400 V334',fill:'none',stroke:'#FFD45C','stroke-width':3,'stroke-dasharray':'5 7',opacity:0},s);
+ // people inside (silhouette at window)
+ const pills={grid:$('#sGrid .pill'),ups:$('#sUps .pill'),gen:$('#sGen .pill'),biz:$('#sBiz .pill')};
+ const rows={ups:$('#sUps'),gen:$('#sGen')};
+ const note=$('#boNote'),tl=$$('#boTl div');
+ const setP=(el,txt,cls)=>{el.textContent=txt;el.className='pill'+(cls?' '+cls:'')};
+ let mode='normal',m0=performance.now(),auto=false;
+ function setMode(m){mode=m;m0=performance.now()}
+ $('#boCut').onclick=()=>setMode('cut');$('#boRestore').onclick=()=>setMode('restore');
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!auto){auto=true;setTimeout(()=>{if(mode==='normal')setMode('cut')},900);o.disconnect()}},{threshold:.45}).observe(s);
+ let off=0;
+ scene(s,(tt,dt)=>{const t=performance.now()-m0;off-=dt*.05;
+  let grid=true,upsOn=false,genSt='STANDBY',genOn=false,step=-1;
+  if(mode==='cut'){grid=false;step=0;if(t>500){upsOn=true;step=1}if(t>2600){genSt='STARTING'}if(t>4200){genOn=true;upsOn=false;genSt='RUNNING';step=2}if(t>5200)step=3}
+  if(mode==='restore'){grid=t>300;genOn=t<2200;genSt=genOn?'RUNNING':'STANDBY';step=-1}
+  flowG.style.strokeDashoffset=off;flowG.setAttribute('opacity',grid?1:0);wire.setAttribute('stroke',grid?'#7E8893':'#4A5059');
+  cutX.setAttribute('opacity',!grid?(t<1600?(Math.floor(t/200)%2?1:.4):1):0);
+  flowU.style.strokeDashoffset=off;flowU.setAttribute('opacity',upsOn?1:0);
+  flowGen.style.strokeDashoffset=off;flowGen.setAttribute('opacity',genOn?1:0);
+  upsLed.setAttribute('fill',upsOn?C.grn:'#7E8893');
+  bars.forEach((r,i)=>r.setAttribute('opacity',upsOn?(i<4-Math.floor(cl(t/4200)*2)?1:.2):1));
+  const starting=genSt==='STARTING';g2.led.setAttribute('fill',genOn?C.grn:starting?(Math.floor(t/180)%2?'#FFC94D':'#7E8893'):'#7E8893');
+  genG.setAttribute('transform',`translate(${526+(starting||genOn?Math.sin(t/30)*(starting?1.6:.7):0)} 330)`);
+  puff(g2,t,genOn||starting);
+  // lights stay on (tiny flicker at moment of cut only)
+  const flick=mode==='cut'&&t>0&&t<500;
+  b.wins.forEach((w,i)=>w.setAttribute('fill',flick&&i%3===0?'#C9A23A':C.win));
+  setP(pills.grid,grid?'ONLINE':'OFFLINE',grid?'ok':'bad');
+  setP(pills.ups,upsOn?'ON BATTERY':'STANDBY',upsOn?'warn':'');
+  setP(pills.gen,genSt,genOn?'ok':starting?'warn':'');
+  setP(pills.biz,'RUNNING','ok');
+  rows.ups.classList.toggle('on',upsOn);rows.gen.classList.toggle('on',genOn||starting);
+  note.textContent=mode==='normal'?'Everything is powered from the grid.':mode==='restore'?(grid&&genOn?'Grid is back. The load returns to the mains, the generator cools down.':'Everything is powered from the grid.'):step===0?'Grid failure.':step===1?(starting?'Generator is starting while the UPS carries the load.':'The UPS carries the load instantly. No interruption.'):'The generator powers the site. Your business keeps running.';
+  tl.forEach((d,i)=>d.classList.toggle('on',i<=step));
+ });
+})();
+
+if(!RM)requestAnimationFrame(loop);else{scenes.forEach(s=>s.fn(6500,16))}
+
+/* form */
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#ok').style.display='block'});
+})();
+</script>
+</body>
+</html>
