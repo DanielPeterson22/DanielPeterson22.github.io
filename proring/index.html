@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO-RING — Ražošana un atjaunošana, Rīga</title>
+<meta name="description" content="Kvēpu filtru, spararatu, stūres iekārtu un dzinēja detaļu atjaunošana, metālapstrāde un industriālā mazgāšana. Autocentri Rīgā.">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#2B2F4D;--navy-d:#1D2036;--ink:#14162A;--indigo:#2F3A8F;--indigo-d:#252E75;--graph:#4B4B4D;--mut:#5E6275;--steel:#A7ACBF;--soft:#F3F4F7;--line:#E2E4EB;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",Inter,sans-serif;letter-spacing:.005em}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.04}
+h2{font-size:clamp(34px,4.4vw,54px);text-transform:uppercase}
+h3{font-size:24px;text-transform:uppercase;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);margin-bottom:16px}
+.eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
+.lead{color:var(--mut);font-size:17px;max-width:620px;margin-top:16px}
+section{padding:104px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:4px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-pri{background:var(--indigo);color:#fff}
+.btn-pri:hover{background:var(--indigo-d)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-white:hover{background:#E9EBF3}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn-line{border-color:var(--line);color:var(--navy);background:#fff}
+.btn-line:hover{border-color:var(--navy)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.nav .logo img{height:54px;width:auto}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{text-decoration:none;font-size:14px;font-weight:500;color:var(--graph)}
+.nav nav a:hover{color:var(--indigo)}
+.lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.lang button{border:0;background:#fff;font:600 12px Inter,sans-serif;padding:8px 10px;cursor:pointer;color:var(--mut)}
+.lang button.on{background:var(--navy);color:#fff}
+.nav .btn{height:42px;padding:0 18px;font-size:14px}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:2px;background:var(--navy);box-shadow:0 6px 0 var(--navy),0 -6px 0 var(--navy)}
+.mnav{display:none}
+
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 78% 40%,#3A3F66 0%,var(--navy) 45%,var(--navy-d) 100%);color:#fff;padding:0;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:88px 0 72px;position:relative;z-index:1}
+.hero .eyebrow{color:var(--steel)}
+.hero h1{font-size:clamp(48px,6.6vw,92px);text-transform:uppercase;line-height:.95}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#fff 0%,#C9CDDC 40%,#8E94AE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:#C9CCDA;font-size:18px;max-width:540px;margin-top:22px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.ring{width:100%;max-width:520px;margin-left:auto;aspect-ratio:1}
+.ring svg{width:100%;height:100%;overflow:visible}
+.spin{transform-origin:260px 260px;animation:spin 40s linear infinite}
+.spin-r{transform-origin:260px 260px;animation:spin 60s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(255,255,255,.12)}
+.stat{padding:26px 22px 30px 0}
+.stat+.stat{padding-left:22px;border-left:1px solid rgba(255,255,255,.12)}
+.stat b{display:block;font:700 40px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.stat span{display:block;color:#A9ADC2;font-size:13px;margin-top:8px;line-height:1.4}
+
+/* departments */
+.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.dep{border:1px solid var(--line);border-radius:6px;padding:30px;display:flex;flex-direction:column;background:#fff;transition:.25s}
+.dep:hover{border-color:#C4C8D8;box-shadow:0 18px 40px -24px rgba(20,22,42,.35);transform:translateY(-2px)}
+.dep .num{font:600 13px Inter;color:var(--indigo);letter-spacing:.1em}
+.dep .ico{width:52px;height:52px;margin:18px 0 20px;color:var(--navy)}
+.dep p{color:var(--mut);font-size:15px;margin-top:10px}
+.dep ul{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.dep li{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;display:flex;gap:10px;align-items:baseline}
+.dep li:before{content:"";flex:none;width:6px;height:6px;border:1.5px solid var(--indigo);transform:rotate(45deg) translateY(-1px)}
+
+/* photo band */
+.band{position:relative;height:440px;overflow:hidden;background:#0d0f1c}
+.band img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,22,42,.88) 0%,rgba(20,22,42,.55) 40%,rgba(20,22,42,0) 75%)}
+.band .wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;z-index:1;color:#fff}
+.band h2{max-width:520px}
+.band p{color:#D0D3E0;max-width:440px;margin:16px 0 26px}
+.band .cap{position:absolute;right:28px;bottom:22px;z-index:2;color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(20,22,42,.6);padding:6px 10px;border-radius:3px}
+
+/* restore finder */
+.finder{background:var(--soft)}
+.fgrid{display:grid;grid-template-columns:300px 1fr;gap:28px;margin-top:48px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:16px 18px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font:600 15px Inter,sans-serif;color:var(--ink);transition:.2s}
+.tab svg{width:30px;height:30px;flex:none;color:var(--navy)}
+.tab:hover{border-color:#BFC4D6}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab.on svg{color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ptop{display:grid;grid-template-columns:1fr 230px;gap:24px;padding:34px 34px 28px;align-items:center}
+.ptop .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo);font-weight:600}
+.ptop h3{font-size:34px;margin:8px 0 12px}
+.ptop p{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;font-weight:500;padding:6px 11px;border-radius:3px;background:var(--soft);color:var(--navy);border:1px solid var(--line)}
+.pbig{color:var(--navy);width:100%;max-width:230px;margin-left:auto}
+.route{border-top:1px solid var(--line);padding:26px 34px 30px;background:#FAFAFC}
+.route .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.steps:before{content:"";position:absolute;left:14px;right:14px;top:14px;height:2px;background:var(--line)}
+.steps .bar{position:absolute;left:14px;top:14px;height:2px;background:var(--indigo);width:0;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.step{position:relative;padding-right:14px}
+.step i{display:flex;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);align-items:center;justify-content:center;font:700 13px Inter;font-style:normal;color:var(--mut);position:relative;z-index:1;transition:.3s}
+.step.on i{border-color:var(--indigo);background:var(--indigo);color:#fff}
+.step b{display:block;font-size:14px;margin-top:12px}
+.step span{display:block;font-size:13px;color:var(--mut);line-height:1.45;margin-top:4px}
+.pact{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 34px;border-top:1px solid var(--line)}
+.pact small{color:var(--mut);font-size:13.5px}
+
+/* all services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:48px}
+.svc div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 22px 26px;min-height:150px;transition:.2s}
+.svc div:hover{background:var(--soft)}
+.svc small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
+.svc b{overflow-wrap:break-word;display:block;font:600 21px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin-top:12px;letter-spacing:.01em}
+.svc span{display:block;color:var(--mut);font-size:13.5px;margin-top:8px;line-height:1.45}
+
+/* auto service */
+.auto{background:var(--navy-d);color:#fff}
+.auto .eyebrow{color:var(--steel)}
+.auto .lead{color:#B9BDD0}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:48px}
+.aphoto{border-radius:6px;overflow:hidden;position:relative}
+.aphoto img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.aphoto span{position:absolute;left:14px;bottom:14px;background:rgba(20,22,42,.75);font-size:12px;padding:6px 10px;border-radius:3px;letter-spacing:.04em}
+.centres{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.centre{border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:18px}
+.centre b{display:block;font-size:15px}
+.centre span{display:block;color:#A9ADC2;font-size:13.5px;margin-top:4px}
+.centre a{display:inline-block;margin-top:10px;font-size:13px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.alist{list-style:none;padding:0;margin:0;columns:2;column-gap:28px}
+.alist li{break-inside:avoid;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;display:flex;gap:12px;align-items:baseline}
+.alist li:before{content:"";flex:none;width:6px;height:6px;border:1.5px solid var(--steel);transform:rotate(45deg) translateY(-1px)}
+.auto .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+/* quality */
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.q{border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column}
+.q .big{font:700 46px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--navy)}
+.q .big small{font-size:22px;color:var(--mut);margin-left:4px}
+.q b{font-size:16px;margin-top:14px}
+.q p{color:var(--mut);font-size:14.5px;margin-top:8px;flex:1}
+.q a{margin-top:18px;font-size:14px;font-weight:600;color:var(--indigo);text-decoration:none}
+.q a:hover{text-decoration:underline}
+.proj{margin-top:20px;border:1px solid var(--line);border-radius:6px}
+.proj details{border-bottom:1px solid var(--line)}
+.proj details:last-child{border-bottom:0}
+.proj summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 24px;font-weight:600;font-size:15px}
+.proj summary::-webkit-details-marker{display:none}
+.proj summary:after{content:"+";font:400 24px/1 Inter;color:var(--indigo);transition:.2s}
+.proj details[open] summary:after{transform:rotate(45deg)}
+.proj details p{padding:0 24px 20px;color:var(--mut);font-size:14.5px;max-width:860px}
+
+/* points */
+.points{background:var(--soft)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.pt{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column}
+.pt .tag{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:3px;background:var(--navy);color:#fff}
+.pt .tag.alt{background:var(--soft);color:var(--navy);border:1px solid var(--line)}
+.pt b{display:block;font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin-top:18px}
+.pt span{color:var(--mut);font-size:14.5px;margin-top:4px}
+.pt a{margin-top:18px;font-size:14px;font-weight:600;color:var(--indigo);text-decoration:none}
+.hours{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;font-size:14.5px;color:var(--mut)}
+.hours b{color:var(--ink)}
+
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .eyebrow{color:var(--steel)}
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.contact .lead{color:#C1C5D6}
+.cinfo{margin-top:34px;display:grid;gap:18px}
+.cinfo div small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);font-weight:600}
+.cinfo div a,.cinfo div span{display:block;font-size:18px;margin-top:4px;text-decoration:none;color:#fff}
+form{background:#fff;color:var(--ink);border-radius:6px;padding:30px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.seg button{border:0;background:#fff;padding:12px;font:600 14px Inter,sans-serif;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--navy);color:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;border:1px solid #D5D8E2;border-radius:4px;padding:12px 13px;font:400 15px Inter,sans-serif;color:var(--ink);background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:-1px;border-color:var(--indigo)}
+textarea{min-height:96px;resize:vertical}
+form .btn{width:100%}
+.fnote{font-size:12.5px;color:var(--mut);margin-top:12px;text-align:center}
+.auto-only{display:none}
+form.is-auto .auto-only{display:block}
+form.is-auto .frow.auto-only{display:grid}
+form.is-auto .prod-only{display:none}
+
+footer{background:var(--ink);color:#9EA2B6;font-size:13.5px;padding:48px 0 30px}
+.fgrid2{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:32px}
+footer img{height:60px;width:auto}
+footer b{display:block;color:#fff;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:22px}
+.fbot strong{color:#fff;font-weight:600}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.spin,.spin-r{animation:none}.rv{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1100px){
+ .nav nav{display:none}.burger{display:flex}.nav .lang{margin-left:auto}
+ .mnav{position:fixed;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 28px 22px;z-index:49;flex-direction:column}
+ .mnav.open{display:flex}
+ .mnav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+ .mnav .btn{margin-top:16px}
+ .svc{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .stat:nth-child(4){padding-left:0;border-left:0}
+ .stat:nth-child(n+4){border-top:1px solid rgba(255,255,255,.12)}
+}
+@media (max-width:900px){
+ section{padding:76px 0}
+ .hero-grid{grid-template-columns:1fr;padding:56px 0 40px}
+ .ring{max-width:320px;margin:0 auto}
+ .deps,.qgrid,.pgrid{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr}
+ .tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{flex:none;width:auto;padding:12px 14px}
+ .ptop{grid-template-columns:1fr}
+ .pbig{display:none}
+ .agrid,.cgrid{grid-template-columns:1fr;gap:40px}
+ .fgrid2{grid-template-columns:1fr 1fr}
+ .band{height:380px}
+}
+@media (max-width:640px){
+ .wrap{padding:0 20px}
+ .nav{gap:12px}.nav .logo img{height:44px}.nav>.btn{display:none}
+ .hero h1{font-size:50px}
+ .hero .sub{font-size:16px}
+ .hero .ctas .btn{flex:1 1 100%}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat,.stat+.stat{padding:20px 14px 22px 0;border-left:0}
+ .stat:nth-child(even){padding-left:16px;border-left:1px solid rgba(255,255,255,.12)}
+ .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+ .stat:last-child{grid-column:1/-1}
+ .stat b{font-size:34px}
+ .svc{grid-template-columns:1fr}
+ .svc div{min-height:0;padding:18px 18px}
+ .svc b{font-size:20px;margin-top:6px}
+ .steps{grid-template-columns:1fr;gap:16px}
+ .steps:before{left:14px;top:14px;bottom:14px;right:auto;width:2px;height:auto}
+ .steps .bar{display:none}
+ .step{display:grid;grid-template-columns:30px 1fr;column-gap:14px}
+ .step b{margin-top:4px}.step span{grid-column:2}
+ .ptop,.route,.pact{padding-left:22px;padding-right:22px}
+ .ptop h3{font-size:28px}
+ .alist{columns:1}
+ .centres{grid-template-columns:1fr}
+ .frow{grid-template-columns:1fr;gap:0}
+ form{padding:22px}
+ .fgrid2{grid-template-columns:1fr}
+ .band{height:auto}
+ .band img{position:absolute;inset:0}
+ .band .wrap{position:relative;padding-top:70px;padding-bottom:80px}
+ .band:after{background:rgba(20,22,42,.72)}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="PRO-RING"><img src="img/logo.png" alt="PRO-RING Production · Remanufacturing" width="640" height="250"></a>
+  <nav>
+   <a href="#nodalas" data-en="Production">Ražošana</a>
+   <a href="#atjaunosana" data-en="Restoration">Atjaunošana</a>
+   <a href="#autoserviss" data-en="Car service">Autoserviss</a>
+   <a href="#kvalitate" data-en="Quality">Kvalitāte</a>
+   <a href="#kontakti" data-en="Contacts">Kontakti</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button class="on" data-l="lv">LV</button><button data-l="en">EN</button></div>
+  <a class="btn btn-pri" href="#kontakti" data-en="Send a part">Nodot detaļu</a>
+  <button class="burger" aria-label="Menu"><span></span></button>
+ </div>
+</header>
+<div class="mnav">
+ <a href="#nodalas" data-en="Production">Ražošana</a>
+ <a href="#atjaunosana" data-en="Restoration">Atjaunošana</a>
+ <a href="#autoserviss" data-en="Car service">Autoserviss</a>
+ <a href="#kvalitate" data-en="Quality">Kvalitāte</a>
+ <a href="#kontakti" data-en="Contacts">Kontakti</a>
+ <a class="btn btn-pri" href="#kontakti" data-en="Send a part">Nodot detaļu</a>
+</div>
+
+<section class="hero" id="top">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div>
+    <div class="eyebrow" data-en="Production · Remanufacturing · Riga, since 2013">Ražošana · Atjaunošana · Rīga, kopš 2013</div>
+    <h1 data-en="Parts <em>back</em> to work.">Detaļas <em>atpakaļ</em> darbā.</h1>
+    <p class="sub" data-en="Restoration of DPF filters, flywheels, steering units and engine parts, metalworking and industrial washing. One production site in Riga, two car service centres.">Kvēpu filtru, spararatu, stūres iekārtu un dzinēja detaļu atjaunošana, metālapstrāde un industriālā mazgāšana. Viena ražotne Rīgā, divi autocentri.</p>
+    <div class="ctas">
+     <a class="btn btn-white" href="#atjaunosana"><span data-en="What can we restore?">Ko varam atjaunot?</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+     <a class="btn btn-ghost" href="#kontakti" data-en="Send a part">Nodot detaļu</a>
+    </div>
+   </div>
+   <div class="ring" aria-hidden="true">
+    <svg viewBox="0 0 520 520">
+     <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8EAF2"/><stop offset=".45" stop-color="#8A90AB"/><stop offset=".55" stop-color="#5A607F"/><stop offset="1" stop-color="#C9CDDC"/></linearGradient>
+      <g id="spring"><path d="M-14 0 l3-9 l4 18 l4-18 l4 18 l4-18 l4 18 l4-18 l3 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+     </defs>
+     <circle cx="260" cy="260" r="250" fill="none" stroke="rgba(255,255,255,.08)"/>
+     <g class="spin-r">
+      <circle cx="260" cy="260" r="236" fill="none" stroke="rgba(255,255,255,.22)" stroke-dasharray="2 9"/>
+     </g>
+     <g class="spin">
+      <path id="outer" fill="url(#g1)" fill-rule="evenodd" d="M260 40a220 220 0 1 1 0 440a220 220 0 1 1 0-440zM260 92a168 168 0 1 0 0 336a168 168 0 1 0 0-336z"/>
+      <g fill="#2B2F4D">
+       <rect x="252" y="36" width="16" height="12" rx="2"/>
+       <rect x="252" y="472" width="16" height="12" rx="2" />
+       <rect x="36" y="252" width="12" height="16" rx="2"/>
+       <rect x="472" y="252" width="12" height="16" rx="2"/>
+      </g>
+      <g>
+       <circle cx="260" cy="260" r="194" fill="none" stroke="#2B2F4D" stroke-width="30" opacity=".55"/>
+       <g transform="translate(260 66)"><use href="#spring"/></g>
+       <g transform="rotate(45 260 260) translate(260 66)"><use href="#spring"/></g>
+       <g transform="rotate(90 260 260) translate(260 66)"><use href="#spring"/></g>
+       <g transform="rotate(135 260 260) translate(260 66)"><use href="#spring"/></g>
+       <g transform="rotate(180 260 260) translate(260 66)"><use href="#spring"/></g>
+       <g transform="rotate(225 260 260) translate(260 66)"><use href="#spring"/></g>
+       <g transform="rotate(270 260 260) translate(260 66)"><use href="#spring"/></g>
+       <g transform="rotate(315 260 260) translate(260 66)"><use href="#spring"/></g>
+      </g>
+     </g>
+     <g class="spin-r">
+      <circle cx="260" cy="260" r="150" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+      <circle cx="260" cy="260" r="138" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-dasharray="3 6"/>
+      <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5">
+       <circle cx="260" cy="160" r="9"/><circle cx="347" cy="210" r="9"/><circle cx="347" cy="310" r="9"/><circle cx="260" cy="360" r="9"/><circle cx="173" cy="310" r="9"/><circle cx="173" cy="210" r="9"/>
+      </g>
+     </g>
+     <circle cx="260" cy="260" r="62" fill="#1D2036" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+     <circle cx="260" cy="260" r="26" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+     <g stroke="rgba(255,255,255,.6)" stroke-width="1.5"><path d="M260 228v-10M260 302v-10M228 260h-10M302 260h-10"/></g>
+    </svg>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b>2013</b><span data-en="founded, SIA PRORING Latvia">dibināts SIA PRORING Latvia</span></div>
+   <div class="stat"><b>3</b><span data-en="production departments">ražošanas departamenti</span></div>
+   <div class="stat"><b>2</b><span data-en="car service centres in Riga">autocentri Rīgā</span></div>
+   <div class="stat"><b>3</b><span data-en="part reception points, Riga and Daugavpils">detaļu pieņemšanas punkti Rīgā un Daugavpilī</span></div>
+   <div class="stat"><b>ISO</b><span>9001:2015 · 14001:2015</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="nodalas">
+ <div class="wrap">
+  <div class="eyebrow rv" data-en="Production">Ražošana</div>
+  <h2 class="rv" data-en="Three departments.<br>One production site.">Trīs departamenti.<br>Viena ražotne.</h2>
+  <p class="lead rv" data-en="The production site at Daugavgrīvas iela 63B, Riga, is divided into three departments.">Ražotne Daugavgrīvas ielā 63B, Rīgā, ir sadalīta trīs departamentos.</p>
+  <div class="deps">
+   <article class="dep rv">
+    <span class="num">01</span>
+    <svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="16" y="4" width="20" height="14" rx="1"/><path d="M22 18v6h8v-6M26 24v8M24 32h4l-2 5z"/><path d="M4 44h44M8 44v-5h36v5"/><path d="M14 39v-3h24v3"/></svg>
+    <h3 data-en="Metalworking">Metālapstrāde</h3>
+    <p data-en="Machining and fabrication to drawings and for our own restoration work.">Apstrāde un izgatavošana pēc rasējumiem un mūsu pašu atjaunošanas darbiem.</p>
+    <ul><li data-en="Turning">Virpošana</li><li data-en="Milling">Frēzēšana</li><li data-en="Welding">Metināšana</li><li data-en="Balancing">Balansēšana</li><li data-en="Structure fabrication">Konstrukciju izgatavošana</li></ul>
+   </article>
+   <article class="dep rv">
+    <span class="num">02</span>
+    <svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="16" width="26" height="30" rx="2"/><path d="M11 24h16M11 29h16"/><rect x="12" y="35" width="14" height="6"/><path d="M14 16V9h10v7M32 22h6l6-8M44 14l4 4M44 14l-2-4"/><path d="M40 26v18"/></svg>
+    <h3 data-en="Industrial washing">Industriālā mazgāšana</h3>
+    <p data-en="Cleaning of parts and units before restoration, inspection or assembly.">Detaļu un mezglu tīrīšana pirms atjaunošanas, pārbaudes vai montāžas.</p>
+    <ul><li data-en="High-pressure washing">Augstspiediena mazgāšana</li><li data-en="Ultrasonic washing">Ultraskaņas mazgāšana</li><li data-en="DPF washing">Kvēpu filtru (DPF) mazgāšana</li><li data-en="Hydroblasting">Hidroblastings</li></ul>
+   </article>
+   <article class="dep rv">
+    <span class="num">03</span>
+    <svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="26" cy="26" r="20"/><circle cx="26" cy="26" r="13"/><circle cx="26" cy="26" r="4"/><path d="M26 6v5M26 41v5M6 26h5M41 26h5M12 12l3.5 3.5M36.5 36.5L40 40M40 12l-3.5 3.5M15.5 36.5L12 40"/></svg>
+    <h3 data-en="Restoration">Atjaunošana</h3>
+    <p data-en="Worn units are restored and returned to service instead of being replaced with new ones.">Nolietoti mezgli tiek atjaunoti un atgriezti darbā, nevis aizstāti ar jauniem.</p>
+    <ul><li data-en="Flywheels and clutches">Spararati un sajūgi</li><li data-en="Steering units and racks">Stūres iekārtas un reikas</li><li data-en="Engine blocks, heads and crankshafts">Dzinēja bloki, galvas, kloķvārpstas</li><li data-en="DPF filters, active stabilisers">Kvēpu filtri, aktīvie stabilizatori</li></ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<div class="band">
+ <img src="img/cnc.jpg" alt="CNC frēzēšana PRO-RING ražotnē" loading="lazy">
+ <div class="wrap">
+  <h2 data-en="Machined in Riga.">Apstrādāts Rīgā.</h2>
+  <p data-en="Milling on our own CNC equipment at Daugavgrīvas iela 63B.">Frēzēšana uz mūsu CNC iekārtām Daugavgrīvas ielā 63B.</p>
+  <div><a class="btn btn-white" href="https://vimeo.com/1012310779" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><span data-en="Watch the production video">Skatīt ražotnes video</span></a></div>
+ </div>
+ <span class="cap">Daugavgrīvas iela 63B, Rīga</span>
+</div>
+
+<section class="finder" id="atjaunosana">
+ <div class="wrap">
+  <div class="eyebrow rv" data-en="Restoration">Atjaunošana</div>
+  <h2 class="rv" data-en="What do you need to restore?">Ko vēlaties atjaunot?</h2>
+  <p class="lead rv" data-en="Choose the part. See what we do with it and how it travels through our production.">Izvēlieties detaļu. Redzēsiet, ko ar to darām un kādu ceļu tā iziet mūsu ražotnē.</p>
+  <div class="fgrid rv">
+   <div class="tabs" role="tablist"></div>
+   <div class="panel">
+    <div class="ptop">
+     <div>
+      <div class="k" id="pk"></div>
+      <h3 id="pt"></h3>
+      <p id="pd"></p>
+      <div class="chips" id="pc"></div>
+     </div>
+     <div class="pbig" id="pi"></div>
+    </div>
+    <div class="route">
+     <div class="k" data-en="Route through production">Ceļš caur ražotni</div>
+     <div class="steps" id="steps"><div class="bar"></div></div>
+    </div>
+    <div class="pact">
+     <small data-en="Hand it in at any of the three reception points.">Nododiet jebkurā no trim pieņemšanas punktiem.</small>
+     <a class="btn btn-pri" href="#kontakti" id="pbtn"><span data-en="Request restoration">Pieteikt atjaunošanu</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="pakalpojumi">
+ <div class="wrap">
+  <div class="eyebrow rv" data-en="All production services">Visi ražošanas pakalpojumi</div>
+  <h2 class="rv" data-en="Eleven services.<br>One contact.">Vienpadsmit pakalpojumi.<br>Viens kontakts.</h2>
+  <div class="svc rv">
+   <div><small data-en="Metalworking">Metālapstrāde</small><b data-en="Metal processing">Metālapstrāde</b><span data-en="Turning, milling, welding, structures.">Virpošana, frēzēšana, metināšana, konstrukcijas.</span></div>
+   <div><small data-en="Washing">Mazgāšana</small><b data-en="DPF washing">Kvēpu filtru mazgāšana</b><span data-en="Cleaning of diesel particulate filters.">Dīzeļdzinēju kvēpu filtru tīrīšana.</span></div>
+   <div><small data-en="Restoration">Atjaunošana</small><b data-en="DPF restoration">Kvēpu filtru atjaunošana</b><span data-en="Bringing the filter back into service.">Filtra atgriešana darbā.</span></div>
+   <div><small data-en="Washing">Mazgāšana</small><b data-en="Ultrasonic / high-pressure">Ultraskaņa / augstspiediens</b><span data-en="Industrial washing of parts and units.">Detaļu un mezglu industriālā mazgāšana.</span></div>
+   <div><small data-en="Restoration">Atjaunošana</small><b data-en="Flywheels / clutches">Spararati / sajūgi</b><span data-en="Restoration of flywheels and clutch kits.">Spararatu un sajūga komplektu atjaunošana.</span></div>
+   <div><small data-en="Restoration">Atjaunošana</small><b data-en="Steering units / racks">Stūres iekārtas / reikas</b><span data-en="Restoration of steering units and racks.">Stūres iekārtu un reiku atjaunošana.</span></div>
+   <div><small data-en="Engine">Dzinējs</small><b data-en="Heads / blocks / crankshafts">Galvas / bloki / kloķvārpstas</b><span data-en="Diagnostics and repair of engine blocks and heads.">Dzinēja bloku un galvu diagnostika un remonts.</span></div>
+   <div><small data-en="Metalworking">Metālapstrāde</small><b data-en="Balancing">Balansēšana</b><span data-en="Balancing of rotating parts.">Rotējošu detaļu balansēšana.</span></div>
+   <div><small data-en="Restoration">Atjaunošana</small><b data-en="Active stabilisers">Aktīvie stabilizatori</b><span data-en="Restoration of active stabilisers.">Aktīvo stabilizatoru atjaunošana.</span></div>
+   <div><small data-en="Service">Serviss</small><b data-en="Tractor equipment">Traktortehnika</b><span data-en="Service for tractor equipment.">Traktortehnikas serviss.</span></div>
+   <div><small data-en="Washing">Mazgāšana</small><b data-en="Hydroblasting">Hidroblastings</b><span data-en="High-pressure water blasting.">Virsmu tīrīšana ar augstspiediena ūdeni.</span></div>
+   <div style="background:var(--navy);color:#fff"><small style="color:var(--steel)" data-en="Not on the list?">Nav sarakstā?</small><b data-en="Ask an engineer">Jautājiet inženierim</b><span style="color:#C1C5D6"><a href="tel:+37128803144" style="text-decoration:none">+371 28803144</a></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="auto" id="autoserviss">
+ <div class="wrap">
+  <div class="eyebrow rv" data-en="Car service">Autoserviss</div>
+  <h2 class="rv" data-en="Two car service centres.<br>Manufacturer standards.">Divi autocentri.<br>Ražotāja standarti.</h2>
+  <p class="lead rv" data-en="Quality car repair to the standards set by manufacturers. We offer new or restored flywheels, clutch kits and steering units from our own production.">Kvalitatīvs auto remonts pēc ražotāju noteiktajiem standartiem. Piedāvājam jaunus vai atjaunotus spararatus, sajūga komplektus un stūres iekārtas no mūsu ražotnes.</p>
+  <div class="agrid">
+   <div class="rv">
+    <div class="aphoto"><img src="img/building.jpg" alt="PRORING autocentrs, Latgales iela 349" loading="lazy"><span>Latgales iela 349, Rīga</span></div>
+    <div class="centres">
+     <div class="centre"><b data-en="Centre 1">Autocentrs 1</b><span>Latgales iela 349, Rīga, LV-1063</span><a href="https://maps.google.com/?q=Latgales+iela+349,+Rīga" target="_blank" rel="noopener" data-en="Open in map">Atvērt kartē</a></div>
+     <div class="centre"><b data-en="Centre 2 · Pārdaugava">Autocentrs 2 · Pārdaugava</b><span>Daugavgrīvas iela 63B, Rīga, LV-1007</span><a href="https://maps.google.com/?q=Daugavgrīvas+iela+63B,+Rīga" target="_blank" rel="noopener" data-en="Open in map">Atvērt kartē</a></div>
+    </div>
+   </div>
+   <div class="rv">
+    <ul class="alist">
+     <li data-en="Car diagnostics">Auto diagnostika</li>
+     <li data-en="Air conditioning refill">Kondicionieru uzpilde</li>
+     <li data-en="Engine repair">Dzinēja remonts</li>
+     <li data-en="Transmission repair">Transmisijas remonts</li>
+     <li data-en="Suspension and brakes">Ritošā daļa un bremzes</li>
+     <li data-en="Exhaust system, DPF">Izplūdes sistēma, DPF</li>
+     <li data-en="Intake system cleaning">Ieplūdes sistēmas tīrīšana</li>
+     <li data-en="Wheel alignment">Savirzes regulēšana</li>
+     <li data-en="Tyre fitting and balancing">Riepu montāža un balansēšana</li>
+     <li data-en="Fuel system repair">Degvielas sistēmas remonts</li>
+     <li data-en="ECU programming">Vadības bloku programmēšana</li>
+     <li data-en="DPF particle measurement">DPF cieto daļiņu pārbaude</li>
+    </ul>
+    <div class="ctas">
+     <a class="btn btn-white" href="#kontakti" data-target="auto"><span data-en="Book a visit">Pieteikt vizīti</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+     <a class="btn btn-ghost" href="tel:+37128803144">+371 28803144</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="kvalitate">
+ <div class="wrap">
+  <div class="eyebrow rv" data-en="Quality and environment">Kvalitāte un vide</div>
+  <h2 class="rv" data-en="Certified.<br>And measured.">Sertificēts.<br>Un izmērīts.</h2>
+  <div class="qgrid">
+   <div class="q rv"><div class="big">ISO 9001</div><b data-en="Quality management · 2015">Kvalitātes vadība · 2015</b><p data-en="The quality management system of SIA PRORING Latvia is certified to ISO 9001:2015.">SIA PRORING Latvia kvalitātes vadības sistēma ir sertificēta atbilstoši ISO 9001:2015.</p><a href="https://cdn.prod.website-files.com/5dd137ecc5a7edca235a787b/6904c4f29aff7817b02c3a09_836_Proring_latvia_245_9001_LV.pdf" target="_blank" rel="noopener" data-en="Open certificate →">Atvērt sertifikātu →</a></div>
+   <div class="q rv"><div class="big">ISO 14001</div><b data-en="Environmental management · 2015">Vides pārvaldība · 2015</b><p data-en="Environmental management certified to ISO 14001:2015.">Vides pārvaldība sertificēta atbilstoši ISO 14001:2015.</p><a href="https://cdn.prod.website-files.com/5dd137ecc5a7edca235a787b/69209f154fc39d70d0628105_840_Proring_latvia_245_14001_EN_25.pdf" target="_blank" rel="noopener" data-en="Open certificate →">Atvērt sertifikātu →</a></div>
+   <div class="q rv"><div class="big">35<small>kW</small></div><b data-en="Solar plant on our roof">Saules elektrostacija uz jumta</b><p data-en="Expected savings: 46.49 MWh of primary energy and 3.37 t CO₂ per year. Co-financed by the EU Recovery and Resilience Facility.">Plānotais ietaupījums: 46,49 MWh primārās enerģijas un 3,37 t CO₂ gadā. Līdzfinansē ES Atveseļošanas un noturības mehānisms.</p></div>
+  </div>
+  <div class="proj rv">
+   <details><summary data-en="Fewer hazardous substances · LIFE programme, 2018">Mazāk bīstamo vielu · LIFE programma, 2018</summary><p data-en="Modernisation to reduce the amount of hazardous substances used, carried out with the Baltic Environmental Forum within project LIFE14 ENV/LV/000174, co-financed by the EU LIFE programme and the Latvian Environmental Protection Fund Administration.">Modernizācija, lai samazinātu izmantoto bīstamo vielu daudzumu. Īstenota kopā ar Baltijas Vides Foruma projektu LIFE14 ENV/LV/000174, ko līdzfinansē ES LIFE programma un Latvijas Vides aizsardzības fonda administrācija.</p></details>
+   <details><summary data-en="Process digitalisation · LIAA, 2024">Procesu digitalizācija · LIAA, 2024</summary><p data-en="Support from the Investment and Development Agency of Latvia to digitise and automate core business processes. Contract No. 17.2-5-L-2024/345, 17 June 2024.">LIAA atbalsts uzņēmuma pamatprocesu digitalizācijai un automatizācijai. Līgums Nr. 17.2-5-L-2024/345, 2024. gada 17. jūnijs.</p></details>
+   <details><summary data-en="Production and quality control · Recovery Fund, 2025">Ražošana un kvalitātes kontrole · Atveseļošanas fonds, 2025</summary><p data-en="Recovery Fund investment through LIAA to improve production and quality control. Contract No. 9.2-17-L-2025/618, 21 March 2025.">Atveseļošanas fonda investīcija ar LIAA starpniecību ražošanas un kvalitātes kontroles uzlabošanai. Līgums Nr. 9.2-17-L-2025/618, 2025. gada 21. marts.</p></details>
+   <details><summary data-en="Machinery Building Cluster · Recovery Fund">Mašīnbūves klasteris · Atveseļošanas fonds</summary><p data-en="Participation in the Machinery Building Cluster to strengthen competitiveness, export capacity and innovation. Project No. 5.1.1.2.i.0/3/24/A/CFLA/004.">Dalība Mašīnbūves klasterī konkurētspējas, eksportspējas un inovāciju stiprināšanai. Projekts Nr. 5.1.1.2.i.0/3/24/A/CFLA/004.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="points" id="punkti">
+ <div class="wrap">
+  <div class="eyebrow rv" data-en="Part reception points">Detaļu pieņemšanas punkti</div>
+  <h2 class="rv" data-en="Bring it where it suits you.">Atvediet, kur jums ērtāk.</h2>
+  <div class="pgrid">
+   <div class="pt rv"><span class="tag" data-en="Production">Ražotne</span><b data-en="Riga · Pārdaugava">Rīga · Pārdaugava</b><span>Daugavgrīvas iela 63B</span><a href="https://maps.google.com/?q=Daugavgrīvas+iela+63B,+Rīga" target="_blank" rel="noopener" data-en="Directions →">Maršruts →</a></div>
+   <div class="pt rv"><span class="tag alt" data-en="Reception point">Pieņemšanas punkts</span><b data-en="Riga · Ganību dambis">Rīga · Ganību dambis</b><span>Ganību dambis 19, LV-1007</span><a href="https://maps.google.com/?q=Ganību+dambis+19,+Rīga" target="_blank" rel="noopener" data-en="Directions →">Maršruts →</a></div>
+   <div class="pt rv"><span class="tag alt" data-en="Reception point">Pieņemšanas punkts</span><b>Daugavpils</b><span>Višķu iela 23, LV-5410</span><a href="https://maps.google.com/?q=Višķu+iela+23,+Daugavpils" target="_blank" rel="noopener" data-en="Directions →">Maršruts →</a></div>
+  </div>
+  <div class="hours rv"><span><b data-en="Mon–Fri">P–Pk</b> 08:00–18:00</span><span><b data-en="Sat–Sun">S–Sv</b> <span data-en="closed">slēgts</span></span></div>
+ </div>
+</section>
+
+<section class="contact" id="kontakti">
+ <div class="wrap cgrid">
+  <div>
+   <div class="eyebrow" data-en="Contacts">Kontakti</div>
+   <h2 data-en="Tell us what<br>needs fixing.">Pastāstiet,<br>kas jāsalabo.</h2>
+   <p class="lead" data-en="Describe the part or the problem. We reply on working days, 08:00–18:00.">Aprakstiet detaļu vai problēmu. Atbildam darba dienās, 08:00–18:00.</p>
+   <div class="cinfo">
+    <div><small data-en="Phone">Tālrunis</small><a href="tel:+37128803144">+371 28803144</a></div>
+    <div><small data-en="Production">Ražošana</small><a href="mailto:info@proring.lv">info@proring.lv</a></div>
+    <div><small data-en="Car service">Autoserviss</small><a href="mailto:serviss@proring.lv">serviss@proring.lv</a></div>
+   </div>
+  </div>
+  <form id="f" novalidate>
+   <div class="seg"><button type="button" class="on" data-m="prod" data-en="Production / restoration">Ražošana / atjaunošana</button><button type="button" data-m="auto" data-en="Car service">Autoserviss</button></div>
+   <label class="prod-only"><span data-en="Part">Detaļa</span>
+    <select id="part"></select>
+   </label>
+   <label class="auto-only"><span data-en="Car service centre">Autocentrs</span>
+    <select id="centre"><option>Latgales iela 349</option><option>Daugavgrīvas iela 63B</option></select>
+   </label>
+   <div class="frow auto-only">
+    <label><span data-en="Make and model">Marka un modelis</span><input id="car"></label>
+    <label><span data-en="Licence plate">Auto numurs</span><input id="plate"></label>
+   </div>
+   <div class="frow">
+    <label><span data-en="Name">Vārds, uzvārds</span><input id="name" autocomplete="name"></label>
+    <label><span data-en="Company">Uzņēmums</span><input id="company" autocomplete="organization"></label>
+   </div>
+   <div class="frow">
+    <label><span data-en="Phone">Tālrunis</span><input id="phone" type="tel" autocomplete="tel"></label>
+    <label><span data-en="E-mail">E-pasts</span><input id="email" type="email" autocomplete="email"></label>
+   </div>
+   <label><span data-en="Description">Apraksts</span><textarea id="msg" data-en-ph="Part number, quantity, what is wrong" placeholder="Detaļas numurs, daudzums, kas nav kārtībā"></textarea></label>
+   <button class="btn btn-pri" type="submit"><span data-en="Send request">Sūtīt pieteikumu</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+   <p class="fnote" data-en="The request opens in your e-mail app, ready to send.">Pieteikums atveras jūsu e-pasta programmā, gatavs nosūtīšanai.</p>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid2">
+   <div><img src="img/logo-white.png" alt="PRO-RING" width="640" height="250"></div>
+   <div><b data-en="Contacts">Kontakti</b><a href="tel:+37128803144">+371 28803144</a><br><a href="mailto:info@proring.lv">info@proring.lv</a></div>
+   <div><b data-en="Working hours">Darba laiks</b><span data-en="Mon–Fri 08:00–18:00">P–Pk 08:00–18:00</span><br><span data-en="Sat–Sun closed">S–Sv slēgts</span></div>
+   <div><b data-en="Company details">Rekvizīti</b>SIA PRORING Latvia<br><span data-en="Reg. No.">Reģ. nr.</span> LV50103731261<br>Promenādes iela 7, Jūrmala, LV-2015</div>
+  </div>
+  <div class="fbot"><span>© 2026 SIA PRORING Latvia</span><span>Website concept by <strong>Daniel Peterson</strong> · +371 22025947</span></div>
+ </div>
+</footer>
+
+<script>
+const IC={
+ dpf:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 26h8M4 38h8M52 26h8M52 38h8"/><rect x="12" y="16" width="40" height="32" rx="3"/><g fill="currentColor" stroke="none"><circle cx="21" cy="25" r="2"/><circle cx="29" cy="25" r="2"/><circle cx="37" cy="25" r="2"/><circle cx="45" cy="25" r="2"/><circle cx="25" cy="32" r="2"/><circle cx="33" cy="32" r="2"/><circle cx="41" cy="32" r="2"/><circle cx="21" cy="39" r="2"/><circle cx="29" cy="39" r="2"/><circle cx="37" cy="39" r="2"/><circle cx="45" cy="39" r="2"/></g></svg>',
+ fly:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="27" stroke-dasharray="2 3" transform="scale(.93) translate(2.4 2.4)"/><circle cx="32" cy="32" r="15"/><circle cx="32" cy="32" r="5"/><path d="M28 9l2 3 2-3 2 3 2-3M28 55l2-3 2 3 2-3 2 3M9 28l3 2-3 2 3 2-3 2M55 28l-3 2 3 2-3 2 3 2"/></svg>',
+ steer:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="24" r="18"/><circle cx="32" cy="24" r="5"/><path d="M14 24h13M37 24h13M32 29v13"/><path d="M6 54h52M10 50v8M54 50v8M28 54v-6h8v6"/></svg>',
+ engine:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 10h16M30 10v6"/><path d="M12 22h30l6 6h6v-4h4v20h-4v-4h-6l-4 6H18l-6-6v-6H6v8H3V26h3v6h6z"/></svg>',
+ stab:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18v22c0 4 2 6 6 6h10M58 18v22c0 4-2 6-6 6H42"/><rect x="22" y="40" width="20" height="12" rx="2"/><path d="M26 46h12M4 18h4M56 18h4"/></svg>'
+};
+const PARTS=[
+ {id:'dpf',lv:'Kvēpu filtrs (DPF)',en:'Soot filter (DPF)',
+  klv:'Mazgāšana un atjaunošana',ken:'Washing and restoration',
+  dlv:'Kvēpu filtru mazgāšana un atjaunošana, kā arī cieto daļiņu mērīšana dīzeļdzinējiem. Autoservisā arī katalizatoru tīrīšana un EGR vārstu maiņa vai remonts.',
+  den:'Washing and restoration of diesel particulate filters, plus solid particle measurement for diesel engines. In the car service also catalyst cleaning and EGR valve replacement or repair.',
+  clv:['DPF mazgāšana','DPF atjaunošana','Cieto daļiņu pārbaude','EGR vārsti'],cen:['DPF washing','DPF restoration','Particle measurement','EGR valves']},
+ {id:'fly',lv:'Spararats un sajūgs',en:'Flywheel and clutch',
+  klv:'Atjaunošana',ken:'Restoration',
+  dlv:'Spararatu un sajūgu atjaunošana mūsu atjaunošanas departamentā. Autoservisā piedāvājam uzstādīt jaunus vai atjaunotus spararatus un sajūga komplektus.',
+  den:'Restoration of flywheels and clutches in our restoration department. In the car service we install new or restored flywheels and clutch kits.',
+  clv:['Spararati','Sajūga komplekti','Balansēšana','Uzstādīšana autoservisā'],cen:['Flywheels','Clutch kits','Balancing','Fitting in our car service']},
+ {id:'steer',lv:'Stūres iekārta / reika',en:'Steering unit / rack',
+  klv:'Atjaunošana',ken:'Restoration',
+  dlv:'Stūres iekārtu un reiku atjaunošana. Autoservisā uzstādām jaunas vai atjaunotas stūres iekārtas.',
+  den:'Restoration of steering units and racks. In the car service we fit new or restored steering units.',
+  clv:['Stūres reikas','Stūres iekārtas','Uzstādīšana autoservisā'],cen:['Steering racks','Steering units','Fitting in our car service']},
+ {id:'engine',lv:'Dzinēja galva / bloks',en:'Engine head / block',
+  klv:'Diagnostika un remonts',ken:'Diagnostics and repair',
+  dlv:'Dzinēju galvu, bloku un kloķvārpstu diagnostika un remonts. Pirms darba detaļas tiek industriāli nomazgātas.',
+  den:'Diagnostics and repair of engine heads, blocks and crankshafts. Parts are industrially washed before work starts.',
+  clv:['Galvas','Bloki','Kloķvārpstas','Ultraskaņas mazgāšana'],cen:['Heads','Blocks','Crankshafts','Ultrasonic washing']},
+ {id:'stab',lv:'Aktīvais stabilizators',en:'Active stabiliser',
+  klv:'Atjaunošana',ken:'Restoration',
+  dlv:'Aktīvo stabilizatoru atjaunošana, lai mezgls atgrieztos darbā bez jauna iegādes.',
+  den:'Restoration of active stabilisers, so the unit returns to service without buying a new one.',
+  clv:['Aktīvie stabilizatori','Metālapstrāde'],cen:['Active stabilisers','Metalworking']}
+];
+const STEPS={lv:[['Pieņemšana','Ražotnē vai pieņemšanas punktā'],['Diagnostika','Nosakām stāvokli un darba apjomu'],['Mazgāšana','Industriālā tīrīšana'],['Atjaunošana','Remonts un metālapstrāde'],['Atgriešana','Pārbaude un nodošana atpakaļ']],
+ en:[['Reception','At the plant or a reception point'],['Diagnostics','We assess the condition and scope'],['Washing','Industrial cleaning'],['Restoration','Repair and machining'],['Return','Check and hand-back']]};
+let L='lv',cur=0;
+const $=s=>document.querySelector(s);
+function renderTabs(){
+ $('.tabs').innerHTML=PARTS.map((p,i)=>`<button class="tab${i===cur?' on':''}" role="tab" data-i="${i}">${IC[p.id]}<span>${p[L]}</span></button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;renderTabs();renderPanel(true)});
+}
+function renderPanel(anim){
+ const p=PARTS[cur];
+ $('#pk').textContent=p['k'+L];$('#pt').textContent=p[L];$('#pd').textContent=p['d'+L];
+ $('#pc').innerHTML=p['c'+L].map(c=>`<span class="chip">${c}</span>`).join('');
+ $('#pi').innerHTML=IC[p.id];
+ const st=$('#steps');st.innerHTML='<div class="bar"></div>'+STEPS[L].map((s,i)=>`<div class="step"><i>${i+1}</i><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+ const bar=st.querySelector('.bar'),items=st.querySelectorAll('.step');
+ const go=()=>{bar.style.width='80%';items.forEach((e,i)=>setTimeout(()=>e.classList.add('on'),i*300))};
+ if(anim===false){bar.style.transition='none';go()}else requestAnimationFrame(()=>requestAnimationFrame(go));
+}
+function renderSelect(){
+ const s=$('#part'),v=s.selectedIndex;
+ s.innerHTML=PARTS.map(p=>`<option>${p[L]}</option>`).join('')+`<option>${L==='lv'?'Metālapstrāde pēc rasējuma':'Machining to drawing'}</option><option>${L==='lv'?'Industriālā mazgāšana':'Industrial washing'}</option><option>${L==='lv'?'Cits':'Other'}</option>`;
+ s.selectedIndex=v<0?0:v;
+}
+document.querySelectorAll('[data-en]').forEach(e=>e.dataset.lv=e.innerHTML);
+document.querySelectorAll('[data-en-ph]').forEach(e=>e.dataset.lvPh=e.placeholder);
+function setLang(l){
+ L=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=l==='en'?e.dataset.en:e.dataset.lv);
+ document.querySelectorAll('[data-en-ph]').forEach(e=>e.placeholder=l==='en'?e.dataset.enPh:e.dataset.lvPh);
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ document.title=l==='en'?'PRO-RING — Production and remanufacturing, Riga':'PRO-RING — Ražošana un atjaunošana, Rīga';
+ renderTabs();renderPanel(false);renderSelect();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+renderTabs();renderSelect();
+let panelSeen=false;
+new IntersectionObserver((en,o)=>{if(en[0].isIntersecting&&!panelSeen){panelSeen=true;renderPanel(true);o.disconnect()}},{threshold:.3}).observe($('.panel'));
+renderPanel(false);document.querySelectorAll('.step').forEach(e=>e.classList.remove('on'));$('.steps .bar').style.width='0';
+// form mode
+const f=$('#f');
+function mode(m){f.classList.toggle('is-auto',m==='auto');f.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+f.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>mode(b.dataset.m));
+document.querySelector('[data-target="auto"]').addEventListener('click',()=>mode('auto'));
+$('#pbtn').addEventListener('click',()=>{mode('prod');$('#part').selectedIndex=cur});
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const auto=f.classList.contains('is-auto'),v=id=>$('#'+id).value.trim();
+ if(!v('phone')&&!v('email')){$('#phone').focus();$('#phone').setCustomValidity(L==='lv'?'Norādiet tālruni vai e-pastu':'Enter phone or e-mail');$('#phone').reportValidity();setTimeout(()=>$('#phone').setCustomValidity(''),2000);return}
+ const lines=auto?[(L==='lv'?'Autocentrs: ':'Centre: ')+v('centre'),(L==='lv'?'Auto: ':'Car: ')+v('car')+' '+v('plate')]:[(L==='lv'?'Detaļa: ':'Part: ')+$('#part').value];
+ lines.push('',v('msg'),'',v('name'),v('company'),v('phone'),v('email'));
+ const to=auto?'serviss@proring.lv':'info@proring.lv';
+ const subj=(auto?(L==='lv'?'Pieteikums autoservisam':'Car service request'):(L==='lv'?'Pieteikums ražošanai':'Production request'))+(v('company')?' — '+v('company'):'');
+ location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+});
+// menu
+$('.burger').onclick=()=>$('.mnav').classList.toggle('open');
+document.querySelectorAll('.mnav a').forEach(a=>a.onclick=()=>$('.mnav').classList.remove('open'));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
