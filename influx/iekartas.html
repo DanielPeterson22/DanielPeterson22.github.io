@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="lv" class="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iekārtas — INFLUX Fabrication</title>
+<meta name="description" content="SIA Influx Fabrication: CNC virpošana, CNC frēzēšana, prototipu izstrāde un projektu konsultācijas. 11 Haas un Doosan iekārtas. Antenas iela 3, Rīga.">
+<meta name="theme-color" content="#16130F">
+<meta property="og:title" content="Iekārtas — INFLUX Fabrication">
+<meta property="og:image" content="img/lathe.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="eq" data-titlelv="Iekārtas — INFLUX Fabrication" data-titleen="Equipment — INFLUX Fabrication">
+<a class="sr" href="#main">Skip to content</a>
+<div id="hdr"></div>
+<main id="main">
+<section class="phero">
+ <img class="bgimg" src="img/lathe.jpg" alt="">
+ <div class="wrap">
+  <div class="crumbs"><a href="index.html"><span class="lv">Sākums</span><span class="en">Home</span></a> / <span class="lv">Iekārtas</span><span class="en">Equipment</span></div>
+  <span class="kick on-dark"><span class="lv">Iekārtu parks</span><span class="en">Machine park</span></span>
+  <h1><span class="lv">11 CNC iekārtas Haas un Doosan</span><span class="en">11 Haas and Doosan CNC machines</span></h1>
+  <p class="lead"><span class="lv">Mūsu komandu veido profesionāļi, kuri vēlas attīstīt inovatīvus risinājumus. Tāpēc investējam jaunās tehnoloģijās.</span><span class="en">Our team are professionals who want to develop innovative solutions. That is why we invest in new technology.</span></p>
+ </div>
+</section>
+
+<div class="facts" aria-label="Machine park">
+ <div><b data-count="6">6</b><span class="lv">frēzēšanas centri</span><span class="en">milling centres</span></div>
+ <div><b data-count="5">5</b><span class="lv">virpas</span><span class="en">lathes</span></div>
+ <div><b data-count="4">4</b><span class="lv">asis (frēzēšanā)</span><span class="en">axes (milling)</span></div>
+ <div><b>1270<small>×500</small></b><span class="lv">mm maks. frēzēšanas laukums</span><span class="en">mm max milling area</span></div>
+ <div><b>Ø380</b><span class="lv">mm maks. virpošanas diametrs</span><span class="en">mm max turning diameter</span></div>
+ <div><b data-count="658">658</b><span class="lv">mm maks. virpošanas garums</span><span class="en">mm max turning length</span></div>
+</div>
+
+<section class="band" aria-labelledby="h-park">
+ <div class="wrap">
+  <div class="head rv"><div><span class="kick"><span class="lv">Katra iekārta</span><span class="en">Every machine</span></span><h2 id="h-park"><span class="lv">Iekārtu saraksts</span><span class="en">Machine list</span></h2></div></div>
+  <div class="toolbar">
+   <div class="filt" role="group" aria-label="Filter">
+    <button type="button" data-f="all"><span class="lv">Visas</span><span class="en">All</span><span>11</span></button>
+    <button type="button" data-f="mill"><span class="lv">Frēzēšana</span><span class="en">Milling</span><span>6</span></button>
+    <button type="button" data-f="turn"><span class="lv">Virpošana</span><span class="en">Turning</span><span>5</span></button>
+   </div>
+   <div class="viewsw" role="group" aria-label="View"><button type="button" data-v="cards"><span class="lv">Kartītes</span><span class="en">Cards</span></button><button type="button" data-v="table"><span class="lv">Tabula</span><span class="en">Table</span></button></div>
+  </div>
+  <div class="mgrid" id="mgrid"></div>
+  <div id="mtable" hidden></div>
+ </div>
+</section>
+
+<section class="band white" aria-labelledby="h-env">
+ <div class="wrap">
+  <div class="head rv"><div><span class="kick"><span class="lv">Mērogā</span><span class="en">To scale</span></span><h2 id="h-env"><span class="lv">Darba zonas salīdzinājumā</span><span class="en">Work envelopes compared</span></h2></div></div>
+  <div class="envs">
+   <div class="panel rv"><h3><span class="lv">Frēzēšana · X × Y</span><span class="en">Milling · X × Y</span></h3><div id="envmill"></div></div>
+   <div class="panel rv d1"><h3><span class="lv">Virpošana · Ø × garums</span><span class="en">Turning · Ø × length</span></h3><div id="envturn"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="fit" aria-labelledby="h-fit">
+ <div class="wrap">
+  <div class="head rv"><div><span class="kick"><span class="lv">Izmēru pārbaude</span><span class="en">Size check</span></span><h2 id="h-fit"><span class="lv">Kurā iekārtā ietilpst jūsu detaļa?</span><span class="en">Which machine fits your part?</span></h2></div></div>
+  <div data-fit class="rv d1"></div>
+ </div>
+</section>
+
+</main>
+<div id="ftr"></div>
+<script src="app.js"></script>
+</body>
+</html>
