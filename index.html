@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Peterson — AI Websites, Content &amp; Products</title>
 <meta name="description" content="Daniel Peterson. 4 years building with AI. Websites, content, ads, product visuals and vibe-coded tools. Riga, working worldwide.">
+<link rel="canonical" href="https://danielpeterson22.github.io/">
+<meta name="theme-color" content="#e9e6dc">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danielpeterson22.github.io/">
+<meta property="og:title" content="Daniel Peterson — AI builder">
+<meta property="og:description" content="Idea in. Finished product out. Websites, content, ads and visuals built with AI. 4 years in.">
+<meta property="og:image" content="https://danielpeterson22.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daniel Peterson — AI builder">
+<meta name="twitter:description" content="Idea in. Finished product out. Websites, content, ads and visuals built with AI.">
+<meta name="twitter:image" content="https://danielpeterson22.github.io/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Daniel Peterson","jobTitle":"AI builder","url":"https://danielpeterson22.github.io/","email":"mailto:Denpeterson102@gmail.com","telephone":"+37122025947","address":{"@type":"PostalAddress","addressLocality":"Riga","addressCountry":"LV"},"sameAs":["https://github.com/DanielPeterson22"],"knowsLanguage":["en","lv","ru"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -61,14 +77,16 @@ h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
 
 /* CRT portrait slot */
-.crt{background:#050805;border:3px solid var(--ink);padding:14px;position:relative;box-shadow:8px 8px 0 var(--ink)}
+.crt{background:#111;border:3px solid var(--ink);padding:14px;position:relative;box-shadow:8px 8px 0 var(--ink)}
 .crt::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
-.crt .screen{aspect-ratio:1/1;display:grid;place-items:center}
+.crt .screen{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;gap:6px}
+.crt .screen span{font-family:var(--mono);font-weight:700;font-size:84px;line-height:1;color:#ece9df;letter-spacing:-.04em;text-shadow:0 0 14px rgba(236,233,223,.25)}
+.crt .screen b{display:inline-block;width:38px;height:56px;background:var(--red);box-shadow:0 0 18px rgba(255,45,0,.55);animation:blink 1.1s steps(1) infinite}
 .crt .px{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;width:86%}
 .crt .px span{aspect-ratio:1/1}
 .crt .px span.on{background:var(--green);box-shadow:0 0 6px rgba(57,255,20,.7)}
-.crt .cap{color:var(--green);font-size:11px;text-transform:uppercase;display:flex;justify-content:space-between;margin-top:8px;text-shadow:0 0 6px rgba(57,255,20,.6)}
+.crt .cap{color:#ece9df;opacity:.6;font-size:11px;text-transform:uppercase;display:flex;justify-content:space-between;margin-top:8px}
 
 /* ticker */
 .ticker{margin-top:40px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap}
@@ -177,8 +195,8 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;line-heigh
         <a class="btn ghost" href="#skills">See what I do</a>
       </div>
     </div>
-    <div class="crt" aria-label="Pixel logo">
-      <div class="screen"><div class="px" id="px"></div></div>
+    <div class="crt" aria-label="DP logo">
+      <div class="screen"><span>&gt;dp</span><b></b></div>
       <div class="cap"><span>DP.SYS</span><span>4 YRS ONLINE_</span></div>
     </div>
   </div>
@@ -312,29 +330,5 @@ h3{font-family:var(--display);font-size:20px;text-transform:uppercase;line-heigh
   </div>
 </footer>
 
-<script>
-// pixel monogram "DP" (15x15) — placeholder until the portrait logo is ready
-(function(){
-  var rows=[
-  "...............",
-  "...............",
-  ".####...####...",
-  ".#...#..#...#..",
-  ".#...#..#...#..",
-  ".#...#..####...",
-  ".#...#..#......",
-  ".####...#......",
-  "...............",
-  "...............",
-  "...............",
-  "...............",
-  "...............",
-  "...............",
-  "..............."];
-  var el=document.getElementById('px'),h='';
-  rows.forEach(function(r){for(var i=0;i<r.length;i++)h+='<span'+(r[i]==='#'?' class="on"':'')+'></span>';});
-  el.innerHTML=h;
-})();
-</script>
 </body>
 </html>
