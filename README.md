@@ -9,7 +9,9 @@ Websites, content, ads and product visuals built with AI.
 
 ## Selected work
 
-Portfolio: **https://danielpeterson22.github.io/work/**
+Concept portfolio: **https://danielpeterson22.github.io/work/**
+
+> Reference concepts made on my own initiative. Not commissioned or delivered client work.
 
 | Project | Type | Live |
 |---|---|---|
@@ -17,10 +19,8 @@ Portfolio: **https://danielpeterson22.github.io/work/**
 | Space Falafel | Israeli street food & cocktail bar | [open](https://danielpeterson22.github.io/space-falafel/) |
 | Inflorium | Flower studio | [open](https://danielpeterson22.github.io/inflorium/) |
 | Floristic Studio | Flower salon | [open](https://danielpeterson22.github.io/floristic/) |
-| Tīri | Leather & dry cleaning | [open](https://danielpeterson22.github.io/tiri/) |
 | Vilavi | Café | [open](https://danielpeterson22.github.io/vilavi/) |
 | Firss | Lunch café | [open](https://danielpeterson22.github.io/firss/) |
-| Prāga | Restaurant | [open](https://danielpeterson22.github.io/praga/) |
 
 ## Stack
 
