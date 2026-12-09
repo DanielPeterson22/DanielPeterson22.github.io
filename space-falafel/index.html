@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Space Falafel — Izraēlas ielas ēdiens Rīgā</title>
+<meta name="description" content="Space Falafel — Izraēlas ielas ēdiens un kokteiļu bārs Antonijas ielā 8, Rīgas Klusajā centrā.">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:Manrope;font-weight:400;src:url(fonts/manrope-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Manrope;font-weight:400;src:url(fonts/manrope-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:Manrope;font-weight:500;src:url(fonts/manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Manrope;font-weight:500;src:url(fonts/manrope-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:Manrope;font-weight:700;src:url(fonts/manrope-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Manrope;font-weight:700;src:url(fonts/manrope-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:Rubik;font-weight:500;src:url(fonts/rubik-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0590-05FF}
+
+:root{--bg:#0d0c0b;--bg2:#151311;--ink:#f3e9dc;--mute:#9b9186;--peach:#f6dac0;--blue:#3b5bff;--green:#3dff8a;--red:#e0442b;--kraft:#c8a679;--line:rgba(243,233,220,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.he{font-family:Rubik,Manrope,sans-serif;direction:rtl;unicode-bidi:isolate}
+.h{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+.k{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.wrap{width:min(1180px,100% - 48px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid currentColor;transition:.25s}
+.btn.solid{background:var(--peach);color:#151311;border-color:var(--peach)}
+.btn.solid:hover{background:#fff;border-color:#fff}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.blue:hover{filter:brightness(1.15)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;transition:background .35s,padding .35s}
+nav.top.s{background:rgba(13,12,11,.92);backdrop-filter:blur(8px);padding:12px 28px;border-bottom:1px solid var(--line)}
+nav.top .lg{width:104px;opacity:0;transition:opacity .35s}
+nav.top.s .lg{opacity:1}
+nav.top ul{display:flex;gap:30px;list-style:none;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+nav.top ul a{position:relative;padding:4px 0}
+nav.top ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--green);transition:right .3s}
+nav.top ul a:hover::after{right:0}
+nav.top .r{display:flex;align-items:center;gap:18px}
+.lang{display:flex;gap:10px;font-size:11px;font-weight:700;letter-spacing:.14em}
+.lang button{opacity:.45}.lang button.on{opacity:1;color:var(--green)}
+nav.top .btn{padding:10px 16px;font-size:11px}
+.burger{display:none;width:30px;height:20px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:2px;background:var(--ink);transition:.3s}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:9px}.burger i:nth-child(3){top:18px}
+.mnav{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:40px 30px;gap:14px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.mnav.on{transform:none}
+.mnav a{font-family:Anton,sans-serif;font-size:46px;text-transform:uppercase;line-height:1.05}
+.mnav .btn{margin-top:20px;align-self:flex-start}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(13,12,11,.35),rgba(13,12,11,.78) 75%),linear-gradient(180deg,rgba(13,12,11,.5),transparent 30%,transparent 70%,var(--bg))}
+.hero .in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.hero .logo{width:min(560px,78vw);filter:drop-shadow(0 6px 30px rgba(0,0,0,.45));animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero .tag{height:clamp(30px,4.2vw,44px);margin-top:18px;animation:rise 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero p.sub{margin-top:26px;font-size:13px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;animation:rise 1.1s .3s both}
+.hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center;animation:rise 1.1s .45s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .foot{position:absolute;z-index:2;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.hero .foot a:hover{color:var(--green)}
+.scroll{display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll i{width:1px;height:34px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.mq{background:var(--peach);color:#151311;overflow:hidden;white-space:nowrap;border-block:2px solid #151311}
+.mq .t{display:inline-flex;gap:36px;padding:16px 0;animation:mq 38s linear infinite}
+.mq span{font-family:Anton,sans-serif;font-size:34px;text-transform:uppercase;line-height:1}
+.mq span.he{font-size:26px;background:var(--blue);color:#fff;padding:4px 10px;line-height:1.1}
+.mq b{color:var(--red);font-size:28px;line-height:1.1}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about */
+.about{padding:140px 0 110px;position:relative}
+.about .g{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.about h2{font-size:clamp(54px,7vw,104px)}
+.about h2 em{font-style:normal;color:var(--green)}
+.about .tx p{font-size:18px;color:#d9cfc2;max-width:470px}
+.about .tx p+p{margin-top:16px}
+.about .stats{display:flex;gap:40px;margin-top:38px;border-top:1px solid var(--line);padding-top:22px}
+.about .stats b{display:block;font-family:Anton,sans-serif;font-size:42px;font-weight:400;line-height:1;color:var(--peach)}
+.about .stats span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.about .pics{position:relative;height:620px}
+.about .pics img{position:absolute;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.about .pics .a{width:64%;height:76%;left:0;top:0}
+.about .pics .b{width:52%;height:52%;right:0;bottom:0;border:8px solid var(--bg)}
+.about .badge{position:absolute;right:6%;top:-40px;width:150px;animation:spin 24s linear infinite;z-index:3}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* signature */
+.sig{padding:40px 0 130px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px}
+.sec-h h2{font-size:clamp(48px,6vw,88px)}
+.sec-h p{max-width:380px;color:#cfc4b6}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--peach) transparent}
+.dish{scroll-snap-align:start;position:relative;background:var(--bg2);cursor:pointer}
+.dish .im{aspect-ratio:4/5;overflow:hidden}
+.dish img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.dish:hover img{transform:scale(1.06)}
+.dish .cap{padding:16px 16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dish h3{font-family:Anton,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;line-height:1}
+.dish small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.dish .p{font-family:Anton,sans-serif;font-size:26px;color:var(--peach);line-height:1}
+.dish .n{position:absolute;left:14px;top:14px;font-size:11px;font-weight:700;letter-spacing:.2em;background:var(--bg);padding:5px 9px}
+
+/* gallery mosaic */
+.gal{padding:0 0 130px}
+.mos{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:110px;gap:10px}
+.mos figure{position:relative;overflow:hidden;cursor:zoom-in;background:var(--bg2)}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .5s}
+.mos figure:hover img{transform:scale(1.05)}
+.mos figcaption{position:absolute;left:12px;bottom:10px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:rgba(13,12,11,.75);padding:5px 8px;opacity:0;transition:.3s}
+.mos figure:hover figcaption{opacity:1}
+.m1{grid-column:span 7;grid-row:span 4}.m2{grid-column:span 5;grid-row:span 2}.m3{grid-column:span 5;grid-row:span 2}
+.m4{grid-column:span 4;grid-row:span 3}.m5{grid-column:span 4;grid-row:span 3}.m6{grid-column:span 4;grid-row:span 3}
+.m7{grid-column:span 5;grid-row:span 3}.m8{grid-column:span 7;grid-row:span 3}
+
+/* menu */
+.menu{padding:120px 0 130px;background:var(--bg2);position:relative}
+.tabs{display:flex;gap:6px;margin-bottom:30px;flex-wrap:wrap}
+.tabs button{padding:11px 18px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--line)}
+.tabs button.on{background:var(--peach);color:#151311;border-color:var(--peach)}
+.sheet{position:relative;background:var(--kraft);color:#1d1a16;padding:56px 56px 40px;box-shadow:0 40px 80px rgba(0,0,0,.55);transform:rotate(-.4deg);overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+.cols{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:46px}
+.cols h3{font-family:Manrope,sans-serif;font-weight:700;font-size:26px;margin-bottom:18px;letter-spacing:-.01em}
+.cols h3+.it{margin-top:0}
+.cols .gap{margin-top:34px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 14px;margin-bottom:16px;position:relative}
+.it .nm{font-size:16.5px;font-weight:500;line-height:1.2}
+.it .ds{grid-column:1;font-size:12.5px;line-height:1.3;color:#3d352c}
+.it .pr{grid-row:1;grid-column:2;font-size:16.5px;font-weight:500}
+.it.ph .nm::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:8px;vertical-align:middle}
+.it.ph{cursor:pointer}
+.it.ph:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.sheet .bottom{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:30px}
+.sheet .bottom img.l{width:150px}
+.sheet .bottom img.t{height:18px;margin-top:6px;filter:grayscale(1) brightness(.2) contrast(2);mix-blend-mode:multiply}
+.sheet .note{position:relative;font-size:11.5px;color:#4a4035;margin-top:18px;text-align:center}
+.peek{position:fixed;z-index:60;width:230px;pointer-events:none;opacity:0;transform:scale(.92);transition:opacity .2s,transform .2s;box-shadow:0 20px 50px rgba(0,0,0,.5);border:6px solid #f3e9dc}
+.peek.on{opacity:1;transform:none}
+.menu .side{display:flex;justify-content:space-between;align-items:center;margin-top:34px;gap:20px;flex-wrap:wrap}
+.menu .side p{color:var(--mute);font-size:14px}
+.pane{display:none}.pane.on{display:block;animation:fadein .5s}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.specials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.spc{background:var(--bg);border:1.5px solid var(--line);padding:30px 26px;position:relative;overflow:hidden}
+.spc .h{font-size:40px}
+.spc .h small{display:block;font-size:18px;color:var(--green);margin-top:6px}
+.spc p{color:#cfc4b6;margin-top:16px;font-size:14px}
+.spc .pr{font-family:Anton,sans-serif;font-size:56px;color:var(--peach);margin-top:24px;line-height:1}
+.spc .em{position:absolute;right:-10px;top:-14px;font-size:90px;opacity:.12;font-family:Anton,sans-serif}
+
+/* night */
+.night{position:relative;padding:150px 0;overflow:hidden}
+.night .bg{position:absolute;inset:0}
+.night .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1) brightness(.42)}
+.night .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(13,12,11,.75) 45%,rgba(13,12,11,.2))}
+.night .in{position:relative;max-width:560px}
+.night h2{font-size:clamp(60px,9vw,140px)}
+.night h2 span{display:block;color:transparent;-webkit-text-stroke:2px var(--green)}
+.night p{font-size:18px;color:#e2d8cb;margin-top:24px}
+.night ul{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+.night li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-weight:500}
+.night li span:last-child{color:var(--mute)}
+.vinyl{position:absolute;right:7%;top:50%;width:min(36vw,460px);aspect-ratio:1;margin-top:calc(min(36vw,460px)/-2);border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:spin 6s linear infinite;display:grid;place-items:center}
+.vinyl::after{content:"";width:36%;aspect-ratio:1;border-radius:50%;background:var(--peach) url(img/logo-black.png) center/78% no-repeat;box-shadow:0 0 0 6px #0b0b0b}
+.vinyl::before{content:"";position:absolute;width:3%;aspect-ratio:1;border-radius:50%;background:var(--bg);z-index:2}
+
+/* booking */
+.book{padding:130px 0;background:var(--peach);color:#151311}
+.book .g{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.book h2{font-size:clamp(56px,7vw,104px)}
+.book .lede{font-size:18px;margin-top:20px;max-width:380px}
+.book .meta{margin-top:30px;font-size:14px;line-height:1.7}
+.book .meta b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.card{background:#fff8f0;border:2px solid #151311;padding:30px;box-shadow:10px 10px 0 #151311}
+.step{margin-bottom:26px}
+.step .lab{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.step .lab span:last-child{color:#7a6c5c}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:52px;padding:11px 14px;border:1.5px solid #151311;font-weight:700;font-size:14px;transition:.15s;background:transparent}
+.chips button:hover{background:#151311;color:var(--peach)}
+.chips button.on{background:#151311;color:var(--peach)}
+.chips button[disabled]{opacity:.25;cursor:not-allowed;background:transparent;color:inherit}
+.chips.days button{display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:10px 12px}
+.chips.days small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.chips.days b{font-size:20px;font-family:Anton,sans-serif;font-weight:400}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 input{width:100%;padding:13px 14px;border:1.5px solid #151311;background:transparent;font:inherit;font-weight:500;outline:none;border-radius:0}
+.row2 input:focus{background:#fff}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:2px solid #151311;padding-top:18px;flex-wrap:wrap}
+.sum p{font-weight:700;font-size:15px}
+.sum .btn{background:#151311;color:var(--peach);border-color:#151311}
+.sum .btn[disabled]{opacity:.3;cursor:not-allowed}
+.done{display:none;text-align:center;padding:30px 10px}
+.done .h{font-size:54px}
+.done p{margin-top:10px}
+
+/* groups */
+.groups{padding:130px 0}
+.groups .g{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+.groups img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.groups h2{font-size:clamp(48px,6vw,84px)}
+.groups p{color:#d4c9bb;margin-top:18px;font-size:17px}
+.groups .btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+
+/* delivery */
+.deliv{background:var(--blue);color:#fff;padding:70px 0;position:relative;overflow:hidden}
+.deliv .g{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.deliv h2{font-size:clamp(44px,6vw,80px)}
+.deliv .hrs{font-size:14px;line-height:1.8;font-weight:500}
+.deliv .hrs b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.deliv .btn{background:#fff;color:var(--blue);border-color:#fff}
+.deliv .he{position:absolute;right:-20px;bottom:-40px;font-size:200px;opacity:.12;line-height:1}
+
+/* visit */
+.visit{padding:130px 0 90px}
+.visit .draw{background:#fbf7f2;padding:30px;margin-bottom:60px;position:relative}
+.visit .draw img{width:100%}
+.visit .draw .pin{position:absolute;left:30px;top:24px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#151311}
+.visit .g{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;border-top:1px solid var(--line);padding-top:30px}
+.visit .g b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.visit .g p,.visit .g a{font-size:17px;font-weight:500;line-height:1.5}
+.visit .g a:hover{color:var(--green)}
+footer{border-top:1px solid var(--line);padding:50px 0 40px}
+footer .g{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+footer .lg{width:220px}
+footer small{color:var(--mute);font-size:12px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(8,8,7,.94);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.lb.on{display:flex;animation:fadein .3s}
+.lb img{max-width:min(1200px,92vw);max-height:86vh;object-fit:contain}
+.lb p{position:absolute;left:30px;bottom:24px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.lb button{position:absolute;right:26px;top:22px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+ nav.top ul,nav.top .r .btn,.lang{display:none}
+ .burger{display:block}
+ nav.top.s .lg{opacity:1}
+ .about .g,.book .g,.groups .g{grid-template-columns:1fr;gap:40px}
+ .about{padding:100px 0 70px}
+ .about .pics{height:420px;margin-bottom:-40px}
+ .cols{grid-template-columns:1fr;gap:10px}
+ .sheet{padding:36px 22px 30px;transform:none}
+ .specials{grid-template-columns:1fr}
+ .mos{grid-auto-rows:80px}
+ .m1,.m8{grid-column:span 12}.m2,.m3,.m4,.m5,.m6,.m7{grid-column:span 6}
+ .vinyl{opacity:.35;right:-30%;width:90vw;margin-top:-45vw}
+ .visit .g{grid-template-columns:1fr 1fr}
+ .sec-h{flex-direction:column;align-items:flex-start}
+ .hero .foot{display:none}
+ .card{padding:22px;box-shadow:6px 6px 0 #151311}
+ .row2{grid-template-columns:1fr}
+ .rail{grid-auto-columns:78%}
+}
+</style>
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <a href="#top"><img class="lg" src="img/logo-white.png" alt="Space Falafel"></a>
+  <ul>
+    <li><a href="#edienkarte" data-t="nav1">Ēdienkarte</a></li>
+    <li><a href="#galerija" data-t="nav2">Galerija</a></li>
+    <li><a href="#nakti" data-t="nav3">Naktī</a></li>
+    <li><a href="#grupas" data-t="nav4">Grupām</a></li>
+    <li><a href="#kontakti" data-t="nav5">Kontakti</a></li>
+  </ul>
+  <div class="r">
+    <div class="lang"><button class="on" data-l="lv">LV</button><button data-l="en">EN</button></div>
+    <a class="btn solid" href="#rezervet" data-t="book">Rezervēt galdu</a>
+    <button class="burger" aria-label="Izvēlne" onclick="toggleM()"><i></i><i></i><i></i></button>
+  </div>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="#edienkarte" onclick="toggleM()" data-t="nav1">Ēdienkarte</a>
+  <a href="#galerija" onclick="toggleM()" data-t="nav2">Galerija</a>
+  <a href="#nakti" onclick="toggleM()" data-t="nav3">Naktī</a>
+  <a href="#grupas" onclick="toggleM()" data-t="nav4">Grupām</a>
+  <a href="#kontakti" onclick="toggleM()" data-t="nav5">Kontakti</a>
+  <div class="lang" style="display:flex;margin-top:10px"><button class="on" data-l="lv">LV</button><button data-l="en">EN</button></div>
+  <a class="btn solid" href="#rezervet" onclick="toggleM()" data-t="book">Rezervēt galdu</a>
+</div>
+
+<header class="hero grain" id="top">
+  <video id="vid" muted autoplay loop playsinline></video>
+  <div class="in">
+    <img class="logo" src="img/logo-white.png" alt="Space Falafel">
+    <img class="tag" src="img/tag.png" alt="פלאפל מהחלל — falafels no kosmosa">
+    <p class="sub" data-t="sub">Izraēlas ielas ēdiens · Kokteiļu bārs · Rīga</p>
+    <div class="cta">
+      <a class="btn solid" href="#rezervet" data-t="book">Rezervēt galdu</a>
+      <a class="btn ghost" href="#edienkarte" data-t="menu">Ēdienkarte</a>
+    </div>
+  </div>
+  <div class="foot">
+    <a href="https://www.instagram.com/space_falafel" target="_blank" rel="noopener">Instagram</a>
+    <a class="scroll" href="#par"><i></i></a>
+    <a href="tel:+37127366166">+371 27 366 166</a>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="t" id="mqt"></div></div>
+
+<!-- ABOUT -->
+<section class="about" id="par">
+  <div class="wrap g">
+    <div class="tx reveal">
+      <div class="k" style="margin-bottom:18px" data-t="ab_k">Antonijas iela 8 · Klusais centrs</div>
+      <h2 class="h" data-t="ab_h">Falafels no <em>kosmosa</em>. Balagans uz zemes.</h2>
+      <div style="height:30px"></div>
+      <p data-t="ab_p1">Izraēlas restorāns un kokteiļu bārs pusstāvā, dažus pakāpienus zem ielas, vienā no Rīgas jūgendstila kvartāliem. Dienā šeit ēd falafelus, humusu un sabihu, vakarā skan vinila plates.</p>
+      <p data-t="ab_p2">Ēdiens ir Tuvo Austrumu ielas ēdiens bez kompromisiem: ar tahini, ambu un daudz zaļumu. Ņem vairāk šķīvju un dalies ar visu galdu.</p>
+      <div class="stats">
+        <div><b>5</b><span data-t="st1">gadi balagana</span></div>
+        <div><b>€6</b><span data-t="st2">salāti no</span></div>
+        <div><b>x20</b><span data-t="st3">falafeli King Size</span></div>
+      </div>
+    </div>
+    <div class="pics reveal">
+      <img class="badge" src="img/badge.png" alt="Five years of balagan">
+      <img class="a" src="img/spread.jpg" alt="Space Falafel galds">
+      <img class="b" src="img/hall.jpg" alt="Space Falafel zāle">
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="sig">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <h2 class="h" data-t="sig_h">Ko ņemt pirmo reizi</h2>
+      <p data-t="sig_p">Pitas, kuru dēļ atgriežas. Spied uz ēdiena, lai redzētu to tuvāk.</p>
+    </div>
+    <div class="rail reveal" id="rail"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal" id="galerija">
+  <div class="wrap">
+    <div class="sec-h reveal"><h2 class="h" data-t="gal_h">Galerija</h2><p data-t="gal_p">Terraco galdi, vinila plates un sarkanais pūķis pie sienas.</p></div>
+    <div class="mos reveal" id="mos"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="edienkarte">
+  <div class="wrap">
+    <div class="sec-h reveal"><h2 class="h" data-t="menu_h">Ēdienkarte</h2><p data-t="menu_p">Tā pati papīra lapa, ko saņemsiet pie galda. Ar sarkanu punktu iezīmētiem ēdieniem ir foto.</p></div>
+    <div class="tabs reveal"><button class="on" data-p="p1" data-t="tab1">Galvenā karte</button><button data-p="p2">Specials</button></div>
+    <div class="pane on" id="p1">
+      <div class="sheet reveal">
+        <div class="cols" id="cols"></div>
+        <div class="bottom"><img class="l" src="img/logo-black.png" alt="Space Falafel"><img class="t" src="img/tag.png" alt=""></div>
+        <p class="note" data-t="note">Cenas EUR. Par alergēniem jautājiet viesmīlim.</p>
+      </div>
+    </div>
+    <div class="pane" id="p2">
+      <div class="specials">
+        <div class="spc"><span class="em">x10</span><div class="h">Falafel<small>Prince Size</small></div><p>x10 falafel / tahini</p><div class="pr">€12</div></div>
+        <div class="spc"><span class="em">x20</span><div class="h">Falafel<small>King Size</small></div><p>x20 falafel / tahini</p><div class="pr">€24</div></div>
+        <div class="spc"><span class="em">x4</span><div class="h">Humuss<small>Falafel box</small></div><p>Hummus / x4 falafel / pitas maize</p><div class="pr">€14</div></div>
+      </div>
+    </div>
+    <div class="side">
+      <p data-t="menu_s">Ēdienkarte var mainīties. Aktuālās cenas un piegāde — Wolt.</p>
+      <a class="btn blue" href="https://wolt.com/en/lva/riga/restaurant/space-falafel" target="_blank" rel="noopener" data-t="wolt">Pasūtīt ar Wolt →</a>
+    </div>
+  </div>
+</section>
+
+<!-- NIGHT -->
+<section class="night grain" id="nakti">
+  <div class="bg"><img src="img/vinyl.jpg" alt=""></div>
+  <div class="vinyl" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="in reveal">
+      <div class="k" style="color:var(--green);margin-bottom:16px" data-t="n_k">Pēc saulrieta</div>
+      <h2 class="h" data-t="n_h">Naktī<span>balagans</span></h2>
+      <p data-t="n_p">Kad virtuve vēl strādā, pie pults stājas didžeji. Kokteiļi, alus, vīns un šoti, un falafels arī tiem, kas atnāca tikai dejot.</p>
+      <ul>
+        <li><span data-t="n_l1">Kokteiļi</span><span data-t="n_r1">bārā katru vakaru</span></li>
+        <li><span data-t="n_l2">Vinils un didžeji</span><span data-t="n_r2">vakaros</span></li>
+        <li><span data-t="n_l3">Virtuve</span><span data-t="n_r3">katru dienu no 12:00</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="rezervet">
+  <div class="wrap g">
+    <div class="reveal">
+      <div class="k" style="color:#151311;opacity:.6;margin-bottom:16px" data-t="b_k">Rezervācija</div>
+      <h2 class="h" data-t="b_h">Galds jums. Trīs pieskārieni.</h2>
+      <p class="lede" data-t="b_p">Izvēlieties cik, kad un cikos. Mēs apstiprināsim ar zvanu vai ziņu.</p>
+      <div class="meta"><b data-t="b_m">Lielākām kompānijām</b><span data-t="b_m2">No 9 cilvēkiem zvaniet:</span> <a href="tel:+37127366166" style="text-decoration:underline">+371 27 366 166</a></div>
+    </div>
+    <div class="card reveal">
+      <div id="bk">
+        <div class="step"><div class="lab"><span data-t="s1">1. Viesi</span><span id="v1">—</span></div><div class="chips" id="guests"></div></div>
+        <div class="step"><div class="lab"><span data-t="s2">2. Diena</span><span id="v2">—</span></div><div class="chips days" id="days"></div></div>
+        <div class="step"><div class="lab"><span data-t="s3">3. Laiks</span><span id="v3">—</span></div><div class="chips" id="times"></div></div>
+        <div class="step"><div class="lab"><span data-t="s4">Kontakts</span><span></span></div>
+          <div class="row2"><input id="nm" placeholder="Vārds" data-ph="ph1" autocomplete="name"><input id="ph" placeholder="Telefons" data-ph="ph2" type="tel" autocomplete="tel"></div></div>
+        <div class="sum"><p id="sumt" data-t="sum0">Izvēlieties viesus, dienu un laiku</p><button class="btn" id="go" disabled data-t="go">Rezervēt</button></div>
+      </div>
+      <div class="done" id="done"><div class="h" data-t="d_h">Līdz tikšanās!</div><p id="dtx"></p><p style="font-size:13px;opacity:.6;margin-top:18px" data-t="d_n">Koncepts: rezervācija netiek nosūtīta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GROUPS -->
+<section class="groups" id="grupas">
+  <div class="wrap g">
+    <img class="reveal" src="img/table.jpg" alt="Uzkodu izlase" style="aspect-ratio:4/5;max-height:640px">
+    <div class="reveal">
+      <div class="k" style="margin-bottom:16px" data-t="g_k">Grupām un svinībām</div>
+      <h2 class="h" data-t="g_h">Uzkodu izlase visam galdam</h2>
+      <p data-t="g_p">Darba vakariņas, dzimšanas diena vai vienkārši liela kompānija. Saliekam galdu ar humusu, falafeliem, salātiem un pitām, lai katrs var ņemt no visa.</p>
+      <div class="btns"><a class="btn solid" href="#rezervet" data-t="g_b">Pieteikt grupu</a><a class="btn ghost" href="tel:+37127366166">+371 27 366 166</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="deliv">
+  <span class="he" aria-hidden="true">פלאפל</span>
+  <div class="wrap g">
+    <h2 class="h reveal" data-t="w_h">Falafels uz mājām</h2>
+    <div class="hrs reveal"><b data-t="w_k">Piegāde ar Wolt</b><span data-t="w_1">P–C, Sv 12:00–22:00</span><br><span data-t="w_2">Pk–S 12:00–23:00</span></div>
+    <a class="btn reveal" href="https://wolt.com/en/lva/riga/restaurant/space-falafel" target="_blank" rel="noopener" data-t="wolt">Pasūtīt ar Wolt →</a>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="kontakti">
+  <div class="wrap">
+    <div class="sec-h reveal"><h2 class="h" data-t="v_h">Atrodiet mūs</h2><p data-t="v_p">Dažus pakāpienus lejā, Antonijas ielā 8.</p></div>
+    <div class="draw reveal"><span class="pin">Antonijas iela 8</span><img src="img/facade-wide.jpg" alt="Space Falafel fasāde Antonijas ielā"></div>
+    <div class="g reveal">
+      <div><b data-t="c1">Adrese</b><a href="https://www.google.com/maps/search/?api=1&query=Space+Falafel+Antonijas+iela+8+Riga" target="_blank" rel="noopener">Antonijas iela 8<br>Rīga, LV-1010</a></div>
+      <div><b data-t="c2">Telefons</b><a href="tel:+37127366166">+371 27 366 166</a></div>
+      <div><b data-t="c3">Darba laiks</b><p data-t="c3v">Katru dienu no 12:00</p></div>
+      <div><b>Instagram</b><a href="https://www.instagram.com/space_falafel" target="_blank" rel="noopener">@space_falafel</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap g">
+    <img class="lg" src="img/logo-white.png" alt="Space Falafel">
+    <small>© 2026 Space Falafel · Antonijas iela 8, Rīga</small>
+  </div>
+</footer>
+
+<img class="peek" id="peek" alt="">
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><button>Aizvērt ✕</button><img id="lbi" alt=""><p id="lbc"></p></div>
+
+<script>
+/* film */
+const v=document.getElementById('vid');const portrait=matchMedia('(max-aspect-ratio: 1/1)').matches;
+v.poster=portrait?'poster_m.jpg':'poster.jpg';v.src=portrait?'film_m.mp4':'film.mp4';v.play().catch(()=>{});
+
+/* marquee */
+const mqItems=['Falafel','<b>✦</b>','<span class="he">פלאפל מהחלל</span>','Hummus','<b>✦</b>','Sabich','<b>✦</b>','Šaurma','<b>✦</b>','Balagan','<b>✦</b>'];
+const mqh=mqItems.map(x=>x.startsWith('<')?x:`<span>${x}</span>`).join('');
+document.getElementById('mqt').innerHTML=mqh+mqh+mqh+mqh;
+
+/* signature dishes (real menu prices) */
+const dishes=[
+ ['sabich','Sabich','Baklažāns / ola / amba / tahini',12],
+ ['falafel','Falafels pitā','Humuss / marinēts gurķis / tahini',12],
+ ['shawarma','Vistas šaurma','Tomāti / paprika / humuss / tzatziki',14],
+ ['kebab','Jēra kebabs','Humuss / tomātu mērce / tahini',16],
+ ['halloumi','Cepts halloumi','Avenu balzamiko / sudānas roze',10],
+ ['salads','Tabule & Izraēlas','Bulgurs / zaļumi / tahini',8],
+];
+document.getElementById('rail').innerHTML=dishes.map((d,i)=>`<article class="dish" onclick="lb('img/${d[0]}.jpg','${d[1]}')"><span class="n">0${i+1}</span><div class="im"><img src="img/${d[0]}.jpg" alt="${d[1]}" loading="lazy"></div><div class="cap"><div><h3>${d[1]}</h3><small>${d[2]}</small></div><span class="p">€${d[3]}</span></div></article>`).join('');
+
+/* mosaic */
+const mos=[['spread','Uzkodu galds'],['hall','Zāle'],['bar','Bārs'],['cauliflower','Cepts ziedkāposts'],['hummus','Humuss'],['icecream','Tahini saldējums'],['vinyl','Vinils'],['sabich-laffa','Sabich lavašā']];
+document.getElementById('mos').innerHTML=mos.map((m,i)=>`<figure class="m${i+1}" onclick="lb('img/${m[0]}.jpg','${m[1]}')"><img src="img/${m[0]}.jpg" alt="${m[1]}" loading="lazy"><figcaption>${m[1]}</figcaption></figure>`).join('');
+
+/* menu sheet (from the restaurant's printed menu) */
+const M=[
+ [['Uzkodas',[
+  ['Falafels','Tahini',7,'falafel'],['Grilēti sparģeļi','Puravi / siera & trifeļu eļļa',11],['Kosmiskais foršmaks','Siļķe / kartupelis / labane / paradīzes ābols / ierauga maize ar ogli',10],
+  ['Pastrami','Citrusa etiķis / sinepju & siera mērce',12],['Falafels','Humuss / pita',11,'falafel'],['Cepts halloumi siers','Avenu balzamiko krēms / sudānas roze',10,'halloumi'],
+  ['Pastrami sendvičs','Čedaras siers / harisa mango / ierauga maize',16],['Burkāni marokāņu gaumē','Dateles / fetaki / dateles narsharab',8],['Cepts batāts','Tzatziki / pukkāposts',7],['Tamarillo karpačo','Avene / tasmānijas pipari',8]]]],
+ [['Salāti',[['Izraēlas','Tomāti / gurķi / pētersīļi / sarkanie sīpoli / tahini / olīveļļa',6,'salads'],['Grieķu','Tomāti / gurķi / sīpoli / paprika / fetaki / olīvas',10],['Tabule','Bulgurs / tomāti / kāposti / zaļumi / tahini / olīveļļa',8,'salads'],['Astoņkājis','Marinēts gurķis / plūme / jūras zāles',13]]],
+  ['Zupas',[['Dārzeņu','Lēcas / labane harisa',9],['Tomātu - ķiploku','Nīlas asaris / astoņkājis / melnie turku zirņi',13],['Frikadeļu rasols','Vistas / turku zirņi / kukurūza',12]]]],
+ [['Pitas',[['Sabich','Baklažāns / vārīta vistas ola / kartupeļi / marinēts gurķis / dārzeņi / tahini / amba',12,'sabich'],['Falafels','Tomāti / dārzeņi / marinēts gurķis / humuss / tahini',12,'falafel'],
+  ['Halloumi','Izraēlas salāti / pukkāposts / tomāti / paprika / avenu balzamiko / tahini',14,'halloumi'],['Vistas šaurma','Tomāti / paprika / dārzeņi / humuss / tzatziki',14,'shawarma'],
+  ['Jēra kebabs','Tomāti / paprika / dārzeņi / sīpoli / humuss / tomātu mērce / tahini',16,'kebab'],['Minūtes steiks','Liellopa fileja / tomāti / paprika / sīpoli / marinēti gurķi / dārzeņi / sēnes / aioli / tahini',16]]]]
+];
+document.getElementById('cols').innerHTML=M.map(col=>'<div>'+col.map((s,si)=>`<h3${si?' class="gap"':''}>${s[0]}</h3>`+s[1].map(it=>`<div class="it${it[3]?' ph':''}"${it[3]?` data-img="img/${it[3]}.jpg" data-n="${it[0]}"`:''}><span class="nm">${it[0]}</span><span class="pr">${it[2]}</span><span class="ds">${it[1]}</span></div>`).join('')).join('')+'</div>').join('');
+const peek=document.getElementById('peek');
+document.querySelectorAll('.it.ph').forEach(el=>{
+ el.addEventListener('mouseenter',()=>{peek.src=el.dataset.img;peek.classList.add('on')});
+ el.addEventListener('mousemove',e=>{peek.style.left=Math.min(e.clientX+24,innerWidth-250)+'px';peek.style.top=Math.min(e.clientY-60,innerHeight-260)+'px'});
+ el.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+ el.addEventListener('click',()=>{peek.classList.remove('on');lb(el.dataset.img,el.dataset.n)});
+});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+
+/* i18n */
+const EN={nav1:'Menu',nav2:'Gallery',nav3:'Night',nav4:'Groups',nav5:'Contact',book:'Book a table',menu:'Menu',sub:'Israeli street food · Cocktail bar · Riga',
+ ab_k:'Antonijas iela 8 · Quiet Centre',ab_h:'Falafel from <em>outer space</em>. Balagan on earth.',ab_p1:'An Israeli restaurant and cocktail bar a few steps below the street, in one of Riga’s Art Nouveau blocks. By day it’s falafel, hummus and sabich; by night the vinyl starts spinning.',
+ ab_p2:'Middle Eastern street food, no compromises: tahini, amba and plenty of herbs. Order more plates and share with the whole table.',st1:'years of balagan',st2:'salads from',st3:'falafels, King Size',
+ sig_h:'What to order first',sig_p:'The pitas people come back for. Tap a dish to see it closer.',gal_h:'Gallery',gal_p:'Terrazzo tables, vinyl records and the red dragon on the wall.',
+ menu_h:'Menu',menu_p:'The same paper sheet you get at the table. Dishes marked with a red dot have photos.',tab1:'Main menu',note:'Prices in EUR. Ask your server about allergens.',menu_s:'The menu may change. Current prices and delivery on Wolt.',wolt:'Order on Wolt →',
+ n_k:'After sunset',n_h:'At night<span>balagan</span>',n_p:'While the kitchen is still cooking, the DJs step up. Cocktails, beer, wine and shots — and falafel for those who only came to dance.',n_l1:'Cocktails',n_r1:'at the bar every night',n_l2:'Vinyl & DJs',n_r2:'evenings',n_l3:'Kitchen',n_r3:'daily from 12:00',
+ b_k:'Reservation',b_h:'Your table. Three taps.',b_p:'Pick how many, which day and what time. We’ll confirm by call or message.',b_m:'Larger groups',b_m2:'From 9 people, call:',s1:'1. Guests',s2:'2. Day',s3:'3. Time',s4:'Contact',sum0:'Choose guests, day and time',go:'Book',d_h:'See you!',d_n:'Concept: the booking is not sent.',
+ g_k:'Groups & celebrations',g_h:'Mezze for the whole table',g_p:'Work dinners, birthdays or just a big crew. We set the table with hummus, falafel, salads and pita so everyone can try everything.',g_b:'Request a group',
+ w_h:'Falafel at home',w_k:'Delivery via Wolt',w_1:'Mon–Thu, Sun 12:00–22:00',w_2:'Fri–Sat 12:00–23:00',v_h:'Find us',v_p:'A few steps down, Antonijas iela 8.',c1:'Address',c2:'Phone',c3:'Hours',c3v:'Daily from 12:00'};
+const LV={};document.querySelectorAll('[data-t]').forEach(e=>{if(!(e.dataset.t in LV))LV[e.dataset.t]=e.innerHTML});
+const PH={lv:{ph1:'Vārds',ph2:'Telefons'},en:{ph1:'Name',ph2:'Phone'}};
+let lang='lv';
+function setLang(l){lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(e=>{const d=l==='en'?EN:LV;if(d[e.dataset.t]!=null)e.innerHTML=d[e.dataset.t]});
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=PH[l][e.dataset.ph]);
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ buildDays();upd();}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* booking */
+const S={g:null,d:null,t:null};
+document.getElementById('guests').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button data-v="${n}">${n}</button>`).join('');
+document.querySelectorAll('#guests button').forEach(b=>b.onclick=()=>{S.g=+b.dataset.v;mark('#guests',b);upd()});
+function buildDays(){
+ const dn={lv:['Sv','P','O','T','C','Pk','S'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']}[lang];
+ const now=new Date();let h='';
+ for(let i=0;i<8;i++){const d=new Date(now);d.setDate(now.getDate()+i);const lab=i===0?(lang==='en'?'Today':'Šodien'):i===1?(lang==='en'?'Tmrw':'Rīt'):dn[d.getDay()];
+  h+=`<button data-i="${i}" class="${S.d===i?'on':''}"><small>${lab}</small><b>${d.getDate()}</b></button>`}
+ const el=document.getElementById('days');el.innerHTML=h;
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.d=+b.dataset.i;S.t=null;mark('#days',b);buildTimes();upd()});
+}
+function buildTimes(){
+ const now=new Date();const slots=[];for(let m=12*60;m<=21*60+30;m+=30)slots.push(m);
+ const el=document.getElementById('times');
+ el.innerHTML=slots.map(m=>{const t=String(Math.floor(m/60)).padStart(2,'0')+':'+(m%60?'30':'00');const past=S.d===0&&m<=now.getHours()*60+now.getMinutes()+30;
+  return `<button data-v="${t}" ${past||S.d===null?'disabled':''} class="${S.t===t?'on':''}">${t}</button>`}).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.t=b.dataset.v;mark('#times',b);upd()});
+}
+function mark(sel,b){document.querySelectorAll(sel+' button').forEach(x=>x.classList.toggle('on',x===b))}
+function dayLabel(){if(S.d===null)return'';const d=new Date();d.setDate(d.getDate()+S.d);return d.toLocaleDateString(lang==='en'?'en-GB':'lv-LV',{weekday:'long',day:'numeric',month:'long'})}
+function upd(){
+ document.getElementById('v1').textContent=S.g?S.g+(lang==='en'?(S.g>1?' guests':' guest'):(S.g>1?' viesi':' viesis')):'—';
+ document.getElementById('v2').textContent=S.d!==null?dayLabel():'—';
+ document.getElementById('v3').textContent=S.t||'—';
+ const ok=S.g&&S.d!==null&&S.t;const go=document.getElementById('go');go.disabled=!ok;
+ if(ok)document.getElementById('sumt').textContent=`${S.g} × ${dayLabel()}, ${S.t}`;
+ else document.getElementById('sumt').textContent=(lang==='en'?EN:LV).sum0;
+}
+document.getElementById('go').onclick=()=>{
+ const n=document.getElementById('nm').value.trim(),p=document.getElementById('ph').value.trim();
+ if(!n||!p){(n?document.getElementById('ph'):document.getElementById('nm')).focus();return}
+ document.getElementById('bk').style.display='none';document.getElementById('done').style.display='block';
+ document.getElementById('dtx').textContent=(lang==='en'?`${n}, table for ${S.g} on ${dayLabel()} at ${S.t}. We’ll confirm on ${p}.`:`${n}, galds ${S.g} viesiem, ${dayLabel()}, plkst. ${S.t}. Apstiprināsim pa ${p}.`);
+};
+buildDays();buildTimes();upd();
+
+/* nav, reveal, lightbox */
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>innerHeight*.6),{passive:true});
+function toggleM(){document.getElementById('mnav').classList.toggle('on')}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+function lb(src,cap){document.getElementById('lbi').src=src;document.getElementById('lbc').textContent=cap;document.getElementById('lb').classList.add('on')}
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+</body>
+</html>
