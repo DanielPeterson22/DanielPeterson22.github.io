@@ -411,13 +411,13 @@ footer small{font-family:Mono;font-size:10.5px;letter-spacing:.06em;color:#8b867
 /* wines from the venue's Wolt list (bottles); region only where certain */
 const W=[
  ['Brocard Pierre Cuvée Tradition','NV','Champagne','12%'],
- ['Brocard Pierre Absimilis','2018','Champagne','12%'],
- ['Domaine de Bichery La Source','R21','Champagne','12%'],
+ ['Brocard Pierre Absimilis','2018','Champagne','—'],
+ ['Domaine de Bichery La Source','R21','Champagne','—'],
  ['Maison Romane Hautes-Côtes de Nuits','2022','Bourgogne','12.5%'],
  ['Domaine Chicotot Papillon de Nuys','2020','Bourgogne','14%'],
  ['Azimut Brut Nature','NV','Cava','11.5%'],
  ['Finca Parera Sasso Xarel·lo','2019','Penedès','13%'],
- ['L\'Octavin Commendatore','2020','Jura','12%'],
+ ['L\'Octavin Commendatore','2020','Jura','—'],
 ];
 const rowsEl=document.getElementById('rows');
 rowsEl.innerHTML=W.map((w,i)=>`<div class="brow led"><span>${String(i+1).padStart(2,'0')}</span><span data-f="${w[0]}"></span><span data-f="${w[1]}"></span><span data-f="${w[2]}"></span><span data-f="${w[3]}"></span></div>`).join('');
