@@ -7,6 +7,21 @@ Websites, content, ads and product visuals built with AI.
 
 **Live:** https://danielpeterson22.github.io
 
+## Selected work
+
+Portfolio: **https://danielpeterson22.github.io/work/**
+
+| Project | Type | Live |
+|---|---|---|
+| Truff Le Pig | Natural wine & Champagne bar | [open](https://danielpeterson22.github.io/truff-le-pig/) |
+| Space Falafel | Israeli street food & cocktail bar | [open](https://danielpeterson22.github.io/space-falafel/) |
+| Inflorium | Flower studio | [open](https://danielpeterson22.github.io/inflorium/) |
+| Floristic Studio | Flower salon | [open](https://danielpeterson22.github.io/floristic/) |
+| Tīri | Leather & dry cleaning | [open](https://danielpeterson22.github.io/tiri/) |
+| Vilavi | Café | [open](https://danielpeterson22.github.io/vilavi/) |
+| Firss | Lunch café | [open](https://danielpeterson22.github.io/firss/) |
+| Prāga | Restaurant | [open](https://danielpeterson22.github.io/praga/) |
+
 ## Stack
 
 - Hand-written HTML and CSS, no framework, no build step
