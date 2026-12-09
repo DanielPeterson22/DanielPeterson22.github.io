@@ -42,6 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  linear-gradient(180deg,#d9dbde 0%,#b4b7bb 22%,#e6e7e9 48%,#a9acb1 74%,#cfd1d4 100%);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.25)}
 .screw{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9a9da2 55%,#5e6166);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.screw.dk{background:radial-gradient(circle at 35% 30%,#777,#2a2a2a 60%,#000)}
 .screw::after{content:"";position:absolute;left:2px;right:2px;top:4.5px;height:1px;background:rgba(0,0,0,.45);transform:rotate(35deg)}
 .s1{left:9px;top:9px}.s2{right:9px;top:9px}.s3{left:9px;bottom:9px}.s4{right:9px;bottom:9px}
 
@@ -240,6 +241,81 @@ footer small{font-family:Mono;font-size:10.5px;letter-spacing:.06em;color:#8b867
  .btn{min-width:0;width:100%}
  footer small{text-align:left}
 }
+
+/* ===== METAL REWORK ===== */
+:root{--paper:#dcdee0}
+body{background:#dcdee0 url(img/brushed.jpg) 0 0/700px auto repeat}
+.eng{color:#25272a;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.bar{background:url(img/brushed.jpg) 0 0/700px auto,linear-gradient(#e9eaec,#c9ccd0);background-blend-mode:multiply;border-bottom:0;box-shadow:inset 0 -1px 0 #8d9095,0 1px 0 rgba(255,255,255,.6),0 6px 18px rgba(0,0,0,.12)}
+.bar .brand,.bar nav a,.bar .tick,.bar .lang button{border:0}
+.bar nav{gap:4px;padding-left:10px}
+.bar nav a{padding:0 14px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.bar nav a:hover{background:none;color:var(--red);text-shadow:none}
+.bar .tick{margin:9px 12px;border-radius:2px;box-shadow:inset 0 0 0 1px #000,inset 0 3px 10px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.7)}
+.bar .lang{align-items:center;gap:2px;padding-right:10px}
+.bar .lang button{height:32px;padding:0 12px;border-radius:2px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.bar .lang button.on{background:#1a1b1d;color:#eee;text-shadow:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+.burger{border:0}
+.mnav{background:#dcdee0 url(img/brushed.jpg) 0 0/700px auto}
+.mnav a{border-bottom:1px solid rgba(0,0,0,.18);box-shadow:0 1px 0 rgba(255,255,255,.6)}
+.hero .meta>div{border-right:0}
+
+/* section heads: engraved rule, no cells */
+.sec{border-top:0}
+.sh{display:flex;align-items:baseline;gap:22px;width:min(1240px,100% - 48px);margin:0 auto;padding:96px 0 18px;border:0;position:relative}
+.sh>*{padding:0}
+.sh .n{border:0;color:var(--red);font-weight:500}
+.sh h2{color:#202225;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.sh .r{border:0;margin-left:auto;color:#55585d}
+.sh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(#7d8086 0 1px,rgba(255,255,255,.9) 1px)}
+
+/* content grids: open, no side boxes */
+.phil .g,.walk .g,.food .g,.ev .g,.aw .g,.find .g{width:min(1240px,100% - 48px);margin:0 auto;gap:56px;padding:48px 0 30px}
+.phil .tx,.walk .sign,.food .art,.ev .l,.aw .c,.find .g>div{border:0}
+.phil .tx{padding:10px 0}
+.walk .sign,.hours{padding:0}
+.food .list{padding:10px 0}
+.ev .l{padding:0}
+.ev .r{border-radius:3px}
+.phil .princ,.phil .princ div,.food .it,.hours td{border-color:rgba(0,0,0,.28)!important}
+.phil .princ div,.food .it,.hours td{box-shadow:0 1px 0 rgba(255,255,255,.55)}
+.ev .tk{border:0}
+.ev .tk .d{border-left:1px dashed rgba(0,0,0,.35)}
+
+/* artworks hung in steel frames */
+.art.steel{position:relative;padding:16px;align-self:start;border-radius:3px}
+.art.steel img{max-height:640px;width:100%;object-fit:contain;background:var(--red)}
+
+.phil .art.steel,.food .art.steel{background:
+ repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px),
+ linear-gradient(180deg,#d9dbde 0%,#b4b7bb 22%,#e6e7e9 48%,#a9acb1 74%,#cfd1d4 100%);display:block}
+.ev .sh .r{background:none;color:#55585d;padding:0;display:block;border-radius:0}
+/* notice plate: brushed steel, engraved */
+.plate .inner{background:none;color:#1c1d1f;box-shadow:none;padding:10px 6px 6px 22px;border-left:6px solid var(--red)}
+.plate .inner small{color:var(--red);opacity:1}
+.plate .inner b{text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(0,0,0,.15)}
+.plate .inner p{color:#3a3c40}
+
+/* awards as plaques */
+.aw .g{gap:26px}
+.aw .c{position:relative;padding:34px 30px 34px;border-radius:3px}
+.aw b,.aw small{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.aw small{color:#4a4d52}
+
+.gal{background:none;padding:96px 0 10px}
+.find .g{gap:30px;padding-bottom:90px}
+.find b{color:var(--red)}
+.find a,.find p{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.take{margin-top:60px}
+.food .it small,.food .disc{color:#4d5055}
+
+@media (max-width:980px){
+ .phil .g,.walk .g,.food .g,.ev .g,.aw .g,.find .g{gap:36px;padding-top:34px}
+ .phil .tx,.walk .sign,.food .art,.ev .l,.aw .c,.find .g>div{border:0}
+ .sh{padding-top:70px}
+ .art.steel img{max-height:520px}
+ .find .g{gap:22px}
+}
 </style>
 </head>
 <body>
@@ -310,7 +386,7 @@ footer small{font-family:Mono;font-size:10.5px;letter-spacing:.06em;color:#8b867
         <div><span>03</span><span data-t="pr3">Ilgtspēja vīna dārzā un pagrabā</span></div>
       </div>
     </div>
-    <div class="art"><img src="img/draw-table.jpg" alt="Truff Le Pig galds, zīmējums" loading="lazy"></div>
+    <div class="art steel"><i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i><img src="img/draw-table.jpg" alt="Truff Le Pig galds, zīmējums" loading="lazy"></div>
   </div>
 </section>
 
@@ -336,7 +412,7 @@ footer small{font-family:Mono;font-size:10.5px;letter-spacing:.06em;color:#8b867
 <section class="sec food" id="galds">
   <div class="sh"><span class="n">04</span><h2 data-t="f_t">Pie vīna</h2><span class="r" data-t="f_r">Uzkodas</span></div>
   <div class="g">
-    <div class="art"><img src="img/draw-arches.jpg" alt="Vīna glāzes, zīmējums" loading="lazy"></div>
+    <div class="art steel"><i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i><img src="img/draw-arches.jpg" alt="Vīna glāzes, zīmējums" loading="lazy"></div>
     <div class="list rv">
       <p data-t="f_p">Īsa ēdienkarte, kas paredzēta vīnam, nevis otrādi. Viesi visbiežāk atgriežas pēc šiem:</p>
       <div class="it"><span>A</span><div><b>Truffle dog</b><small data-t="f1">Trifeļu hotdogs</small></div></div>
@@ -360,9 +436,9 @@ footer small{font-family:Mono;font-size:10.5px;letter-spacing:.06em;color:#8b867
 <section class="sec aw">
   <div class="sh"><span class="n">05</span><h2 data-t="a_t">Atzinības</h2><span class="r">Star Wine List</span></div>
   <div class="g">
-    <div class="c rv"><div class="yr">2023</div><b>Best Short List of the Year</b><small>Star Wine List · Baltics</small></div>
-    <div class="c rv"><div class="yr">2024</div><b>Best Medium-sized List of the Year</b><small>Star Wine List · Baltics</small></div>
-    <div class="c rv"><div class="yr">2026</div><b data-t="a3">Iekļauts Star Wine List</b><small>Star Wine List · Riga</small></div>
+    <div class="c steel rv"><i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i><div class="yr">2023</div><b>Best Short List of the Year</b><small>Star Wine List · Baltics</small></div>
+    <div class="c steel rv"><i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i><div class="yr">2024</div><b>Best Medium-sized List of the Year</b><small>Star Wine List · Baltics</small></div>
+    <div class="c steel rv"><i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i><div class="yr">2026</div><b data-t="a3">Iekļauts Star Wine List</b><small>Star Wine List · Riga</small></div>
   </div>
 </section>
 
@@ -374,7 +450,7 @@ footer small{font-family:Mono;font-size:10.5px;letter-spacing:.06em;color:#8b867
       <p data-t="e_p">Vairākas reizes gadā bārā notiek degustācijas ar vīndariem un viesu stāstniekiem. Vietu skaits ir ierobežots, biļetes izpārdod ātri.</p>
       <div class="tk"><div><small data-t="e_a">Arhīvs</small><h4>Spectacular, spectacular! Epic Rosés</h4><small>Peter Liem &amp; Aigars Nords · max 30</small></div><div class="d"><b>27</b>03.2025</div></div>
     </div>
-    <div class="r rv">
+    <div class="r rv" style="position:relative"><i class="screw dk s1"></i><i class="screw dk s2"></i><i class="screw dk s3"></i><i class="screw dk s4"></i>
       <h3 data-t="e_h">Nākamās degustācijas paziņojam Instagram.</h3>
       <a class="btn" href="https://www.instagram.com/truff.le.pig/" target="_blank" rel="noopener"><span>@truff.le.pig</span><span>→</span></a>
     </div>
