@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Peonija ziedu salons</title>
+<meta name="claude:search" content="Website for a flower shop in Cēsis, Latvia: greeting bouquets, wedding and funeral floristry, with a gallery filtered by colour tone and a step-by-step bouquet order form. Clean white editorial layout with a deep peony-red accent, in Latvian with an English switch. Similar to a boutique florist or flower studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion, calm and elegant: a florist people trust with birthdays, weddings and funerals
+   IDEA the shop's own wrapping: white paper, a peony-red ribbon stripe, a handwritten order card
+   PICTURE their real bouquets, edge to edge, as a triptych and a tone-sorted gallery
+   COLOUR white ground, near-black ink, peony red #9b1544, blush #f7e9ee for the order card
+   TYPE Inter Tight for the spaced wordmark and titles, Inter for text
+   LAYOUT photos first full width, title, text and three paths in one row under them; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#141113,#f2ecee);--mute:light-dark(#6b6266,#b3a8ac);--line:light-dark(#e7e1e3,#33292d);--red:light-dark(#9b1544,#e0567f);--blush:light-dark(#f7e9ee,#24171c);--card:light-dark(#ffffff,#1b1417);--calm:light-dark(#f2f1ef,#1a1718)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border-radius:0}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.arrow{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.arrow:hover{color:var(--red)}
+.stripe{height:46px;background:repeating-linear-gradient(90deg,var(--red) 0 46px,var(--bg) 46px 58px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:28px;max-width:1240px;margin:0 auto;padding:14px max(5vw,16px)}
+.mark{font:700 22px "Inter Tight",sans-serif;letter-spacing:.42em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark span{color:var(--red)}
+nav{display:flex;gap:22px;font-size:14px;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{color:var(--red)}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{border:0;background:none;color:var(--mute);font:600 13px Inter,sans-serif;width:44px;height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hd .btn{min-height:40px;padding:0 16px}
+.burger{display:none;border:1px solid var(--line);background:none;color:var(--ink);width:44px;height:40px;font-size:20px;cursor:pointer}
+@media(max-width:980px){nav{display:none}nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}nav.open a{padding:14px max(5vw,16px);border-top:1px solid var(--line)}.burger{display:block}}
+@media(max-width:520px){.mark{font-size:18px;letter-spacing:.3em}.hd{gap:10px}.hd .btn{display:none}}
+</style>
+<div class="top" id="topline">Piegāde Cēsīs un novadā</div>
+<header>
+ <div class="hd">
+  <a class="mark" href="#sakums" aria-label="Peonija">PEONIJ<span>A</span></a>
+  <nav id="nav">
+   <a href="#puski" data-en="Bouquets">Pušķi</a>
+   <a href="#kazas" data-en="Weddings">Kāzas</a>
+   <a href="#seru" data-en="Funeral flowers">Sēru floristika</a>
+   <a href="#par" data-en="About">Par mums</a>
+   <a href="#kontakti" data-en="Contact">Kontakti</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Valoda"><button id="lv" aria-pressed="true">LV</button><button id="en" aria-pressed="false">EN</button></div>
+  <a class="btn" href="#pasutit" data-en="Order">Pasūtīt</a>
+  <button class="burger" id="burger" aria-label="Izvēlne">☰</button>
+ </div>
+</header>
+
+<style>
+.tri{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;height:min(68svh,640px)}
+.tri img{width:100%;height:100%;object-fit:cover}
+.intro{display:grid;grid-template-columns:1.1fr 1fr auto;gap:clamp(24px,4vw,64px);align-items:end;max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(40px,5vw,72px)}
+.intro h1{font-size:clamp(38px,5.4vw,64px)}
+.intro p{color:var(--mute);margin:0}
+.paths{display:flex;flex-direction:column;gap:2px;min-width:240px}
+.paths a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}
+.paths a:hover{color:var(--red)}
+@media(max-width:860px){.intro{grid-template-columns:1fr}.paths{min-width:0}}
+@media(max-width:600px){.tri{grid-template-columns:1fr 1fr;height:62svh}.tri img:last-child{display:none}}
+</style>
+<section id="sakums">
+ <div class="tri">
+  <img src="img/g08.jpg" alt="Pušķis ar putekļaini rozā rozēm">
+  <img src="img/g07.jpg" alt="Pušķis maigos persiku toņos ar gerberām un alstromērijām">
+  <img src="img/w10.jpg" alt="Persiku rožu līgavas pušķis">
+ </div>
+ <div class="intro">
+  <h1 data-en="Flowers that tell a story.">Ziedi, kas stāsta stāstu.</h1>
+  <p data-en="Hand-tied bouquets, wedding and funeral floristry from a flower salon in the heart of Cēsis. Tell us who the flowers are for, and our florists will do the rest.">Ar rokām sieti pušķi, kāzu un sēru floristika no ziedu salona Cēsu sirdī. Pastāstiet, kam ziedi domāti, un pārējo paveiks mūsu floristes.</p>
+  <div class="paths">
+   <a href="#pasutit" data-type="pusķis"><span data-en="Order a bouquet">Pasūtīt pušķi</span><span>→</span></a>
+   <a href="#kazas"><span data-en="Wedding flowers">Kāzu ziedi</span><span>→</span></a>
+   <a href="#seru"><span data-en="Funeral flowers">Sēru floristika</span><span>→</span></a>
+  </div>
+ </div>
+</section>
+
+<style>
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:28px}
+.sec-head p{color:var(--mute);margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 14px}
+.tile{margin:0;cursor:zoom-in}
+.tile .ph{aspect-ratio:4/5;overflow:hidden;background:var(--calm)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.035)}
+.tile figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:9px;font-size:14px}
+.tile figcaption span:last-child{color:var(--mute)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}}
+</style>
+<section class="band" id="puski">
+ <div class="wrap">
+  <div class="sec-head">
+   <div>
+    <h2 data-en="Bouquets">Pušķi</h2>
+    <p data-en="Every bouquet is one of a kind, so choose a mood rather than a model. Tap a photo and order something similar.">Katrs pušķis ir vienreizējs, tāpēc izvēlieties noskaņu, nevis modeli. Atveriet foto un pasūtiet līdzīgu.</p>
+   </div>
+   <div class="chips" id="tones"></div>
+  </div>
+  <div class="grid" id="gGrid"></div>
+ </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<style>
+.wed{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.wed .big{aspect-ratio:4/5;object-fit:cover;width:100%;position:sticky;top:90px}
+.list{list-style:none;padding:0;margin:20px 0 28px;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.list li span:last-child{color:var(--mute);text-align:right}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:32px}
+.mini img{aspect-ratio:4/5;object-fit:cover;width:100%;cursor:zoom-in}
+@media(max-width:800px){.wed{grid-template-columns:1fr}.wed .big{position:static}}
+</style>
+<section class="band" id="kazas">
+ <div class="wrap wed">
+  <img class="big" src="img/w09.jpg" alt="Līgavas pušķis ar persiku rozēm un eikaliptu" data-kind="w" data-i="8">
+  <div>
+   <h2 data-en="Weddings">Kāzas</h2>
+   <p style="margin-top:16px" data-en="We start with a conversation: the dress, the season, the colours of the day. Then the bride's bouquet, buttonholes and car decoration are made as one set.">Sākam ar sarunu: kleita, gadalaiks, dienas krāsas. Pēc tam līgavas pušķi, piespraudes un auto rotājumu veidojam kā vienu komplektu.</p>
+   <ul class="list">
+    <li><span data-en="Bride's bouquet">Līgavas pušķis</span><span data-en="to match the dress">saskaņots ar kleitu</span></li>
+    <li><span data-en="Buttonholes">Piespraudes</span><span data-en="for the groom and guests">līgavainim un viesiem</span></li>
+    <li><span data-en="Car decoration">Auto rotājums</span><span data-en="garland for the bonnet">vītne uz motora pārsega</span></li>
+   </ul>
+   <a class="btn" href="#pasutit" id="wedBtn" data-en="Book a wedding consultation">Pieteikt kāzu konsultāciju</a>
+   <div class="mini" id="wMini"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#seru{background:var(--calm)}
+.seru-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-bottom:32px}
+.seru-top p{color:var(--mute)}
+.phone{font:500 clamp(24px,3vw,32px) "Inter Tight",sans-serif;text-decoration:none;white-space:nowrap}
+.more{margin-top:28px;text-align:center}
+@media(max-width:800px){.seru-top{grid-template-columns:1fr}}
+</style>
+<section class="band" id="seru">
+ <div class="wrap">
+  <div class="seru-top">
+   <h2 data-en="Funeral flowers">Sēru floristika</h2>
+   <div>
+    <p data-en="Wreaths, sprays and funeral bouquets. We help you choose calmly, by phone if that is easier, and print the ribbon with your words.">Vainagi, sēru pušķi un kompozīcijas. Palīdzēsim izvēlēties mierīgi, ja ērtāk, pa tālruni, un lentei uzdrukāsim jūsu tekstu.</p>
+    <a class="phone" href="tel:+37129484017">+371 29 484 017</a>
+   </div>
+  </div>
+  <div class="grid" id="sGrid"></div>
+  <div class="more"><button class="btn ghost" id="sMore" data-en="Show all">Rādīt visus</button></div>
+ </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.facts div{background:var(--bg);padding:20px}
+.facts b{display:block;font:500 34px "Inter Tight",sans-serif;color:var(--red)}
+.facts span{font-size:14px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.pair img:last-child{margin-top:48px}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="par">
+ <div class="wrap about">
+  <div>
+   <h2 data-en="Handmade in the heart of Cēsis">Roku darbs Cēsu sirdī</h2>
+   <p style="margin-top:16px" data-en="Our florists have more than 20 years of experience. We follow what is new in floristry and keep the techniques that have proven themselves. In the salon you will find cut flowers, house plants and bouquets made by hand for each person and occasion.">Mūsu floristēm ir vairāk nekā 20 gadu pieredze. Sekojam jaunākajam floristikā un saglabājam pārbaudītas tehnikas. Salonā atradīsiet grieztus ziedus, telpaugus un ar rokām veidotus pušķus katram cilvēkam un notikumam.</p>
+   <div class="facts">
+    <div><b>20+</b><span data-en="years of experience">gadu pieredze</span></div>
+    <div><b>7</b><span data-en="days a week open">dienas nedēļā atvērts</span></div>
+   </div>
+  </div>
+  <div class="pair"><img src="img/g19.jpg" alt="Grozs ar baltiem un rozā ziediem"><img src="img/w05.jpg" alt="Pušķis ar violetām frēzijām"></div>
+ </div>
+</section>
+
+<style>
+#pasutit{background:var(--blush)}
+.order{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.order h2{margin-bottom:10px}
+.lead{color:var(--mute)}
+.step{border-top:1px solid color-mix(in srgb,var(--red) 25%,transparent);padding:22px 0}
+.step h3{font-size:19px;margin-bottom:14px;display:flex;gap:10px}
+.step h3 i{font-style:normal;color:var(--red)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;padding:0 18px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toneopt{display:flex;align-items:center;gap:10px;padding:0 14px 0 6px}
+.toneopt img{width:34px;height:34px;object-fit:cover}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);padding:12px 14px;border-radius:0}
+textarea{min-height:130px;resize:vertical}
+.hint{font-size:13px;color:var(--mute);margin-top:8px}
+.ref{display:none;align-items:center;gap:12px;margin-top:12px;font-size:14px}
+.ref img{width:56px;height:70px;object-fit:cover}
+.ref button{border:0;background:none;color:var(--red);font:600 14px Inter,sans-serif;cursor:pointer}
+.sum{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);padding:24px}
+.sum h3{font-size:20px;margin-bottom:12px}
+.sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.sum dt{color:var(--mute)}
+.sum dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.sum .btn{width:100%;margin-top:20px}
+.err{color:var(--red);font-size:14px;margin-top:10px;min-height:1em}
+.done{display:none}
+.done pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--blush);padding:14px;margin:12px 0;max-height:260px;overflow:auto}
+.done .btns{display:grid;gap:8px}
+.done .btn{margin:0}
+@media(max-width:860px){.order{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pasutit">
+ <div class="wrap order">
+  <form id="form" novalidate>
+   <h2 data-en="Order flowers">Pasūtīt ziedus</h2>
+   <p class="lead" data-en="Three things are enough: who the flowers are for, which day, and how much you want to spend. The florist will call to confirm the details and payment.">Pietiek ar trim lietām: kam ziedi, kurā dienā un cik vēlaties tērēt. Floriste piezvanīs, lai apstiprinātu detaļas un samaksu.</p>
+
+   <div class="step"><h3><i>1</i><span data-en="What do you need?">Kas jums vajadzīgs?</span></h3>
+    <div class="opts" data-k="type">
+     <button type="button" class="opt" data-v="Pušķis" data-en="Bouquet">Pušķis</button>
+     <button type="button" class="opt" data-v="Kāzu floristika" data-en="Wedding flowers">Kāzu floristika</button>
+     <button type="button" class="opt" data-v="Sēru floristika" data-en="Funeral flowers">Sēru floristika</button>
+    </div>
+    <div class="ref" id="ref"><img id="refImg" alt=""><span data-en="Similar to this photo">Līdzīgu šim foto</span><button type="button" id="refX" data-en="Remove">Noņemt</button></div>
+   </div>
+
+   <div class="step"><h3><i>2</i><span data-en="Delivery or pick-up">Piegāde vai saņemšana</span></h3>
+    <div class="opts" data-k="get">
+     <button type="button" class="opt" data-v="Piegāde" data-en="Delivery in Cēsis area">Piegāde Cēsīs un novadā</button>
+     <button type="button" class="opt" data-v="Saņemšu salonā" data-en="Pick up at the salon">Saņemšu salonā</button>
+    </div>
+    <div class="row" style="margin-top:14px">
+     <div><label for="date" data-en="Date">Datums</label><input type="date" id="date"></div>
+     <div><label for="slot" data-en="Time">Laiks</label>
+      <div class="opts" data-k="slot" id="slot">
+       <button type="button" class="opt" data-v="Rīts" data-en="Morning">Rīts</button>
+       <button type="button" class="opt" data-v="Diena" data-en="Midday">Diena</button>
+       <button type="button" class="opt" data-v="Vakars" data-en="Evening">Vakars</button>
+      </div>
+     </div>
+    </div>
+    <div id="addrBox" class="row" style="margin-top:14px">
+     <div><label for="addr" data-en="Delivery address">Piegādes adrese</label><input id="addr" autocomplete="street-address"></div>
+     <div><label for="rcp" data-en="Recipient's name and phone">Saņēmēja vārds un tālrunis</label><input id="rcp"></div>
+    </div>
+   </div>
+
+   <div class="step"><h3><i>3</i><span data-en="Budget">Budžets</span></h3>
+    <div class="opts" data-k="budget">
+     <button type="button" class="opt" data-v="līdz 30 €">≤ 30 €</button>
+     <button type="button" class="opt" data-v="30–50 €">30–50 €</button>
+     <button type="button" class="opt" data-v="50–80 €">50–80 €</button>
+     <button type="button" class="opt" data-v="80 € un vairāk">80 € +</button>
+    </div>
+    <p class="hint" data-en="The florist will choose flowers to fit this amount and tell you the exact price before making the bouquet.">Floriste izvēlēsies ziedus šai summai un pirms darba pateiks precīzu cenu.</p>
+   </div>
+
+   <div class="step"><h3><i>4</i><span data-en="Mood">Noskaņa</span></h3>
+    <div class="opts" data-k="tone" id="toneOpts"></div>
+   </div>
+
+   <div class="step"><h3><i>5</i><span data-en="How do you picture it?">Kā jūs to iztēlojaties?</span></h3>
+    <textarea id="wish" placeholder="Piemēram: mammai dzimšanas dienā. Viņai patīk dārza ziedi, mājās viss gaišs, gribas kaut ko mazliet brīvu, ne pārāk stingru." data-en-ph="For example: for my mum's birthday. She loves garden flowers, her home is all light colours, I'd like something a little loose, not too formal."></textarea>
+    <label style="margin-top:14px" for="note" data-en="Card text (optional)">Teksts kartītei (nav obligāti)</label>
+    <input id="note" maxlength="200">
+   </div>
+
+   <div class="step"><h3><i>6</i><span data-en="Your contacts">Jūsu kontakti</span></h3>
+    <div class="row">
+     <div><label for="name" data-en="Name">Vārds</label><input id="name" autocomplete="name"></div>
+     <div><label for="tel" data-en="Phone">Tālrunis</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+    </div>
+   </div>
+  </form>
+
+  <aside class="sum" aria-live="polite">
+   <div id="sumBox">
+    <h3 data-en="Your order">Jūsu pasūtījums</h3>
+    <dl id="dl"></dl>
+    <button class="btn" id="send" type="button" data-en="Send order">Nosūtīt pasūtījumu</button>
+    <div class="err" id="err"></div>
+   </div>
+   <div class="done" id="done">
+    <h3 data-en="Almost done">Gandrīz gatavs</h3>
+    <p class="hint" data-en="Send this text to the salon by email or read it out on the phone. The order is accepted once the florist confirms it.">Nosūtiet šo tekstu salonam e-pastā vai nolasiet pa tālruni. Pasūtījums ir pieņemts, kad floriste to apstiprina.</p>
+    <pre id="msg"></pre>
+    <div class="btns">
+     <a class="btn" id="mail" href="#" data-en="Open in email">Atvērt e-pastā</a>
+     <button class="btn ghost" id="copy" type="button" data-en="Copy text">Kopēt tekstu</button>
+     <a class="btn ghost" href="tel:+37129484017">+371 29 484 017</a>
+    </div>
+    <p class="hint">zieduveikalspeonija@gmail.com</p>
+    <button class="arrow" id="back" type="button" style="background:none;border:0;border-bottom:1px solid;color:var(--ink);cursor:pointer;font:600 14px Inter,sans-serif;margin-top:8px" data-en="Edit order">Labot pasūtījumu</button>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.contact h3{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:10px;letter-spacing:0}
+.contact p{margin:0}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hours div.today{color:var(--red);font-weight:600}
+.hours span:last-child{white-space:nowrap}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="band" id="kontakti">
+ <div class="wrap">
+  <h2 style="margin-bottom:32px" data-en="Come by, or call">Nāciet ciemos vai zvaniet</h2>
+  <div class="contact">
+   <div>
+    <h3 data-en="Address">Adrese</h3>
+    <p>Uzvaras bulvāris 1B<br>Cēsis, LV-4101</p>
+    <p style="margin-top:12px"><a class="arrow" href="https://www.google.com/maps/search/?api=1&query=Uzvaras+bulv%C4%81ris+1B%2C+C%C4%93sis" data-en="Open map">Atvērt karti</a></p>
+   </div>
+   <div>
+    <h3 data-en="Phone and email">Tālrunis un e-pasts</h3>
+    <p><a class="phone" href="tel:+37129484017">+371 29 484 017</a></p>
+    <p style="margin-top:8px"><a href="mailto:zieduveikalspeonija@gmail.com" style="overflow-wrap:anywhere">zieduveikalspeonija@gmail.com</a></p>
+   </div>
+   <div class="hours" id="hours">
+    <h3 data-en="Opening hours">Darba laiks</h3>
+    <div data-d="1-6"><span data-en="Monday to Saturday">Pirmdiena–sestdiena</span><span>07:30–18:00</span></div>
+    <div data-d="0"><span data-en="Sunday">Svētdiena</span><span>08:00–16:00</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<footer><div class="wrap"><span>© 2026 Peonija · <span data-en="Flower salon in Cēsis">Ziedu salons Cēsīs</span></span><a href="#sakums" data-en="Back to top">Uz augšu</a></div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(12,8,10,.94);display:none;grid-template-rows:1fr auto;padding:16px}
+.lb.on{display:grid}
+.lb img{max-height:calc(100svh - 120px);max-width:100%;margin:auto;object-fit:contain}
+.lb .bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding-top:12px;color:#fff}
+.lb button.nav{width:46px;height:46px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:20px;cursor:pointer}
+.lb .btn{background:#fff;color:#111;border-color:#fff}
+.lb .x{position:absolute;top:12px;right:12px}
+.lb .cnt{min-width:64px;text-align:center;font-size:14px}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto">
+ <img id="lbImg" alt="">
+ <div class="bar">
+  <button class="nav" id="lbP" aria-label="Iepriekšējais">←</button>
+  <span class="cnt" id="lbC"></span>
+  <button class="nav" id="lbN" aria-label="Nākamais">→</button>
+  <button class="btn" id="lbO" type="button" data-en="Order something similar">Pasūtīt līdzīgu</button>
+ </div>
+ <button class="nav x" id="lbX" aria-label="Aizvērt">✕</button>
+</div>
+
+<script>
+{
+let lang='lv';
+const T={lv:{tones:{all:'Visi',maigi:'Maigi toņi',balti:'Balti',sarkani:'Sarkani',spilgti:'Spilgti'},cap:'Apsveikuma pušķis',wed:'Kāzas',fun:'Sēru',open:'Šodien atvērts',closed:'Šodien slēgts',deliv:'Piegāde Cēsīs un novadā',more:'Rādīt visus',less:'Rādīt mazāk',
+ rows:{type:'Veids',get:'Saņemšana',date:'Datums',slot:'Laiks',budget:'Budžets',tone:'Noskaņa',ref:'Paraugs'},none:'—',photo:'foto',
+ need:'Lūdzu, norādiet datumu, budžetu un tālruni.',copied:'Nokopēts',addr:'Lūdzu, norādiet piegādes adresi.'},
+ en:{tones:{all:'All',maigi:'Soft tones',balti:'White',sarkani:'Red',spilgti:'Bright'},cap:'Greeting bouquet',wed:'Wedding',fun:'Funeral',open:'Open today',closed:'Closed today',deliv:'Delivery in Cēsis and the area',more:'Show all',less:'Show less',
+ rows:{type:'Type',get:'Delivery',date:'Date',slot:'Time',budget:'Budget',tone:'Mood',ref:'Reference'},none:'—',photo:'photo',
+ need:'Please add a date, budget and phone number.',copied:'Copied',addr:'Please add the delivery address.'}};
+const toneOf='balti spilgti maigi maigi maigi maigi maigi maigi balti balti balti maigi balti sarkani spilgti spilgti spilgti maigi maigi sarkani spilgti spilgti sarkani'.split(' ');
+const G=toneOf.map((t,i)=>({src:`img/g${String(i+2).padStart(2,'0')}.jpg`,tone:t}));
+const W=Array.from({length:14},(_,i)=>({src:`img/w${String(i+1).padStart(2,'0')}.jpg`}));
+const S=Array.from({length:22},(_,i)=>({src:`img/s${String(i+1).padStart(2,'0')}.jpg`}));
+const $=id=>document.getElementById(id);
+const st={type:'Pušķis',get:'Piegāde',slot:'',budget:'',tone:'',ref:null};
+let tone='all',sAll=false,lbList=[],lbI=0,lbKind='';
+
+function tile(p,i,kind,cap){return `<figure class="tile" data-kind="${kind}" data-i="${i}"><div class="ph"><img loading="lazy" src="${p.src}" alt="${cap}"></div><figcaption><span>${cap}</span><span>${String(i+1).padStart(2,'0')}</span></figcaption></figure>`}
+function renderG(){
+ const t=T[lang];
+ $('tones').innerHTML=Object.keys(t.tones).map(k=>`<button class="chip" data-t="${k}" aria-pressed="${k===tone}">${t.tones[k]}</button>`).join('');
+ const list=G.map((p,i)=>({p,i})).filter(o=>tone==='all'||o.p.tone===tone);
+ $('gGrid').innerHTML=list.map(o=>tile(o.p,o.i,'g',t.tones[o.p.tone])).join('');
+ $('toneOpts').innerHTML=['maigi','balti','sarkani','spilgti'].map(k=>{const ex=G.find(g=>g.tone===k);return `<button type="button" class="opt toneopt" data-v="${k}" aria-pressed="${st.tone===k}"><img src="${ex.src}" alt="">${t.tones[k]}</button>`}).join('');
+}
+function renderS(){
+ const t=T[lang];const list=sAll?S:S.slice(0,8);
+ $('sGrid').innerHTML=list.map((p,i)=>tile(p,i,'s',t.fun)).join('');
+ $('sMore').textContent=sAll?t.less:`${t.more} (${S.length})`;
+}
+function renderW(){$('wMini').innerHTML=W.slice(0,6).map((p,i)=>`<img loading="lazy" src="${p.src}" alt="${T[lang].wed}" data-kind="w" data-i="${i}">`).join('')}
+
+function openLb(kind,i){lbKind=kind;lbList=kind==='g'?G:kind==='w'?W:S;lbI=i;showLb();$('lb').classList.add('on');document.body.style.overflow='hidden';$('lbX').focus()}
+function showLb(){$('lbImg').src=lbList[lbI].src;$('lbC').textContent=`${lbI+1} / ${lbList.length}`}
+function closeLb(){$('lb').classList.remove('on');document.body.style.overflow=''}
+function step(d){lbI=(lbI+d+lbList.length)%lbList.length;showLb()}
+
+document.addEventListener('click',e=>{
+ const f=e.target.closest('.tile,[data-kind]');
+ if(f&&!e.target.closest('.lb')){openLb(f.dataset.kind,+f.dataset.i);return}
+ const c=e.target.closest('.chip');if(c){tone=c.dataset.t;renderG();return}
+ const o=e.target.closest('.opt');if(o){const k=o.parentElement.dataset.k;st[k]=o.dataset.v;sync();return}
+});
+$('lbP').onclick=()=>step(-1);$('lbN').onclick=()=>step(1);$('lbX').onclick=closeLb;
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+$('lbO').onclick=()=>{const p=lbList[lbI];st.ref={src:p.src,kind:lbKind};st.type=lbKind==='w'?'Kāzu floristika':lbKind==='s'?'Sēru floristika':'Pušķis';if(p.tone)st.tone=p.tone;closeLb();sync();$('pasutit').scrollIntoView()};
+$('refX').onclick=()=>{st.ref=null;sync()};
+$('wedBtn').addEventListener('click',()=>{st.type='Kāzu floristika';sync()});
+document.querySelector('.paths a[data-type]').addEventListener('click',()=>{st.type='Pušķis';sync()});
+$('sMore').onclick=()=>{sAll=!sAll;renderS()};
+$('burger').onclick=()=>$('nav').classList.toggle('open');
+$('nav').addEventListener('click',()=>$('nav').classList.remove('open'));
+
+function lvDate(v){if(!v)return'';const[y,m,d]=v.split('-');return `${d}.${m}.${y}.`}
+function sync(){
+ document.querySelectorAll('.opts[data-k]').forEach(g=>g.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',st[g.dataset.k]===b.dataset.v)));
+ $('addrBox').style.display=st.get==='Piegāde'?'grid':'none';
+ $('ref').style.display=st.ref?'flex':'none';if(st.ref)$('refImg').src=st.ref.src;
+ const t=T[lang],r=t.rows,lab=v=>{const b=document.querySelector(`.opt[data-v="${v}"]`);return b?b.textContent.trim():v};
+ const rows=[[r.type,lab(st.type)],[r.get,lab(st.get)],[r.date,lvDate($('date').value)||t.none],[r.slot,st.slot?lab(st.slot):t.none],[r.budget,st.budget||t.none],[r.tone,st.tone?t.tones[st.tone]:t.none]];
+ if(st.ref)rows.push([r.ref,`${t.photo} ${st.ref.src.slice(4,7)}`]);
+ $('dl').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd></dd>`).join('');
+ $('dl').querySelectorAll('dd').forEach((d,i)=>d.textContent=rows[i][1]);
+}
+['date'].forEach(id=>$(id).addEventListener('change',sync));
+
+function message(){
+ const v=id=>$(id).value.trim();
+ const L=[`Pasūtījums no mājaslapas`,`Veids: ${st.type}`,`Saņemšana: ${st.get}`];
+ if(st.get==='Piegāde'){L.push(`Adrese: ${v('addr')}`);if(v('rcp'))L.push(`Saņēmējs: ${v('rcp')}`)}
+ L.push(`Datums: ${lvDate(v('date'))}${st.slot?', '+st.slot.toLowerCase():''}`,`Budžets: ${st.budget}`);
+ if(st.tone)L.push(`Noskaņa: ${T.lv.tones[st.tone]}`);
+ if(st.ref)L.push(`Paraugs: foto ${st.ref.src.slice(4,7)} no galerijas`);
+ if(v('wish'))L.push(`Vēlmes: ${v('wish')}`);
+ if(v('note'))L.push(`Kartīte: ${v('note')}`);
+ L.push(`Kontakts: ${[v('name'),v('tel')].filter(Boolean).join(', ')}`);
+ return L.join('\n');
+}
+$('send').onclick=()=>{
+ const t=T[lang];
+ if(!$('date').value||!st.budget||!$('tel').value.trim()){$('err').textContent=t.need;return}
+ if(st.get==='Piegāde'&&!$('addr').value.trim()){$('err').textContent=t.addr;return}
+ $('err').textContent='';const m=message();$('msg').textContent=m;
+ $('mail').href=`mailto:zieduveikalspeonija@gmail.com?subject=${encodeURIComponent('Pasūtījums: '+st.type+', '+lvDate($('date').value))}&body=${encodeURIComponent(m)}`;
+ $('sumBox').style.display='none';$('done').style.display='block';
+};
+$('back').onclick=()=>{$('done').style.display='none';$('sumBox').style.display='block'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent=T[lang].copied}catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
+
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function hours(){
+ const t=T[lang],d=new Date(),wd=d.getDay(),mins=d.getHours()*60+d.getMinutes();
+ const [o,c]=wd===0?[480,960]:[450,1080];const h=wd===0?'08:00–16:00':'07:30–18:00';
+ document.querySelectorAll('#hours [data-d]').forEach(x=>x.classList.toggle('today',wd===0?x.dataset.d==='0':x.dataset.d!=='0'));
+ $('topline').textContent=`${t.deliv} · ${mins>=o&&mins<c?t.open+' '+h:t.closed}`;
+}
+function setLang(l){
+ lang=l;document.documentElement.lang=l;
+ $('lv').setAttribute('aria-pressed',l==='lv');$('en').setAttribute('aria-pressed',l==='en');
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.lv===undefined)el.dataset.lv=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.lv});
+ document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.lvPh===undefined)el.dataset.lvPh=el.placeholder;el.placeholder=l==='en'?el.dataset.enPh:el.dataset.lvPh});
+ renderG();renderS();renderW();hours();sync();
+}
+$('lv').onclick=()=>setLang('lv');$('en').onclick=()=>setLang('en');
+$('date').min=today();
+setLang('lv');
+}
+</script>
+</body>
+</html>
