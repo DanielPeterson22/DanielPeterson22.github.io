@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diesel-Service Rīga</title>
+<meta name="claude:search" content="Website for a diesel fuel system workshop in Riga, laid out like a premium tool maker's catalogue: dark minimal pages, a slanted hero slider, a large looping product video and a grid of moody product tiles that play video on hover, with a full-screen menu and a service search. Latvian with an English switch.">
+<style>
+@font-face{font-family:'Roboto Slab';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/roboto-slab-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Roboto Slab';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/roboto-slab-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* VOICE minimal, dark, confident: a tool maker's catalogue, the product does the talking
+   IDEA Wera's site rebuilt for a diesel workshop: slanted black hero panel, slab headlines, one brush slogan, one accent colour
+   PICTURE looping videos and studio photos of injectors, pumps and the test bench
+   COLOUR ground #161616, panels #0c0c0c, navy-black video wells, accent red #e1251b, white
+   TYPE Roboto Slab 800 for titles, Caveat Brush for the single slogan, Inter for small text
+   LAYOUT slim header with Search and Menu, slider, section title, one wide video, two-column tile grid; phone single column */
+:root{color-scheme:dark;--bg:#161616;--pan:#0c0c0c;--ink:#fff;--mute:#a3a3a3;--line:#2a2a2a;--red:#e1251b;--red2:#ff3b2f;--well:linear-gradient(160deg,#1d2431 0%,#0e1118 70%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Roboto Slab',Rockwell,Georgia,serif;font-weight:800;margin:0;line-height:1.15;letter-spacing:-.005em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,2.4vw,32px)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;font:600 14px Inter,sans-serif;border:0;cursor:pointer;transition:background .2s;white-space:nowrap}
+.pill:hover{background:var(--red2)}
+.pill svg{width:16px;height:16px}
+.circ{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);display:grid;place-items:center;background:transparent;color:#fff;cursor:pointer;transition:.25s;flex:none;padding:0}
+.circ svg{width:18px;height:18px}
+.circ:hover{background:#fff;color:#111}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:40;background:rgba(22,22,22,.96);border-bottom:1px solid #222}
+.hd{display:flex;align-items:center;gap:22px;height:60px}
+.logo img{height:36px;width:auto}
+.tools{margin-left:auto;display:flex;align-items:center;gap:22px}
+.tools>button{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--red2);font:500 14px Inter,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+.tools>button:hover{color:#fff}
+.tools svg{width:17px;height:17px}
+.lang{display:flex;gap:2px}
+.lang button{background:none;border:0;color:#777;font:600 12px Inter,sans-serif;padding:6px;min-width:34px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{color:#fff}
+@media(max-width:520px){.tools .t{display:none}.tools{gap:10px}}
+</style>
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="#top" aria-label="Diesel-Service"><img src="img/logo.png" alt="Diesel-Service"></a>
+  <div class="tools">
+   <div class="lang"><button id="lv" aria-pressed="true">LV</button><button id="en" aria-pressed="false">EN</button></div>
+   <button id="sBtn" type="button"><span class="t" data-en="search">meklēt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+   <button id="mBtn" type="button"><span class="t" data-en="Menu">Izvēlne</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<style>
+.ov{position:fixed;inset:0;z-index:90;background:#0c0c0c;display:none;flex-direction:column}
+.ov.on{display:flex;animation:ovin .35s ease}
+@keyframes ovin{from{opacity:0}}
+.ov .bar{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 clamp(16px,2.4vw,32px);border-bottom:1px solid #222}
+.ov .x{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;width:44px;height:44px}
+.mgrid{flex:1;overflow:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;padding:clamp(24px,5vw,72px) clamp(16px,2.4vw,32px)}
+.mlinks a{display:flex;align-items:center;gap:18px;font:800 clamp(30px,4.4vw,58px)/1.3 'Roboto Slab',serif;color:#cfcfcf;transition:color .2s}
+.mlinks a::before{content:"";width:0;height:4px;background:var(--red);transition:width .3s}
+.mlinks a:hover{color:#fff}.mlinks a:hover::before{width:34px}
+.mside{border-left:1px solid #222;padding-left:clamp(16px,3vw,40px);color:var(--mute);font-size:15px}
+.mside h3{font-size:18px;color:#fff;margin:22px 0 8px}
+.mside a{display:block;color:#fff;padding:2px 0}.mside a:hover{color:var(--red2)}
+.srch{padding:clamp(24px,5vw,72px) clamp(16px,2.4vw,32px);max-width:1100px;width:100%;overflow:auto}
+.srch input{width:100%;background:transparent;border:0;border-bottom:2px solid #444;color:#fff;font:800 clamp(26px,4vw,52px) 'Roboto Slab',serif;padding:10px 0;outline:none;border-radius:0}
+.srch input:focus{border-color:var(--red)}
+.srch ul{list-style:none;padding:0;margin:26px 0 0}
+.srch li a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-bottom:1px solid #222;font-size:18px}
+.srch li a:hover{color:var(--red2)}
+.srch li span{color:#888;font-size:14px}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}.mside{border:0;padding:0}}
+</style>
+<div class="ov" id="menu" role="dialog" aria-modal="true" aria-label="Izvēlne">
+ <div class="bar"><img src="img/logo.png" alt="" style="height:36px"><button class="x" data-close aria-label="Aizvērt">✕</button></div>
+ <div class="mgrid">
+  <nav class="mlinks">
+   <a href="#top" data-close data-en="Home">Sākums</a>
+   <a href="#jaunumi" data-close data-en="Highlights">Jaunumi</a>
+   <a href="#pakalpojumi" data-close data-en="Services">Pakalpojumi</a>
+   <a href="#pn" data-close data-en="PN test">PN mērījums</a>
+   <a href="#kontakti" data-close data-en="Contact">Kontakti</a>
+  </nav>
+  <div class="mside">
+   <h3 data-en="Workshop">Serviss</h3><p>Latgales iela 444A, Rīga, LV-1063</p>
+   <h3 data-en="Phone">Tālrunis</h3><a href="tel:+37125880639">+371 25 880 639</a><a href="tel:+37120250007">+371 20 250 007</a>
+   <h3 data-en="Hours">Darba laiks</h3><p data-en="Mon–Fri 08:00–17:00, Sat–Sun closed">P.–Pk. 08:00–17:00, S.–Sv. slēgts</p>
+  </div>
+ </div>
+</div>
+<div class="ov" id="search" role="dialog" aria-modal="true" aria-label="Meklēt">
+ <div class="bar"><img src="img/logo.png" alt="" style="height:36px"><button class="x" data-close aria-label="Aizvērt">✕</button></div>
+ <div class="srch"><input id="q" type="search" placeholder="Sprauslas, sūknis, PN…" data-en-ph="Injectors, pump, PN…" autocomplete="off" aria-label="Meklēt"><ul id="res"></ul></div>
+</div>
+
+<style>
+.hero{position:relative;background:var(--bg);overflow:hidden}
+.hl{position:absolute;z-index:3;left:max(clamp(16px,2.4vw,32px),calc((100% - 1240px)/2 + clamp(16px,2.4vw,32px)));top:clamp(18px,2.4vw,30px);pointer-events:none}
+.hlogo{height:clamp(56px,6vw,88px);width:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.brush{font-family:'Caveat Brush',cursive;font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1;margin-top:2px}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sl::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;height:min(78svh,720px);min-height:520px}
+.slide .bk{position:absolute;inset:0;background:#070707;clip-path:polygon(0 0,46% 0,34% 100%,0 100%);z-index:1;box-shadow:none}
+.slide .edge{position:absolute;inset:0;z-index:1;background:var(--red);clip-path:polygon(46% 0,46.35% 0,34.35% 100%,34% 100%)}
+.slide .md{position:absolute;top:0;right:0;bottom:0;width:72%;z-index:0;background:#111}
+.slide .md video,.slide .md img{width:100%;height:100%;object-fit:cover}
+.slide .md::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 40%)}
+.slide .tx{position:absolute;z-index:2;left:max(clamp(16px,2.4vw,32px),calc((100% - 1240px)/2 + clamp(16px,2.4vw,32px)));bottom:96px;max-width:min(420px,30%)}
+.slide h1,.slide h2{font-size:clamp(20px,1.7vw,26px);margin-bottom:6px}
+.slide p{color:#d0d0d0;margin-bottom:18px;max-width:40ch}
+.ctl{position:absolute;z-index:3;left:max(clamp(16px,2.4vw,32px),calc((100% - 1240px)/2 + clamp(16px,2.4vw,32px)));bottom:30px;display:flex;align-items:center;gap:14px}
+.ctl .circ{width:36px;height:36px}
+.dots{display:flex;gap:7px;align-items:center}
+.dots button{width:8px;height:8px;border-radius:99px;background:#fff;opacity:.85;cursor:pointer;transition:width .3s,background .3s;border:0;padding:0}
+.dots button.on{width:22px;background:var(--red);opacity:1}
+@media(max-width:760px){.slide{height:auto;min-height:0;display:flex;flex-direction:column;background:var(--pan)}.slide .md{position:relative;width:100%;aspect-ratio:4/3;order:-1}.slide .md::after{background:linear-gradient(0deg,var(--pan),transparent 40%)}.slide .bk,.slide .edge{display:none}.slide .tx{position:relative;left:0;bottom:0;max-width:none;padding:8px 16px 84px}.hl{display:none}.brush{font-size:32px}}
+</style>
+<section class="hero" id="top">
+ <div class="hl"><img src="img/logo.png" alt="Diesel-Service" class="hlogo"></div>
+ <div class="sl" id="sl">
+  <div class="slide">
+   <div class="bk"></div><div class="edge"></div><div class="md"><video data-src="vid/hero.mp4" poster="img/hero.jpg" muted loop playsinline aria-hidden="true"></video></div>
+   <div class="tx"><h1 data-en="Common Rail injectors">Common Rail sprauslas</h1><p data-en="Diagnostics and repair to Bosch, Delphi, Denso and Siemens standards.">Diagnostika un remonts pēc Bosch, Delphi, Denso un Siemens standartiem.</p><a class="pill" href="#pakalpojumi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="View services">Skatīt pakalpojumus</span></a></div>
+  </div>
+  <div class="slide">
+   <div class="bk"></div><div class="edge"></div><div class="md"><img src="img/pnc.jpg" alt="Daļiņu skaitītājs PNC nano" style="object-position:80% 50%"></div>
+   <div class="tx"><h2 data-en="PN test before CSDD">PN mērījums pirms CSDD</h2><p data-en="Particle and smoke measurement in one place. Mandatory at the inspection since 2026.">Cieto daļiņu un dūmainības mērījums vienuviet. Obligāts tehniskajā apskatē kopš 2026. gada.</p><a class="pill" href="#pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Learn more">Uzzināt vairāk</span></a></div>
+  </div>
+  <div class="slide">
+   <div class="bk"></div><div class="edge"></div><div class="md"><video data-src="vid/bench.mp4" poster="img/bench.jpg" muted loop playsinline aria-hidden="true"></video></div>
+   <div class="tx"><h2 data-en="Every injector on the bench">Katra sprausla stendā</h2><p data-en="Flow and spray tested before it goes back into the engine.">Plūsma un smidzinājums pārbaudīti, pirms tā atgriežas motorā.</p><a class="pill" href="tel:+37125880639"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Call the workshop">Zvanīt servisam</span></a></div>
+  </div>
+ </div>
+ <div class="ctl"><button class="circ" id="prev" aria-label="Iepriekšējais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="dots" id="dots"></div><button class="circ" id="next" aria-label="Nākamais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<style>
+.sec{padding:clamp(34px,4vw,56px) 0 0}
+.st{font-size:clamp(20px,1.7vw,26px);margin-bottom:20px}
+.feat{position:relative;display:block;width:100%;aspect-ratio:16/8;background:var(--well);overflow:hidden}
+.feat video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.feat:hover video{transform:scale(1.04)}
+.feat .circ,.tile .circ{position:absolute;right:20px;bottom:20px;z-index:2}
+.feat:hover .circ,.tile:hover .circ{background:#fff;color:#111}
+.feat .cap{position:absolute;left:24px;right:90px;bottom:22px;z-index:2}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 45%);pointer-events:none}
+</style>
+<section class="sec" id="jaunumi">
+ <div class="wrap">
+  <h2 class="st" data-en="Diesel-Service highlights – precision that inspires">Diesel-Service jaunumi – precizitāte, kas iedvesmo</h2>
+  <a class="feat" href="#pakalpojumi"><video data-src="vid/pump.mp4" poster="img/pump.jpg" muted loop playsinline aria-hidden="true"></video><div class="cap"><h3 style="font-size:20px" data-en="High-pressure pumps">Augstspiediena sūkņi</h3><p style="color:#d0d0d0" data-en="Repair and adjustment on modern equipment.">Remonts un regulēšana ar modernu aprīkojumu.</p></div><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+ </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;width:100%}
+.tile{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0c0c0c}
+.tile.w{background:var(--well)}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.tile video{opacity:0}
+.tile video.on{opacity:1}
+.tile:hover img,.tile:hover video{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8) 0,rgba(0,0,0,0) 50%);pointer-events:none}
+.tile .cap{position:absolute;left:18px;right:80px;bottom:16px;z-index:2}
+.tile h3{font-size:16px;margin-bottom:2px}
+.tile .cap p{font-size:13px;color:#e4e4e4}
+.tile .cap p.r{color:var(--red2)}
+.tile.hit{outline:2px solid var(--red);outline-offset:4px}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:14px}.feat{aspect-ratio:4/3}}
+</style>
+<section class="sec" id="pakalpojumi">
+ <div class="wrap">
+  <h2 class="st" data-en="Services">Pakalpojumi</h2>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<style>
+#pn{padding:clamp(48px,6vw,90px) 0 0;scroll-margin-top:60px}
+.band2{position:relative;width:100%;display:grid;grid-template-columns:1fr 1fr;background:var(--pan);overflow:hidden}
+.band2 .im{position:relative;min-height:340px}
+.band2 .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+.band2 .tx{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:12px;justify-content:center}
+.band2 h2{font-size:clamp(22px,2vw,28px)}
+.band2 p{color:#cfcfcf}
+.yr{display:flex;align-items:center;gap:14px}
+.yr input{flex:1;accent-color:var(--red);height:44px}
+.yr output{font:800 26px 'Roboto Slab',serif;min-width:64px;text-align:right}
+.tag{display:inline-block;background:var(--red);color:#fff;font:700 12px Inter,sans-serif;padding:4px 10px;border-radius:99px;margin-right:8px}
+.tag.k{background:#e6e6e6;color:#111}
+@media(max-width:700px){.band2{grid-template-columns:1fr}.band2 .im{min-height:240px}}
+</style>
+<section id="pn">
+ <div class="wrap">
+  <h2 class="st" data-en="Before the technical inspection">Pirms tehniskās apskates</h2>
+  <div class="band2">
+   <div class="im"><img loading="lazy" src="img/pnc.jpg" alt="PNC nano"></div>
+   <div class="tx">
+    <h2 data-en="PN and smoke measurement">PN un dūmainības mērījums</h2>
+    <p data-en="Since 1 January 2026 the particle check is mandatory for diesels at the inspection. Find out your result before CSDD.">Kopš 2026. gada 1. janvāra cieto daļiņu pārbaude dīzeļiem tehniskajā apskatē ir obligāta. Uzziniet rezultātu pirms CSDD.</p>
+    <label for="year" style="font-weight:600" data-en="Your car's year">Jūsu auto gads</label>
+    <div class="yr"><input type="range" id="year" min="1998" max="2026" value="2016"><output id="yo">2016</output></div>
+    <p id="rt"></p>
+    <div><a class="pill" href="tel:+37125880639"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-en="Book a measurement">Pieteikt mērījumu</span></a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#kontakti{padding:clamp(48px,6vw,90px) 0 clamp(40px,5vw,70px);scroll-margin-top:60px}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;width:100%}
+.cg>div{background:var(--pan);padding:24px;display:flex;flex-direction:column;gap:6px}
+.cg h3{font-size:16px;margin-bottom:6px}
+.cg a:hover{color:var(--red2)}
+.cg .big{font:800 22px 'Roboto Slab',serif;white-space:nowrap}
+.cg .now{color:#3ddc84;font-weight:600}
+@media(max-width:800px){.cg{grid-template-columns:1fr}}
+</style>
+<section id="kontakti">
+ <div class="wrap">
+  <h2 class="st" data-en="Contact">Kontakti</h2>
+  <div class="cg">
+   <div><h3 data-en="Call">Zvaniet</h3><a class="big" href="tel:+37125880639">+371 25 880 639</a><a href="tel:+37120250007">+371 20 250 007</a><a href="mailto:1dieselcars@gmail.com">1dieselcars@gmail.com</a></div>
+   <div><h3 data-en="Come by">Brauciet</h3><p>Latgales iela 444A<br>Rīga, LV-1063</p><a class="pill" style="margin-top:10px;align-self:flex-start" href="https://www.google.com/maps/search/?api=1&query=Diesel-Service+Latgales+iela+444A+R%C4%ABga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Google Maps</a></div>
+   <div><h3 data-en="Opening hours">Darba laiks</h3><p data-en="Monday–Friday 08:00–17:00">Pirmdiena–piektdiena 08:00–17:00</p><p data-en="Saturday, Sunday closed">Sestdiena, svētdiena slēgts</p><p id="now"></p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:#0c0c0c;border-top:1px solid #222;padding:40px 0;color:#8c8c8c;font-size:13px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:26px}
+footer h4{margin:0 0 10px;color:#fff;font:800 15px 'Roboto Slab',serif}
+footer a{display:block;padding:2px 0}footer a:hover{color:var(--red2)}
+.fb{margin-top:30px;padding-top:16px;border-top:1px solid #222;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
+</style>
+<footer><div class="wrap">
+ <div class="fg">
+  <div><img src="img/logo.png" alt="Diesel-Service" style="height:34px;margin-bottom:12px"><p data-en="Diagnostics and repair of diesel fuel systems: Common Rail, UIS/UPS.">Dīzeļdzinēja degvielas sistēmas diagnostika un remonts: Common Rail, UIS/UPS.</p></div>
+  <div><h4 data-en="Services">Pakalpojumi</h4><a href="#pakalpojumi" data-en="Injectors">Sprauslas</a><a href="#pakalpojumi" data-en="Pumps">Sūkņi</a><a href="#pakalpojumi" data-en="Removal">Demontāža</a><a href="#pn" data-en="PN test">PN mērījums</a></div>
+  <div><h4 data-en="Contact">Kontakti</h4><a href="tel:+37125880639">+371 25 880 639</a><a href="tel:+37120250007">+371 20 250 007</a><a href="mailto:1dieselcars@gmail.com">1dieselcars@gmail.com</a></div>
+  <div><h4 data-en="Hours">Darba laiks</h4><p data-en="Mon–Fri 08:00–17:00">P.–Pk. 08:00–17:00</p><p>Latgales iela 444A, Rīga</p></div>
+ </div>
+ <div class="fb"><span>© 2026 SIA “STO SERVISS” · Reģ. nr. 52103109511</span><span data-en="Diesel fuel system service in Riga">Dīzeļdzinēju sistēmu serviss Rīgā</span></div>
+</div></footer>
+
+<script>
+{
+let lang='lv',cur=0;
+const $=id=>document.getElementById(id);
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const T=[
+ {img:'spray',vid:'spray',w:1,lv:['Common Rail sprauslas','Diagnostika, remonts un smidzinājuma pārbaude.'],en:['Common Rail injectors','Diagnostics, repair and spray test.'],k:'sprauslas injectors common rail piezo'},
+ {img:'pump',vid:'pump',w:1,lv:['Dīzeļu sūkņi','Augstspiediena sūkņu remonts un regulēšana.'],en:['Diesel pumps','High-pressure pump repair and adjustment.'],k:'sūknis sūkņi pump pumps'},
+ {img:'puller',lv:['Sprauslu un kvēlsveču demontāža','Ar speciālu aprīkojumu, saudzējot motora galvu.'],en:['Injector and glow plug removal','Special equipment, safe for the cylinder head.'],k:'demontāža kvēlsveces removal glow plug'},
+ {img:'parts',lv:['Remonts un rezerves daļas','Kvalitatīvas detaļas, rezultāts ar garantiju.'],en:['Repair and spare parts','Quality parts, guaranteed result.'],k:'remonts daļas rezerves parts repair'},
+ {img:'bench',vid:'bench',w:1,lv:['Pārbaudes stends','Katra sprausla tiek pārbaudīta pirms uzstādīšanas.'],en:['Test bench','Every injector checked before installation.'],k:'stends diagnostika bench test'},
+ {img:'exhaust',r:1,lv:['Dūmainības mērījums','PN tests un k-vērtība pirms CSDD.'],en:['Smoke measurement','PN test and k-value before CSDD.'],k:'pn dūmainība csdd apskate smoke inspection dpf'},
+ {img:'hero',vid:'hero',w:1,lv:['Degvielas sistēmas','No sūkņa līdz sprauslai, vieglie un kravas auto.'],en:['Fuel systems','From pump to injector, cars and trucks.'],k:'degvielas sistēma fuel system kravas truck'},
+ {img:'shop',lv:['Kompresoru remonts','Remonts un pārbaude.'],en:['Compressor repair','Repair and testing.'],k:'kompresors compressor'}
+];
+function play(v){if(!v)return;if(!v.src&&v.dataset.src)v.src=v.dataset.src;const p=v.play();if(p)p.then(()=>v.classList.add('on')).catch(()=>{})}
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.matches('video')?e.target:e.target.querySelector('video');if(!v)return;e.isIntersecting?play(v):v.pause()}),{threshold:.45});
+function grid(){$('grid').innerHTML=T.map((t,i)=>`<a class="tile${t.w?' w':''}" id="t${i}" href="#kontakti"><img loading="lazy" src="img/${t.img}.jpg" alt="">${t.vid?`<video data-src="vid/${t.vid}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>`:''}<div class="cap"><h3></h3><p class="${t.r?'r':''}"></p></div><span class="circ">${ARW}</span></a>`).join('');
+ T.forEach((t,i)=>{const el=$('t'+i);el.querySelector('h3').textContent=t[lang][0];el.querySelector('p').textContent=t[lang][1];const v=el.querySelector('video');if(!v)return;
+  if(fine){el.addEventListener('pointerenter',()=>play(v));el.addEventListener('pointerleave',()=>v.pause())}else vio.observe(el)})}
+vio.observe(document.querySelector('.feat video'));
+
+const sl=$('sl'),N=sl.children.length;
+$('dots').innerHTML=Array.from({length:N},(_,i)=>`<button type="button" aria-label="${i+1}" data-i="${i}"></button>`).join('');
+function mark(){$('dots').querySelectorAll('button').forEach((d,i)=>d.classList.toggle('on',i===cur));
+ sl.querySelectorAll('.slide').forEach((s,i)=>{const v=s.querySelector('video');if(v){i===cur?play(v):v.pause()}})}
+function go(i){cur=(i+N)%N;sl.scrollTo({left:cur*sl.clientWidth,behavior:calm?'auto':'smooth'});mark()}
+let tm=calm?null:setInterval(()=>go(cur+1),6500);function stop(){if(tm){clearInterval(tm);tm=null}}
+$('prev').onclick=()=>{go(cur-1);stop()};$('next').onclick=()=>{go(cur+1);stop()};
+$('dots').onclick=e=>{const d=e.target.closest('button');if(d){go(+d.dataset.i);stop()}};
+sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;mark()}},{passive:true});
+sl.addEventListener('pointerdown',stop);
+
+let last=null;
+function open(id){last=document.activeElement;$(id).classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{(id==='search'?$('q'):$(id).querySelector('.x')).focus()},40)}
+function close(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));document.body.style.overflow='';if(last)last.focus({preventScroll:true})}
+$('mBtn').onclick=()=>open('menu');$('sBtn').onclick=()=>{open('search');find()};
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(document.querySelector('.ov.on'))return;
+ if($('top').getBoundingClientRect().bottom>0&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'){go(cur+1);stop()}if(e.key==='ArrowLeft'){go(cur-1);stop()}}});
+function find(){const q=$('q').value.trim().toLowerCase();const hits=T.map((t,i)=>({t,i})).filter(({t})=>!q||(t.lv.join(' ')+' '+t.en.join(' ')+' '+t.k).toLowerCase().includes(q));
+ $('res').innerHTML=hits.length?hits.map(({i})=>`<li><a href="#t${i}" data-i="${i}"><b></b><span></span></a></li>`).join(''):`<li style="padding:16px 0;color:#888"></li>`;
+ if(!hits.length)$('res').firstChild.textContent=lang==='lv'?'Nekas netika atrasts. Zvaniet: +371 25 880 639':'Nothing found. Call +371 25 880 639';
+ $('res').querySelectorAll('a').forEach(a=>{const t=T[+a.dataset.i];a.querySelector('b').textContent=t[lang][0];a.querySelector('span').textContent=t[lang][1];
+  a.addEventListener('click',e=>{e.preventDefault();close();const el=$('t'+a.dataset.i);el.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),2200)})})}
+$('q').addEventListener('input',find);
+
+const TX={lv:{pn:'PN tests ar daļiņu skaitītāju PNC nano.',k:'Dūmainības mērījums pēc k-vērtības.',e:'2013. gada auto: precizējiet pa tālruni.',open:'Atvērts',closed:'Slēgts'},en:{pn:'PN test with the PNC nano particle counter.',k:'Smoke measurement by k-value.',e:'2013 cars: call to check.',open:'Open now',closed:'Closed now'}};
+function yr(){const y=+$('year').value;$('yo').textContent=y;const t=y>2013?['PN','',TX[lang].pn]:y<2013?['K',' k',TX[lang].k]:['PN / K','',TX[lang].e];
+ $('rt').innerHTML=`<span class="tag${t[1]}">${t[0]}</span>`;$('rt').append(t[2])}
+$('year').addEventListener('input',yr);
+function now(){const d=new Date(),w=d.getDay(),m=d.getHours()*60+d.getMinutes(),o=w>=1&&w<=5&&m>=480&&m<1020;$('now').innerHTML=o?`<span class="now">● ${TX[lang].open}</span>`:`<span style="color:#888">● ${TX[lang].closed}</span>`}
+function setLang(l){lang=l;document.documentElement.lang=l;$('lv').setAttribute('aria-pressed',l==='lv');$('en').setAttribute('aria-pressed',l==='en');
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.lv===undefined)el.dataset.lv=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.lv});
+ document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.lvPh===undefined)el.dataset.lvPh=el.placeholder;el.placeholder=l==='en'?el.dataset.enPh:el.dataset.lvPh});
+ grid();yr();now()}
+$('lv').onclick=()=>setLang('lv');$('en').onclick=()=>setLang('en');
+grid();yr();now();mark();
+}
+</script>
+</body>
+</html>
