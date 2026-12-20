@@ -1,0 +1,43 @@
+#consult{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;text-align:left;min-width:0}
+dialog #consult h2{margin:0;line-height:1.26;font-size:clamp(22px,3vw,34px);letter-spacing:.045em;overflow-wrap:anywhere}
+#consult p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
+#consult label,#consult small,#consult .privacy{display:block;font:inherit;font-size:14px;line-height:1.55}
+#consult small,#consult .privacy{font-size:13px;color:#56524c;overflow-wrap:anywhere}
+#consult :is(textarea,input[type=text]){width:100%;margin-top:5px;border:1px solid #a7a299;background:#fff9;color:inherit;padding:10px 12px;border-radius:0;font:inherit;font-size:16px;line-height:1.45;display:block;resize:vertical}
+#consult ::placeholder{color:#736d66;opacity:1}
+#consult :focus-visible,#consult .pick:focus-within{outline:2px solid currentColor;outline-offset:3px}
+#consult .attachments,#consult .channels,#consult .draft,#consult .previews{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#consult .pick{display:inline-flex;align-items:center;position:relative;cursor:pointer;padding:9px 14px;min-height:44px;border:1px solid var(--ink)}
+#consult .pick:hover{background:#e8e5de}
+#consult input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#consult .previews:empty,#consult [hidden],#consult [role=status]:empty{display:none}
+#consult .previews{margin:14px 0 0;gap:8px}
+#consult .previews button{position:relative;width:min(100px,30%);aspect-ratio:1/1}
+#consult .previews img{width:100%;height:100%;object-fit:cover}
+#consult .previews span{position:absolute;top:0;right:0;background:#201f1def;color:white;width:30px;height:30px;line-height:30px;font-size:21px}
+#consult label.approval{display:flex;align-items:flex-start;gap:12px}
+#consult input[type=checkbox]{accent-color:var(--ink);width:20px;height:20px;flex:none;margin:1px 0}
+#consult .channels>*{flex:1 1 43%;min-height:46px;padding:12px 10px;font-size:14px;justify-content:center;line-height:1.4;border:1px solid var(--ink);text-align:center;overflow-wrap:anywhere}
+#consult .channels>*:only-child,#consult .channels>[data-send]{flex-basis:100%}
+#consult .channels button:not(.btn):hover{background:#e8e5de;color:var(--ink)}
+#consult .draft{justify-content:space-between;border-top:1px solid var(--line);gap:4px;padding-top:8px}
+#consult .draft small{flex:1 1 240px}
+#consult .draft button{text-decoration:underline;text-underline-offset:4px;font-size:13px;min-height:44px}
+#consult [role=status]{color:#8e2c1a;font-size:14px}
+#consult details{margin:0;border:0}
+#consult summary{font-size:14px;letter-spacing:normal;text-transform:none;padding:10px 0}
+#consult details>*+*{margin:8px 0}
+#consult button:disabled{opacity:.6;cursor:progress}
+@media(max-width:480px){#consult{gap:15px}#consult .channels{gap:8px}#consult .channels>*{font-size:13px}}
+#consult small:before{display:none}
+#consult small{letter-spacing:normal;font-weight:400;text-transform:none}
+#consult .privacy{justify-self:start;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-align:left;margin-top:-12px}
+#consult .channels+small,#consult [data-native] small{margin-top:8px}
+#consult .channels .btn{letter-spacing:normal;text-transform:none}
+#consult .channels .btn:hover{border-color:currentColor}
+#consult .pick, #consult .approval{cursor:pointer}
+#consult .previews button{min-height:44px}
+#consult [data-notice]{scroll-margin-top:55px}
+#consult .previews img{display:block}
+#consult .approval span{flex:1}
+#consult .btn:disabled{opacity:.55}
