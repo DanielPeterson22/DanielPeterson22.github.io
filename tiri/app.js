@@ -17,7 +17,11 @@ function privacy(){
 function toggleMenu(show=$('#menu').hidden){
  $('#menu').hidden=!show;$('.burger').setAttribute('aria-expanded',show)
 }
-$('#menu').addEventListener('click',()=>toggleMenu(false))
+$('#menu').addEventListener('click',e=>{
+ if(e.target.closest('button')) modal.addEventListener('close',()=>$('.burger').focus({preventScroll:true}),{once:true})
+ toggleMenu(false)
+})
+matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)toggleMenu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menu').hidden){toggleMenu(false);$('.burger').focus()}})
 for(const type of ['click','focusin'])document.addEventListener(type,e=>{if(!e.target.closest('header'))toggleMenu(false)})
 const sync=()=>$('header').classList.toggle('solid',scrollY>35)
@@ -28,12 +32,6 @@ document.querySelectorAll('.lang a').forEach(a=>a.onclick=e=>{
  a.hash=anchor?anchor.id:location.hash;try{sessionStorage.setItem('tiriLangFocus','1')}catch{}}
 })
 try{if(sessionStorage.getItem('tiriLangFocus')){addEventListener('pageshow',()=>$('.lang [aria-current]').focus({preventScroll:true}),{once:true});sessionStorage.removeItem('tiriLangFocus')}}catch{}
-document.querySelectorAll('.serviceGrid details').forEach(d=>d.ontoggle=()=>{
- if(!d.open)return
- const photo=d.querySelector('img')
- if(photo.srcset)$('#scene').srcset=photo.srcset;else $('#scene').removeAttribute('srcset');$('#scene').src=photo.src;$('#scene').alt=photo.alt
- if(d.getBoundingClientRect().top<65)d.scrollIntoView({block:'start'})
-})
 document.querySelectorAll('[data-map]').forEach((a,i)=>a.onclick=()=>{
  const title=a.closest('article').querySelector('h3').textContent
  openPanel(`<h2>${title}</h2><iframe title="${title}" referrerpolicy="no-referrer-when-downgrade" src="${maps[i].replace('!1sru!2slv','!1s'+document.documentElement.lang+'!2slv')}" allowfullscreen></iframe>${a.nextElementSibling.outerHTML}`)

@@ -4,7 +4,7 @@ const priceListUI = (() => {
   const families = [[0,2,1],[3,4,5,6],[7,8],[9,10]];
   const prefix = '#prices';
   const isPrice = () => /^#prices(?:[/?]|$)/.test(location.hash);
-  let onLeave, previousHash = '';
+  let onLeave, lastQuery = '', lastKind = '', lastOrder = '';
   const plain = s => String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
   const words = s => plain(s).match(/[\p{L}\p{N}]+/gu) || [];
   const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -12,7 +12,7 @@ const priceListUI = (() => {
   const groups = [
     /^(ugg|угг|уги$|угги|югг)/, /^(дублен|дублён|shearling|plikad)/,
     /^(куртк|курточ|кожанк|jacket|virsjak|jak[auo]|jak$)/, /^(пуховик|дутик|puffer)/,
-    /^(пальто|полупальто|coat[s]?$|pusmetel|metel)/, /^(кожан|кож[аиуе]|кож$|leather|ad[au]s?$)/,
+    /^(пальт|полупальт|coat[s]?$|pusmetel|metel)/, /^(кожан|кож[аиуе]|кож$|leather|ad[au]s?$)/,
     /^(замш|suede|zams)/, /^(мех|шуб|полушуб|fur$|kazok|puskazok)/,
     /^(сум|дамск|handbag|purse|bag[s]?$|som[au]|rokassom)/, /^(рюкзак|backpack|mugursom)/,
     /^(ботин|полусапог|сапог|boot|puszabak|zabak)/, /^(обув|туф|shoe|footwear|apav|kurp)/,
@@ -44,7 +44,7 @@ const priceListUI = (() => {
     if (/sleeping bag/i.test(item)) tags.push('sleeping');
     if (i===0 && !/suede/i.test(item)) tags.push('leather');
     if (i===2 && /boots|sandals/i.test(item)) tags.push('footwear');
-    if (/down (jacket|coat)/i.test(item)) tags.push('пуховик');
+    if (/down jacket/i.test(item)) tags.push('пуховик puffer');
     if (/смена цвета/.test(item)) tags.push('dyeing');
     if (/Ski jacket or trousers/i.test(item)) return [t('Kalnu slēpošanas bikses','Горнолыжные брюки','Ski trousers'), amount(row[3]), words('ski trousers горнолыжные брюки kalnu slēpošanas bikses dry cleaning')];
     const value = /Ski jacket$/i.test(row[2]) ? null : amount(row[3]);
@@ -57,18 +57,75 @@ const priceListUI = (() => {
     const formatted=raw.replace(/\.00\b/g,'').replaceAll('.',L===2?'.':',');
     return formatted+' €';
   }
-  function match(query, fields) {
-    return query.every(q => {
+  // Distinguish a quote for a sofa from a tariff for washing its loose cover.
+  function queryFor(text) {
+    const price=plain(text).match(/^(?:(до|lidz|up to|от|no|from|<=|>=)\s*)?(?:€\s*)?(\d+(?:[,.]\d{1,2})?)\s*(?:€|eur|евро)?$/);
+    const query=tokens(text);
+    const has=sample=>query.some(q=>aliases(q)===aliases(sample));
+    const sofa=(has('sofa') || query.some(q=>['диван','дивана','divans'].some(w=>near(q,w)))) && !/чех|cover|parvalk/.test(plain(text));
+    const cleaning=has('clean');
+    const shoe=has('shoe') || /кроссов|sneaker|trainer|botas/.test(plain(text));
+    const repair=/ремонт|почин|repair|remont|labosana/.test(plain(text));
+    const generic=cleaning && query.every(q=>aliases(q)===aliases('clean')) && /хим|kimisk|dry/.test(plain(text));
+    return {budget:price?.[1],price:price?Number(price[2].replace(',','.')):null,query,sofa,cleaning,shoe,repair,generic,bag:has('bag')};
+  }
+  function numeric(value) {
+    return !value || value.includes('%') ? null : parseFloat(value.replace(',','.'));
+  }
+  // Accept a single missing, inserted, swapped or substituted letter on long words.
+  function near(a,b) {
+    if(a.length<5 || Math.abs(a.length-b.length)>1 || /\d/.test(a))return false;
+    let i=0;
+    while(i<a.length && a[i]===b[i])i++;
+    if(a.length===b.length)return a.slice(i+1)===b.slice(i+1) ||
+      (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
+    return a.length>b.length ? a.slice(i+1)===b.slice(i) : b.slice(i+1)===a.slice(i);
+  }
+  function score(criteria, [name,value,fields], id, approximate) {
+    const {query,price,sofa,generic}=criteria;
+    if(price!==null){
+      const min=numeric(value);
+      const max=value && value.includes('–')?numeric(value.split('–')[1]):min;
+      if(min===null)return -1;
+      if(criteria.budget)return (/^(до|lidz|up to|<=)$/.test(criteria.budget)? max<=price : min>=price)?10:-1;
+      return price>=min && price<=max ? (min===max?10:5) : -1;
+    }
+    if(criteria.repair || !query.length || (sofa && id===6) || (generic && ![3,4,5,6].includes(id)))return -1;
+    if(generic)return id===4?10:5;
+    let result=0;
+    const direct=words(name);
+    for(const q of query){
       const alias=aliases(q);
-      return fields.some(field => field===q || (q.length>=2 && field.startsWith(q)) || (alias>=0 && aliases(field)===alias));
-    });
+      if(direct.includes(q))result+=12;
+      else if(fields.includes(q))result+=9;
+      else if(q.length>=2 && fields.some(field=>field.startsWith(q)))result+=7;
+      else if(alias>=0 && fields.some(field=>aliases(field)===alias))result+=5;
+      else if(approximate && fields.some(field=>near(q,field)))result++;
+      else return -1;
+    }
+    // Prefer everyday cleaning to specialist leather work for unspecified garments.
+    if([3,4].includes(id) && !query.some(q=>aliases(q)===aliases('leather')))result+=8;
+    if(id===2 && criteria.shoe && /^(Туфли|Kurpes|Shoes)/i.test(name))result+=8;
+    if(sofa && id===10)result+=20;
+    return result+(direct.join(' ')===query.join(' ')?20:0);
+  }
+  function suggestion({sofa,shoe,repair,cleaning,bag}){
+    if(repair)return t('Par šūšanu un remontu jautājiet pieņemšanas punktā Kr. Barona ielā 29/2.','О пошиве и ремонте уточните в пункте на Kr. Barona iela 29/2.','Ask the team at Kr. Barona iela 29/2 about tailoring and repairs.');
+    if(sofa)return t('Cenrādī ir ādas dīvānu krāsošana. Par tīrīšanu jautājiet meistaram.','В прайсе есть покраска кожаных диванов. Возможность чистки уточните у мастера.','We list dyeing for leather sofas. Please ask about cleaning separately.');
+    if(shoe)return t('Apavu krāsošanai un UGG tīrīšanai ir atsevišķas cenas. Par citiem apaviem jautājiet meistaram.','Есть отдельные цены на покраску обуви и чистку угг. По другим видам ухода уточните у мастера.','We list shoe dyeing and UGG cleaning. Ask us about other types of care.');
+    if(bag && cleaning)return t('Somas tīrīšanas cenu nosakām pēc apskates. Cenrādī norādīta tikai krāsošana.','Цену чистки сумки уточнит мастер после осмотра. В прайсе указана только покраска.','We quote bag cleaning after inspection. Only dyeing is listed.');
+    return t('Meklējiet pēc izstrādājuma nosaukuma vai jautājiet meistaram.','Укажите название вещи или спросите мастера.','Try an item name or ask the workshop.');
   }
   function syncHash(hash) {
     try { history.replaceState(history.state,'',location.pathname+location.search+hash); } catch {}
   }
-  function open(which=-1) {
-    if(onLeave) onLeave();
-    if (!isPrice()) previousHash=location.hash;
+  function open(which=-1,fromLink=false) {
+    if(onLeave) onLeave(true);
+    if (!fromLink && !isPrice()) {
+      try {history.pushState({tiriPrice:true},'',prefix)}catch{}
+    }
+    const restore=which===-1 && (!fromLink || (history.state?.tiriPrice && location.hash===prefix));
+    if(restore && lastQuery)which=lastQuery;
     let selected = Number.isInteger(which) && keys[which] ? which : -1;
     const catalog=prices.map(([name,items],i)=>({id:i,name:name[L],items:items.map(item=>record(item,i))}));
     const title=t('Cenrādis','Прайс-лист','Price list');
@@ -82,15 +139,26 @@ const priceListUI = (() => {
           <div class="pt-search">
             <input id="query" type="search" enterkeyhint="search" maxlength="100" autocomplete="off" spellcheck="false"
               aria-label="${t('Meklēt pakalpojumu','Поиск по прайсу','Search prices')}" aria-controls="rows"
-              placeholder="${t('Piemēram, UGG vai ādas jaka','Например, угги или куртка','Try UGG or leather jacket')}">
+              placeholder="${t('Prece vai cena, €','Вещь или цена, €','Item or price, €')}">
             <button type="button" class="pt-reset" hidden>${t('Notīrīt','Сбросить','Clear')}</button>
           </div>
         </div>
         <div class="pt-body" tabindex="0" role="region" aria-label="${title}">
           <details class="pt-info">
-            <summary>${t('Piemaksas, atlaides un termiņi','Доплаты, скидки и сроки','Surcharges, discounts and timing')}</summary>
+            <summary>${t('Piemaksas līdz 50%, atlaides un termiņi','Доплаты до 50%, скидки и сроки','Surcharges up to 50%, discounts and timing')}</summary>
             <ul>${notes[L].split(/\.\s+/).map(line=>'<li>'+escape(line.replace(/\.$/,''))+'.</li>').join('')}</ul>
           </details>
+          <div class="pt-filters">
+            <select class="pt-kind" aria-label="${t('Pakalpojums','Вид обработки','Treatment')}">
+              <option value="">${t('Visi pakalpojumi','Все услуги','All services')}</option>
+              ${['clean','dye','laundry','iron','waterproof'].map((v,i)=>'<option value="'+v+'">'+t(['Tīrīšana','Krāsošana','Mazgāšana','Gludināšana','Impregnēšana'],['Чистка','Покраска','Стирка','Глажка','Пропитка'],['Cleaning','Dyeing','Laundry','Pressing','Waterproofing'])[i]+'</option>').join('')}
+            </select>
+            <select class="pt-order" aria-label="${t('Kārtot','Сортировка','Sort')}">
+              <option value="">${t('Pēc atbilstības','По соответствию','Best match')}</option>
+              <option value="1">${t('Lētākie vispirms','Сначала дешевле','Lowest price')}</option>
+              <option value="-1">${t('Dārgākie vispirms','Сначала дороже','Highest price')}</option>
+            </select>
+          </div>
           <div class="pt-summary" aria-live="polite" aria-atomic="true"></div>
           <div class="pt-related"></div>
           <div id="rows"></div>
@@ -107,13 +175,17 @@ const priceListUI = (() => {
     modal.setAttribute('aria-labelledby','pt-title');
     const close=modal.querySelector('.close');
     if(close){get('.pt-top').append(close);close.focus({preventScroll:true});}
-    let path='',timer;
-    const leave=()=>{
+    let path='',timer,active=selected;
+    const kind=get('.pt-kind'),order=get('.pt-order');
+    const leave=(replacing=false)=>{
       clearTimeout(timer);
       modal.removeEventListener('close',leave);
       if(label)modal.setAttribute('aria-labelledby',label);
       else modal.removeAttribute('aria-labelledby');
-      if(isPrice())syncHash(previousHash);
+      if(replacing!==true && isPrice()){
+        if(history.state?.tiriPrice)history.back();
+        else syncHash('');
+      }
       onLeave=null;
     };
     onLeave=leave;
@@ -135,52 +207,83 @@ const priceListUI = (() => {
       }catch{window.prompt(copy,u.href)}
     };
     get('.pt-ask').onclick=()=>{
-      const subject=input.value.trim()||get('#rows details[open] summary')?.textContent||'';
+      const subject=[kind.value?kind.selectedOptions[0].textContent:'',input.value.trim()||catalog[active]?.name].filter(Boolean).join(' · ');
       leave();consult('personal',subject)
     };
     function draw(){
-      const text=input.value.trim(),query=tokens(text),search=!!text;
+      const text=input.value.trim();
+      const search=!!(text||kind.value||order.value);
+      const criteria=queryFor(text);
+      const filter=kind.value;
+      if(filter==='clean')criteria.cleaning=true;
       const family=families.find(set=>set.includes(selected))||[];
       const ids=selected>=0&&!search ? [selected,...family.filter(i=>i!==selected)] : catalog.map(c=>c.id);
-      const subset=ids.map(i=>catalog[i]).map(c=>({...c,items:search ? c.items.filter(r=>match(query,r[2])) : c.items})).filter(c=>c.items.length);
+      const collect=approx=>ids.map(id=>{
+        const category=catalog[id];
+        const items=category.items.filter(row=>!filter || row[2].some(field=>aliases(field)===aliases(filter)))
+          .map(row=>({row,rank:text?score(criteria,row,id,approx):0}))
+          .filter(v=>v.rank>=0).sort((a,b)=>b.rank-a.rank);
+        return {...category,rank:items[0]?.rank,items:items.map(v=>v.row)};
+      }).filter(c=>c.items.length);
+      let subset=collect(false);
+      const fuzzy=!subset.length && criteria.query.some(q=>q.length>=5) && !criteria.repair;
+      if(fuzzy)subset=collect(true);
+      if(search)subset.sort((a,b)=>b.rank-a.rank);
+      active=search?-1:selected;
+      lastQuery=text;
+      lastKind=filter;
+      lastOrder=order.value;
       const count=subset.reduce((n,c)=>n+c.items.length,0);
       reset.hidden=!search;
-      get('.pt-summary').textContent=search ? (count?t('Atrasti pakalpojumi','Найдено услуг','Matching services')+' · '+count:t('Precīza tarifa nav','Точного тарифа нет','No exact price listed')):'';
+      get('.pt-summary').textContent=search ? (count?(fuzzy?t('Līdzīgi rezultāti','Похожие результаты','Similar matches'):t('Atrasti pakalpojumi','Найдено услуг','Matching services'))+' · '+count:t('Precīza tarifa nav','Точного тарифа нет','No exact price listed')):'';
       get('.pt-related').innerHTML=selected>=0&&!search?
         '<button type="button" data-pt="-1">'+all+'</button>'+family.filter(i=>i!==selected).map(i=>'<button type="button" data-pt="'+i+'">'+escape(catalog[i].name)+'</button>').join(''):'';
-      const noBagPrice=query.some(q=>aliases(q)===aliases('bag')) && query.some(q=>aliases(q)===aliases('clean'));
-      rows.innerHTML=subset.map(c=>`
+      const rowHTML=([name,value],label='')=>`
+        <div class="row"><span>${label?'<small>'+escape(label)+'</small>':''}<span class="pt-name">${escape(name)}</span></span>${value===null?
+          '<button type="button" class="pt-confirm">'+t('Precizēt','Уточнить','Ask us')+'</button>':
+          '<strong>'+escape(value)+'</strong>'}</div>`;
+      rows.innerHTML=(order.value ? subset.flatMap(c=>c.items.map(row=>({row,label:c.name,n:numeric(row[1])})))
+        .sort((a,b)=>a.n===null?Number(b.n!==null):b.n===null?-1:(a.n-b.n)*Number(order.value))
+        .map(r=>rowHTML(r.row,r.label)).join('') : subset.map(c=>`
         <details id="cat${c.id}" data-cat="${c.id}" ${search||c.id===selected?'open':''}>
           <summary>${escape(c.name)}</summary>
-          ${c.items.map(([name,value])=>`
-            <div class="row"><span>${escape(name)}</span>${value===null?
-              '<button type="button" class="pt-confirm">'+t('Precizēt','Уточнить','Ask us')+'</button>':
-              '<strong>'+escape(value)+'</strong>'}</div>`).join('')}
-        </details>`).join('') || `
-        <p class="pt-empty">${noBagPrice ?
-          t('Somas tīrīšanas cenu nosakām pēc apskates. Cenrādī norādīta tikai krāsošana.','Цену чистки сумки уточнит мастер после осмотра. В прайсе указана только покраска.','We quote bag cleaning after inspection. Only dyeing is listed.') :
-          t('Mēģiniet meklēt pēc izstrādājuma nosaukuma vai nosūtiet foto aptuvenam vērtējumam.','Попробуйте название вещи или отправьте фото для предварительной оценки.','Try an item name or send a photo for an estimate.')}</p>
+          ${c.items.map(row=>rowHTML(row)).join('')}
+        </details>`).join('')) || `
+        <p class="pt-empty">${text && !criteria.query.length && criteria.price===null?t('Ievadiet izstrādājumu vai summu eiro.','Введите название вещи или сумму в евро.','Enter an item or an amount in euros.'):suggestion(criteria)}</p>
         <button type="button" class="pt-all" data-pt="-1">${all}</button>`;
       body.scrollTop=0;
-      setPath(search?'?q='+encodeURIComponent(text):selected>=0?'/'+keys[selected]:'');
+      const params=new URLSearchParams();
+      if(text)params.set('q',text);
+      if(filter)params.set('kind',filter);
+      if(order.value)params.set('order',order.value);
+      setPath(search?'?'+params:selected>=0?'/'+keys[selected]:'');
     }
     body.onclick=event=>{
       const pick=event.target.closest('button[data-pt]');
       if(pick){
         selected=Number(pick.dataset.pt);
-        input.value='';
+        input.value=kind.value=order.value='';
         draw();
         (get('#cat'+selected+' summary')||get('#rows summary')).focus({preventScroll:true});
-      }else if(event.target.closest('.pt-confirm')){const name=event.target.closest('.row').querySelector('span').textContent;leave();consult('personal',name)}
+      }else if(event.target.closest('.pt-confirm')){const name=event.target.closest('.row').querySelector('.pt-name').textContent;leave();consult('personal',name)}
       const summary=event.target.closest('#rows summary');
-      if(summary && !input.value.trim()){
+      if(summary && !input.value.trim() && !kind.value){
         const item=summary.parentElement;
-        setPath(item.open?'':'/'+keys[item.dataset.cat]);
+        active=item.open?-1:Number(item.dataset.cat);
+        setPath(item.open?'':'/'+keys[active]);
       }
     };
-    input.oninput=draw;
-    input.onkeydown=e=>{if(e.key==='Enter') input.blur()};
-    reset.onclick=()=>{input.value='';selected=-1;draw();input.focus()};
+    kind.onchange=order.onchange=input.oninput=draw;
+    input.onkeydown=e=>{if(e.key==='Enter')input.blur();if(e.key==='Escape'){e.preventDefault();modal.close()}};
+    reset.onclick=()=>{input.value=kind.value=order.value='';selected=-1;draw();input.focus()};
+    if(restore){
+      kind.value=lastKind;
+      order.value=lastOrder;
+    }else if(fromLink){
+      const params=new URLSearchParams(location.hash.split('?')[1]||'');
+      kind.value=params.get('kind')||'';
+      order.value=params.get('order')||'';
+    }
     if(typeof which==='string')input.value=which.slice(0,100);
     draw();
   }
@@ -191,7 +294,7 @@ const priceListUI = (() => {
     }
     const [slug,query]=location.hash.slice(prefix.length).split('?');
     const q=new URLSearchParams(query).get('q');
-    open(q||keys.indexOf(slug.slice(1)));
+    open(q||keys.indexOf(slug.slice(1)),true);
     return true;
   }
   return {open,route};

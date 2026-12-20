@@ -41,3 +41,26 @@ dialog #consult h2{margin:0;line-height:1.26;font-size:clamp(22px,3vw,34px);lett
 #consult .previews img{display:block}
 #consult .approval span{flex:1}
 #consult .btn:disabled{opacity:.55}
+dialog:has(#consult){position:fixed;width:min(570px,94vw);padding:clamp(20px,4vw,40px);background:#faf9f5;color:#241f1b}
+dialog:has(#consult)>.close{position:absolute;inset:8px 8px auto auto;float:none;background:none;line-height:1;font-size:23px}
+dialog:has(#consult)>.close:focus:not(:focus-visible){outline:0}
+dialog #consult h2{font-family:var(--display,serif);font-size:clamp(30px,4vw,43px);font-weight:500;line-height:1.04;letter-spacing:-.03em;padding-right:24px;text-transform:none;text-wrap:balance}
+#consult .orderSpecs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#consult .orderSpecs label{min-width:0}
+#consult .via p{font-size:14px;margin:0 0 12px}
+#consult .via small{display:flex;justify-content:space-between;align-items:center;gap:0 10px;flex-wrap:wrap}
+#consult .via a{display:inline-flex;align-items:center;min-height:44px}
+#consult .via a:hover{text-decoration:underline}
+#consult .draft{padding:0;gap:0 8px;margin-top:-10px}
+#consult .draft button{margin:0;color:#504b44}
+#consult .channels+small{margin:0}
+#consult .channels button{font-size:15px;letter-spacing:normal;text-transform:none}
+#consult .channels button.btn{background:#241f1b;color:white}
+#consult .channels button.btn:hover{background:#483b32}
+#consult :is(textarea,input[type=text]){background:white;border-color:#aaa49a;min-width:0}
+@media(max-width:370px){#consult .draft button{font-size:12px}#consult .orderSpecs{grid-template-columns:auto}#consult .channels button{font-size:14px}}
+#consult .shareOption{border-top:1px solid var(--line);margin-top:-10px}
+#consult .shareOption summary{min-height:44px}
+#consult .shareOption[open]{margin-bottom:10px}
+dialog:has(#consult)>.close:focus-visible{outline:1px solid #736d66;outline-offset:-6px;border-radius:50%}
+dialog #consult h2{padding-right:34px}

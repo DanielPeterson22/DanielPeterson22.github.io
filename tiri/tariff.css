@@ -5,14 +5,14 @@
   overflow:hidden; max-height:94vh; max-height:94dvh;
 }
 #tariff {
-  --edge:clamp(20px,4vw,42px); --muted:#665d50; --rule:#dbd5cb;
+  --edge:clamp(20px,4vw,42px); --muted:#605a53; --rule:#dbd5cb;
   display:grid; grid-template-rows:auto minmax(0,1fr) auto;
   height:min(850px,92vh); height:min(850px,92dvh);
   line-height:1.55; text-align:left; font-size:15px;
 }
 #tariff [hidden]{display:none!important}
 #tariff .pt-top{position:relative;padding:26px var(--edge) 18px;border-bottom:1px solid var(--rule)}
-#tariff #pt-title{font:500 clamp(20px,3vw,30px)/1.22 'Work Sans Variable','Manrope Variable',sans-serif;letter-spacing:.07em;margin:0 45px 20px 0;text-transform:uppercase}
+#tariff #pt-title{font:500 clamp(30px,4vw,42px)/1.14 var(--display,serif);letter-spacing:-.025em;margin:0 45px 20px 0;text-transform:none}
 #tariff .close{position:absolute;inset:calc(26px - 6px) calc(var(--edge) - 9px) auto auto;float:none;margin:0;display:grid;place-items:center;width:44px;height:44px;line-height:1;background:transparent}
 #tariff .pt-search{display:flex;align-items:center;min-width:0;background:#fff;border:1px solid #afa593}
 #tariff .pt-search:focus-within{border-color:currentColor;box-shadow:0 0 0 1px currentColor}
@@ -21,12 +21,12 @@
 #tariff #query::placeholder{color:#766d62;opacity:1}
 #tariff .pt-body{overflow:auto;overscroll-behavior:contain;padding:0 var(--edge) 24px;min-width:0;scroll-padding-block:12px}
 #tariff button:focus-visible,#tariff .pt-body:focus-visible,#tariff summary:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-#tariff .pt-body:focus-visible{outline-color:#887550}
+#tariff .pt-body:focus-visible{outline-color:var(--ink,#241f1b)}
 #tariff details{border:0;border-bottom:1px solid var(--rule);margin:0;padding:0}
 #tariff summary{font-family:inherit;text-transform:none;text-align:left;display:flex;align-items:center;gap:14px;line-height:1.32;font-size:clamp(16px,2.4vw,20px);padding:17px 0;letter-spacing:0;font-weight:450;overflow-wrap:anywhere;cursor:pointer}
 #tariff summary::after{content:'';margin-left:auto;flex:0 0 16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat, linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
 #tariff details[open]>summary::after{background-size:100% 1px,0 0}
-#tariff details[open]>summary{color:#735222}
+#tariff details[open]>summary{color:var(--ink,#241f1b)}
 #tariff .pt-info summary{font-size:14px;letter-spacing:.01em;color:var(--muted);padding:15px 0}
 #tariff .pt-info ul{margin:0 0 16px;padding:0 0 0 1.2em;list-style:disc;color:var(--muted);font-size:14px}
 #tariff .pt-info li+li{margin-top:7px}
@@ -48,7 +48,7 @@
   #tariff{height:100%;--edge:clamp(16px,5vw,24px)}
   #tariff .pt-top{padding:calc(18px + env(safe-area-inset-top)) var(--edge) 12px}
   #tariff .close{top:calc(8px + env(safe-area-inset-top))}
-  #tariff #pt-title{font-size:21px;margin-bottom:16px}
+  #tariff #pt-title{font-size:30px;margin-bottom:16px}
   #tariff #query{padding:10px}
   #tariff .pt-info summary{padding:12px 0;font-size:13px}
   #tariff .row{font-size:14px;gap:10px}
@@ -64,4 +64,18 @@
   #tariff #query{padding:9px}
   #tariff .pt-footer{padding:5px var(--edge)}
   #tariff .pt-footer .btn{min-height:42px;padding-block:5px}
+}
+
+#tariff .pt-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:9px 0}
+#tariff .pt-filters select{display:block;width:100%;margin:0;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;font:inherit;font-size:16px;color:inherit;min-height:44px;cursor:pointer;padding:0}
+#tariff .row small{display:block;font:inherit;font-size:13px;margin:0 0 2px;color:var(--muted);letter-spacing:0;text-transform:none}
+#tariff .pt-top .close{border:0}
+#tariff .pt-order{text-align:right}
+#tariff .pt-summary:not(:empty){margin-top:14px}
+@media(max-width:540px){
+  #tariff .pt-filters{gap:6px;grid-template-columns:40fr 60fr;margin:4px 0}
+  #tariff .pt-filters select{font-size:14px}
+}
+@media(max-width:355px){
+  #tariff .pt-filters select{font-size:13px}
 }
