@@ -1,11 +1,11 @@
 /* A fixed title/search area and action bar frame one independent scroll region. */
 #modal:has(#tariff) {
   width:min(760px,calc(100vw - 32px)); max-width:none;
-  padding:0; border:0; background:var(--paper,#faf9f6); color:var(--ink,#211f1a);
+  padding:0; border:0; background:var(--paper,#ffffff); color:var(--ink,#211f1a);
   overflow:hidden; max-height:94vh; max-height:94dvh;
 }
 #tariff {
-  --edge:clamp(20px,4vw,42px); --muted:#605a53; --rule:#dbd5cb;
+  --edge:clamp(20px,4vw,42px); --muted:#505050; --rule:#dadada;
   display:grid; grid-template-rows:auto minmax(0,1fr) auto;
   height:min(850px,92vh); height:min(850px,92dvh);
   line-height:1.55; text-align:left; font-size:15px;
@@ -14,25 +14,25 @@
 #tariff .pt-top{position:relative;padding:26px var(--edge) 18px;border-bottom:1px solid var(--rule)}
 #tariff #pt-title{font:500 clamp(30px,4vw,42px)/1.14 var(--display,serif);letter-spacing:-.025em;margin:0 45px 20px 0;text-transform:none}
 #tariff .close{position:absolute;inset:calc(26px - 6px) calc(var(--edge) - 9px) auto auto;float:none;margin:0;display:grid;place-items:center;width:44px;height:44px;line-height:1;background:transparent}
-#tariff .pt-search{display:flex;align-items:center;min-width:0;background:#fff;border:1px solid #afa593}
+#tariff .pt-search{display:flex;align-items:center;min-width:0;background:#fff;border:1px solid #999999}
 #tariff .pt-search:focus-within{border-color:currentColor;box-shadow:0 0 0 1px currentColor}
 #tariff #query{appearance:none;-webkit-appearance:none;background:transparent;width:100%;min-width:0;flex:1;margin:0;padding:12px 14px;outline:0;border:0;color:inherit;font:inherit;font-size:16px;line-height:1.35}
 #tariff #query::-webkit-search-cancel-button{display:none}
-#tariff #query::placeholder{color:#766d62;opacity:1}
+#tariff #query::placeholder{color:#676767;opacity:1}
 #tariff .pt-body{overflow:auto;overscroll-behavior:contain;padding:0 var(--edge) 24px;min-width:0;scroll-padding-block:12px}
 #tariff button:focus-visible,#tariff .pt-body:focus-visible,#tariff summary:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-#tariff .pt-body:focus-visible{outline-color:var(--ink,#241f1b)}
+#tariff .pt-body:focus-visible{outline-color:var(--ink,#171717)}
 #tariff details{border:0;border-bottom:1px solid var(--rule);margin:0;padding:0}
 #tariff summary{font-family:inherit;text-transform:none;text-align:left;display:flex;align-items:center;gap:14px;line-height:1.32;font-size:clamp(16px,2.4vw,20px);padding:17px 0;letter-spacing:0;font-weight:450;overflow-wrap:anywhere;cursor:pointer}
 #tariff summary::after{content:'';margin-left:auto;flex:0 0 16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat, linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
 #tariff details[open]>summary::after{background-size:100% 1px,0 0}
-#tariff details[open]>summary{color:var(--ink,#241f1b)}
+#tariff details[open]>summary{color:var(--ink,#171717)}
 #tariff .pt-info summary{font-size:14px;letter-spacing:.01em;color:var(--muted);padding:15px 0}
 #tariff .pt-info ul{margin:0 0 16px;padding:0 0 0 1.2em;list-style:disc;color:var(--muted);font-size:14px}
 #tariff .pt-info li+li{margin-top:7px}
 #tariff .pt-summary:not(:empty){font-size:14px;color:var(--muted);margin:22px 0 8px;letter-spacing:.015em}
 #tariff .pt-related:not(:empty){display:flex;gap:0 22px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--rule)}
-#tariff .row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid #e8e4de;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+#tariff .row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid #f4f4f4;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 #tariff .row span{min-width:0}
 #tariff .row strong{white-space:nowrap;letter-spacing:.01em;font-weight:600;font-variant-numeric:tabular-nums}
 #tariff .pt-empty{font-size:16px;line-height:1.6;margin:14px 0 6px}
@@ -79,3 +79,4 @@
 @media(max-width:355px){
   #tariff .pt-filters select{font-size:13px}
 }
+
