@@ -80,3 +80,10 @@
   #tariff .pt-filters select{font-size:13px}
 }
 
+#tariff .pt-item{width:100%;text-align:left;color:inherit}
+#tariff .pt-item:hover,#tariff .pt-item:focus-visible{background:#f4f4f4}
+#tariff .pt-item .pt-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#tariff .pt-related b{font-size:14px;font-weight:600;line-height:1.35}
+#tariff .pt-choice{font:500 14px/1.5 var(--font);padding:10px 12px;color:var(--ink);background:#f4f4f4;margin:8px 0}
+#tariff .pt-choice:focus{outline:1px solid var(--ink)}
+#tariff .pt-footer .btn:focus-visible{outline-color:white}

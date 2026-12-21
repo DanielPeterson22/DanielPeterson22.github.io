@@ -14,24 +14,74 @@ function privacy(){
  <p>${t('Melnraksts paliek lapas atmiņā līdz dzēšanai vai pārlādei. Atverot WhatsApp vai e-pastu, tekstu saņem izvēlētais pakalpojums. Foto pārbaudiet pirms nosūtīšanas. Google karte tiek ielādēta tikai pēc pieprasījuma.','Черновик хранится в памяти страницы до очистки или перезагрузки. При открытии WhatsApp или почты текст передаётся выбранному сервису. Перед отправкой проверьте вложения. Карта Google загружается только по запросу.','Drafts stay in page memory until cleared or reloaded. Opening WhatsApp or email passes text to that service. Check attachments before sending. Google Maps loads only on request.')}</p>
  <p>${t('Lai atsauktu piekrišanu, pieprasītu piekļuvi, labojumus vai dzēšanu un precizētu glabāšanas termiņus, rakstiet mums. Varat arī vērsties Datu valsts inspekcijā.','Для отзыва согласия, доступа к данным, исправления, удаления или уточнения срока хранения напишите нам. Также можно обратиться в Datu valsts inspekcija.','Contact us to withdraw consent, request access, correction or deletion, or ask about retention. You can also contact the Latvian Data State Inspectorate.')}</p></article>`)
 }
-function toggleMenu(show=$('#menu').hidden){
- $('#menu').hidden=!show;$('.burger').setAttribute('aria-expanded',show)
+const menuButton=$('.burger'), mobileMenu=$('#menu'), desktopMenu=$('.desk')
+const navTitle=t('Galvenā izvēlne','Главное меню','Main navigation')
+mobileMenu.setAttribute('aria-label',navTitle)
+desktopMenu.setAttribute('role','navigation')
+desktopMenu.setAttribute('aria-label',navTitle)
+// Tab order follows the visible header, also when the mobile menu is expanded.
+menuButton.after(mobileMenu)
+desktopMenu.querySelector('a').after(desktopMenu.querySelector('button'))
+function toggleMenu(show=mobileMenu.hidden){
+ mobileMenu.hidden=!show
+ menuButton.setAttribute('aria-expanded',String(show))
+ if(show)mobileMenu.scrollTop=0
 }
-$('#menu').addEventListener('click',e=>{
- if(e.target.closest('button')) modal.addEventListener('close',()=>$('.burger').focus({preventScroll:true}),{once:true})
+mobileMenu.addEventListener('click',e=>{
+ if(!e.target.closest('button,a'))return
+ if(e.target.closest('button')) modal.addEventListener('close',()=>menuButton.focus({preventScroll:true}),{once:true})
  toggleMenu(false)
 })
-matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)toggleMenu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menu').hidden){toggleMenu(false);$('.burger').focus()}})
-for(const type of ['click','focusin'])document.addEventListener(type,e=>{if(!e.target.closest('header'))toggleMenu(false)})
+const desktopQuery=matchMedia('(min-width:901px)')
+const switchNav=e=>{if(e.matches)toggleMenu(false)}
+if(desktopQuery.addEventListener)desktopQuery.addEventListener('change',switchNav)
+else desktopQuery.addListener(switchNav)
+document.addEventListener('keydown',e=>{
+ if(mobileMenu.hidden)return
+ if(e.key==='Escape'){toggleMenu(false);menuButton.focus({preventScroll:true})}
+})
+for(const type of ['click','focusin'])document.addEventListener(type,e=>{
+ if(!mobileMenu.hidden && !mobileMenu.contains(e.target) && !menuButton.contains(e.target))toggleMenu(false)
+})
 const sync=()=>$('header').classList.toggle('solid',scrollY>35)
 addEventListener('scroll',sync,{passive:true});sync()
-document.querySelectorAll('.lang a').forEach(a=>a.onclick=e=>{
- if(a.hasAttribute('aria-current'))e.preventDefault()
- else {const anchor=[...document.querySelectorAll('main section[id]')].reverse().find(x=>x.getBoundingClientRect().top<=100)
- a.hash=anchor?anchor.id:location.hash;try{sessionStorage.setItem('tiriLangFocus','1')}catch{}}
+const langNames={lv:'Latviešu',ru:'Русский',en:'English'}
+function activeAnchor(){
+ const top=$('header').getBoundingClientRect().bottom+24
+ // Preserve the selected address even when both branches share the same row.
+ const current=document.getElementById(location.hash.slice(1))
+ if(current?.matches('main article[id], main section[id]')){
+  const bounds=current.getBoundingClientRect()
+  if(bounds.top<=top && bounds.bottom>top)return current.id
+ }
+ const addresses=[...document.querySelectorAll('.places article[id]')]
+ if(addresses.length>1 && addresses[1].offsetTop!==addresses[0].offsetTop){
+  const active=addresses.find(a=>a.getBoundingClientRect().top<=top && a.getBoundingClientRect().bottom>top)
+  if(active)return active.id
+ }
+ const section=[...document.querySelectorAll('main section[id]')].reverse().find(x=>x.getBoundingClientRect().top<=top)
+ return section?.id || ''
+}
+document.querySelectorAll('.lang a').forEach(a=>{
+ a.setAttribute('aria-label',a.textContent.trim()+' · '+langNames[a.lang])
+ a.onclick=e=>{
+  if(a.hasAttribute('aria-current')){e.preventDefault();return}
+  a.hash=activeAnchor()
+  if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+   try{sessionStorage.setItem('tiriLangFocus','1')}catch{}
+  }
+ }
 })
 try{if(sessionStorage.getItem('tiriLangFocus')){addEventListener('pageshow',()=>$('.lang [aria-current]').focus({preventScroll:true}),{once:true});sessionStorage.removeItem('tiriLangFocus')}}catch{}
+document.querySelectorAll('.collection article, .servicePage, .places article').forEach(box=>{
+ const heading=box.querySelector('h3,h1')?.textContent.trim()
+ if(!heading)return
+ box.querySelectorAll('button,.actions a').forEach(control=>{
+  const label=control.textContent.trim()
+  if(label)control.setAttribute('aria-label',label+' · '+heading)
+ })
+})
+document.querySelectorAll('button[onclick^="tariff("],button[onclick^="consult("],button[data-map],button[onclick^="privacy("]').forEach(control=>control.setAttribute('aria-haspopup','dialog'))
 document.querySelectorAll('[data-map]').forEach((a,i)=>a.onclick=()=>{
  const title=a.closest('article').querySelector('h3').textContent
  openPanel(`<h2>${title}</h2><iframe title="${title}" referrerpolicy="no-referrer-when-downgrade" src="${maps[i].replace('!1sru!2slv','!1s'+document.documentElement.lang+'!2slv')}" allowfullscreen></iframe>${a.nextElementSibling.outerHTML}`)

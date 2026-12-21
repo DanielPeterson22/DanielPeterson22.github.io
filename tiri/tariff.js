@@ -4,7 +4,7 @@ const priceListUI = (() => {
   const families = [[0,2,1],[3,4,5,6],[7,8],[9,10]];
   const prefix = '#prices';
   const isPrice = () => /^#prices(?:[/?]|$)/.test(location.hash);
-  let onLeave, lastQuery = '', lastKind = '', lastOrder = '';
+  let onLeave, lastQuery = '', lastKind = '', lastOrder = '', lastScope = -1;
   const plain = s => String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
   const words = s => plain(s).match(/[\p{L}\p{N}]+/gu) || [];
   const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -19,7 +19,7 @@ const priceListUI = (() => {
     /^(химчист|химичес|чист|очист|почист|tiri|iztiri|clean|dry$|kimisk)/,
     /^(покра|перекра|окра|крас|покрас|kr[aā]so|parkras|dye|dying|recolo|colo[u]?r)/,
     /^(тон[и]|tint|tones|tonet)/, /^(пропит|водоот|waterproof|impregn|udensne)/,
-    /^(стир|постир|laundry|wash|mazga)/, /^(глаж|поглад|гладк|iron|press|gludin)/,
+    /^(стир|постир|laundry|wash|mazga)/, /^(глаж|поглад|гладк|утюж|iron|press|gludin)/,
     /^(свад|bridal|wedding|kazu)/, /^(плать|dress|gown|kleit|vakarkleit)/, /^(вечер|evening|vakarkleit)/,
     /^(брюк|штан|trouser|pants|biks)/, /^(рубаш|сороч|shirt|krekl)/,
     /^(лыж|горнолыж|ski$|skiing|slepos)/, /^(штор|curtain|aizkar)/,
@@ -37,6 +37,8 @@ const priceListUI = (() => {
   function record(row, i) {
     const item = row.slice(0,3).join(' ');
     const tags = [metadata[i]];
+    if(i===1 && /shearling/i.test(item)) tags.push('sheepskin овчина aitāda');
+    if(i===1 && /ugg/i.test(item)) tags.push('sheepskin boots');
     if (i===4) tags.push('apģērbu одежда clothing');
     if (i===3) tags.push('virsdrēbes верхняя одежда outerwear');
     if (i===6) tags.push('mājas tekstils домашний текстиль household textile');
@@ -59,15 +61,18 @@ const priceListUI = (() => {
   }
   // Distinguish a quote for a sofa from a tariff for washing its loose cover.
   function queryFor(text) {
-    const price=plain(text).match(/^(?:(до|lidz|up to|от|no|from|<=|>=)\s*)?(?:€\s*)?(\d+(?:[,.]\d{1,2})?)\s*(?:€|eur|евро)?$/);
-    const query=tokens(text);
+    // Strip just the price clause; keep garment words on either side.
+    // Avoid interpreting dimensions and quantities as standalone prices.
+    const normalized=plain(text);
+    const price=normalized.match(/(?:^|\s)(?:(до|lidz|up\s+to|от|no|from|<=|>=|under|below|over|above|<|>|≤|≥)\s*)?(?:€\s*)?(\d+(?:[,.]\d{1,2})?)\s*(?:€|eur|евро|eiro|euros?)?(?=\s|$)/u);
+    const query=tokens(price?normalized.replace(price[0],' '):normalized);
     const has=sample=>query.some(q=>aliases(q)===aliases(sample));
     const sofa=(has('sofa') || query.some(q=>['диван','дивана','divans'].some(w=>near(q,w)))) && !/чех|cover|parvalk/.test(plain(text));
     const cleaning=has('clean');
     const shoe=has('shoe') || /кроссов|sneaker|trainer|botas/.test(plain(text));
-    const repair=/ремонт|почин|repair|remont|labosana/.test(plain(text));
+    const repair=/ремонт|пошив|почин|repair|remont|labosana/.test(plain(text));
     const generic=cleaning && query.every(q=>aliases(q)===aliases('clean')) && /хим|kimisk|dry/.test(plain(text));
-    return {budget:price?.[1],price:price?Number(price[2].replace(',','.')):null,query,sofa,cleaning,shoe,repair,generic,bag:has('bag')};
+    return {budget:price?.[1]?.replace(/\s+/g,' '),price:price?Number(price[2].replace(',','.')):null,query,sofa,cleaning,shoe,repair,generic,bag:has('bag')};
   }
   function numeric(value) {
     return !value || value.includes('%') ? null : parseFloat(value.replace(',','.'));
@@ -83,16 +88,22 @@ const priceListUI = (() => {
   }
   function score(criteria, [name,value,fields], id, approximate) {
     const {query,price,sofa,generic}=criteria;
+    let result=0;
     if(price!==null){
       const min=numeric(value);
       const max=value && value.includes('–')?numeric(value.split('–')[1]):min;
       if(min===null)return -1;
-      if(criteria.budget)return (/^(до|lidz|up to|<=)$/.test(criteria.budget)? max<=price : min>=price)?10:-1;
-      return price>=min && price<=max ? (min===max?10:5) : -1;
+      const op=criteria.budget;
+      const inBudget = !op ? price>=min && price<=max :
+        /^(до|lidz|up to|<=|≤)$/.test(op) ? max<=price :
+        /^(under|below|<)$/.test(op) ? max<price :
+        /^(over|above|>)$/.test(op) ? min>price : min>=price;
+      if(!inBudget)return -1;
+      result=!op && min===max?10:5;
+      if(!query.length)return result;
     }
     if(criteria.repair || !query.length || (sofa && id===6) || (generic && ![3,4,5,6].includes(id)))return -1;
     if(generic)return id===4?10:5;
-    let result=0;
     const direct=words(name);
     for(const q of query){
       const alias=aliases(q);
@@ -107,7 +118,14 @@ const priceListUI = (() => {
     if([3,4].includes(id) && !query.some(q=>aliases(q)===aliases('leather')))result+=8;
     if(id===2 && criteria.shoe && /^(Туфли|Kurpes|Shoes)/i.test(name))result+=8;
     if(sofa && id===10)result+=20;
-    return result+(direct.join(' ')===query.join(' ')?20:0);
+    // The short label “Leather jacket” in the dyeing section is not
+    // a better match for an unqualified item than the plain cleaning rate.
+    const dye=criteria.dye || query.some(q=>aliases(q)===aliases('dye'));
+    if(id===2 && !dye && !criteria.shoe && !criteria.bag)result-=Math.min(4,result);
+    if(id===2 && dye)result+=24;
+    if(id===1 && query.includes('sheepskin') && fields.includes('shearling'))result+=18;
+    const exact=direct.join(' ')===query.join(' ');
+    return result+(exact && (id!==2 || dye)?20:0);
   }
   function suggestion({sofa,shoe,repair,cleaning,bag}){
     if(repair)return t('Par šūšanu un remontu jautājiet pieņemšanas punktā Kr. Barona ielā 29/2.','О пошиве и ремонте уточните в пункте на Kr. Barona iela 29/2.','Ask the team at Kr. Barona iela 29/2 about tailoring and repairs.');
@@ -122,10 +140,14 @@ const priceListUI = (() => {
   function open(which=-1,fromLink=false) {
     if(onLeave) onLeave(true);
     if (!fromLink && !isPrice()) {
-      try {history.pushState({tiriPrice:true},'',prefix)}catch{}
+      const current=location.pathname+location.search+location.hash;
+      // Reuse a previously dismissed price entry. Native Back still closes
+      // the dialog; an explicit dismiss never starts async history travel.
+      const method=history.state?.tiriClosed===current?'replaceState':'pushState';
+      try {history[method]({tiriPrice:true,returnHash:location.hash},'',prefix)}catch{}
     }
     const restore=which===-1 && (!fromLink || (history.state?.tiriPrice && location.hash===prefix));
-    if(restore && lastQuery)which=lastQuery;
+    if(restore)which=lastScope;
     let selected = Number.isInteger(which) && keys[which] ? which : -1;
     const catalog=prices.map(([name,items],i)=>({id:i,name:name[L],items:items.map(item=>record(item,i))}));
     const title=t('Cenrādis','Прайс-лист','Price list');
@@ -175,7 +197,7 @@ const priceListUI = (() => {
     modal.setAttribute('aria-labelledby','pt-title');
     const close=modal.querySelector('.close');
     if(close){get('.pt-top').append(close);close.focus({preventScroll:true});}
-    let path='',timer,active=selected;
+    let path='',timer,active=selected,matching=[],criteria;
     const kind=get('.pt-kind'),order=get('.pt-order');
     const leave=(replacing=false)=>{
       clearTimeout(timer);
@@ -183,8 +205,8 @@ const priceListUI = (() => {
       if(label)modal.setAttribute('aria-labelledby',label);
       else modal.removeAttribute('aria-labelledby');
       if(replacing!==true && isPrice()){
-        if(history.state?.tiriPrice)history.back();
-        else syncHash('');
+        const dest=location.pathname+location.search+(history.state?.returnHash||'');
+        try {history.replaceState({tiriClosed:dest},'',dest)}catch{syncHash('')}
       }
       onLeave=null;
     };
@@ -194,7 +216,7 @@ const priceListUI = (() => {
       path=prefix+slug;
       clearTimeout(timer);
       share.textContent=copy;
-      if(!slug.startsWith('?'))syncHash(path);
+      if(!slug.includes('?'))syncHash(path);
       else if(location.hash!==path)syncHash(prefix);
     };
     share.onclick=async()=>{
@@ -206,18 +228,34 @@ const priceListUI = (() => {
         timer=setTimeout(()=>{share.textContent=copy},2300);
       }catch{window.prompt(copy,u.href)}
     };
-    get('.pt-ask').onclick=()=>{
-      const subject=[kind.value?kind.selectedOptions[0].textContent:'',input.value.trim()||catalog[active]?.name].filter(Boolean).join(' · ');
+    function askItem(subject){
       leave();consult('personal',subject)
+    }
+    get('.pt-ask').onclick=()=>{
+      if(criteria.price!==null){
+        if(matching.length===1)return askItem(matching[0]);
+        if(matching.length>1){
+          const hint=get('.pt-choice');
+          hint.hidden=false;
+          body.scrollTop=0;
+          hint.focus({preventScroll:true});
+          return;
+        }
+        // No real item can be inferred from a price without a matching quote.
+        if(!criteria.query.length)return askItem(catalog[active]?.name||'');
+      }
+      const subject=[kind.value?kind.selectedOptions[0].textContent:'',input.value.trim()||catalog[active]?.name].filter(Boolean).join(' · ');
+      askItem(subject)
     };
     function draw(){
       const text=input.value.trim();
       const search=!!(text||kind.value||order.value);
-      const criteria=queryFor(text);
+      criteria=queryFor(text);
       const filter=kind.value;
       if(filter==='clean')criteria.cleaning=true;
+      if(filter==='dye')criteria.dye=true;
       const family=families.find(set=>set.includes(selected))||[];
-      const ids=selected>=0&&!search ? [selected,...family.filter(i=>i!==selected)] : catalog.map(c=>c.id);
+      const ids=selected<0 ? catalog.map(c=>c.id) : search ? [selected] : [selected,...family.filter(i=>i!==selected)];
       const collect=approx=>ids.map(id=>{
         const category=catalog[id];
         const items=category.items.filter(row=>!filter || row[2].some(field=>aliases(field)===aliases(filter)))
@@ -229,62 +267,82 @@ const priceListUI = (() => {
       const fuzzy=!subset.length && criteria.query.some(q=>q.length>=5) && !criteria.repair;
       if(fuzzy)subset=collect(true);
       if(search)subset.sort((a,b)=>b.rank-a.rank);
-      active=search?-1:selected;
-      lastQuery=text;
-      lastKind=filter;
-      lastOrder=order.value;
+      active=selected;
+      if(search || selected<0){
+        lastQuery=text;
+        lastKind=filter;
+        lastOrder=order.value;
+        lastScope=selected;
+      }
       const count=subset.reduce((n,c)=>n+c.items.length,0);
       reset.hidden=!search;
       get('.pt-summary').textContent=search ? (count?(fuzzy?t('Līdzīgi rezultāti','Похожие результаты','Similar matches'):t('Atrasti pakalpojumi','Найдено услуг','Matching services'))+' · '+count:t('Precīza tarifa nav','Точного тарифа нет','No exact price listed')):'';
-      get('.pt-related').innerHTML=selected>=0&&!search?
+      get('.pt-related').innerHTML=selected>=0?
+        (search?'<b>'+escape(catalog[selected].name)+'</b>':'')+
         '<button type="button" data-pt="-1">'+all+'</button>'+family.filter(i=>i!==selected).map(i=>'<button type="button" data-pt="'+i+'">'+escape(catalog[i].name)+'</button>').join(''):'';
-      const rowHTML=([name,value],label='')=>`
-        <div class="row"><span>${label?'<small>'+escape(label)+'</small>':''}<span class="pt-name">${escape(name)}</span></span>${value===null?
-          '<button type="button" class="pt-confirm">'+t('Precizēt','Уточнить','Ask us')+'</button>':
-          '<strong>'+escape(value)+'</strong>'}</div>`;
+      matching=[];
+      const rowHTML=([name,value],category,label='')=>{
+        const item=matching.push(category+' · '+name+(value?' · '+value:''))-1;
+        const desc='<span>'+(label?'<small>'+escape(label)+'</small>':'')+'<span class="pt-name">'+escape(name)+'</span></span>';
+        if(value===null)return '<div class="row">'+desc+'<button type="button" class="pt-confirm" data-for="'+item+'">'+t('Precizēt','Уточнить','Ask us')+'</button></div>';
+        const content=desc+'<strong>'+escape(value)+'</strong>';
+        return criteria.price!==null?'<button type="button" class="row pt-item" data-for="'+item+'">'+content+'</button>':'<div class="row">'+content+'</div>';
+      };
       rows.innerHTML=(order.value ? subset.flatMap(c=>c.items.map(row=>({row,label:c.name,n:numeric(row[1])})))
         .sort((a,b)=>a.n===null?Number(b.n!==null):b.n===null?-1:(a.n-b.n)*Number(order.value))
-        .map(r=>rowHTML(r.row,r.label)).join('') : subset.map(c=>`
+        .map(r=>rowHTML(r.row,r.label,r.label)).join('') : subset.map(c=>`
         <details id="cat${c.id}" data-cat="${c.id}" ${search||c.id===selected?'open':''}>
           <summary>${escape(c.name)}</summary>
-          ${c.items.map(row=>rowHTML(row)).join('')}
+          ${c.items.map(row=>rowHTML(row,c.name)).join('')}
         </details>`).join('')) || `
         <p class="pt-empty">${text && !criteria.query.length && criteria.price===null?t('Ievadiet izstrādājumu vai summu eiro.','Введите название вещи или сумму в евро.','Enter an item or an amount in euros.'):suggestion(criteria)}</p>
         <button type="button" class="pt-all" data-pt="-1">${all}</button>`;
+      if(criteria.price!==null && count>1){
+        const hint=document.createElement('p');
+        hint.className='pt-choice';
+        hint.tabIndex=-1;
+        hint.textContent=t('Lai jautātu meistaram, izvēlieties konkrētu rindu.','Для консультации выберите нужную услугу из списка.','Select a service below to ask the workshop about it.');
+        rows.prepend(hint);
+      }
       body.scrollTop=0;
       const params=new URLSearchParams();
       if(text)params.set('q',text);
       if(filter)params.set('kind',filter);
       if(order.value)params.set('order',order.value);
-      setPath(search?'?'+params:selected>=0?'/'+keys[selected]:'');
+      setPath((selected>=0?'/'+keys[selected]:'')+(search?'?'+params:''));
     }
     body.onclick=event=>{
       const pick=event.target.closest('button[data-pt]');
       if(pick){
         selected=Number(pick.dataset.pt);
-        input.value=kind.value=order.value='';
+        if(pick.matches('.pt-all') && selected<0)input.value=kind.value=order.value='';
         draw();
-        (get('#cat'+selected+' summary')||get('#rows summary')).focus({preventScroll:true});
-      }else if(event.target.closest('.pt-confirm')){const name=event.target.closest('.row').querySelector('.pt-name').textContent;leave();consult('personal',name)}
+        (get('#cat'+selected+' summary')||get('#rows summary')||body).focus({preventScroll:true});
+      }else if(event.target.closest('[data-for]')){
+        askItem(matching[Number(event.target.closest('[data-for]').dataset.for)]);
+      }
       const summary=event.target.closest('#rows summary');
       if(summary && !input.value.trim() && !kind.value){
         const item=summary.parentElement;
         active=item.open?-1:Number(item.dataset.cat);
+        selected=active;
         setPath(item.open?'':'/'+keys[active]);
       }
     };
     kind.onchange=order.onchange=input.oninput=draw;
     input.onkeydown=e=>{if(e.key==='Enter')input.blur();if(e.key==='Escape'){e.preventDefault();modal.close()}};
-    reset.onclick=()=>{input.value=kind.value=order.value='';selected=-1;draw();input.focus()};
+    reset.onclick=()=>{input.value=kind.value=order.value='';draw();input.focus()};
     if(restore){
+      input.value=lastQuery;
       kind.value=lastKind;
       order.value=lastOrder;
     }else if(fromLink){
       const params=new URLSearchParams(location.hash.split('?')[1]||'');
+      input.value=(params.get('q')||'').slice(0,100);
       kind.value=params.get('kind')||'';
       order.value=params.get('order')||'';
     }
-    if(typeof which==='string')input.value=which.slice(0,100);
+
     draw();
   }
   function route(){
@@ -292,9 +350,8 @@ const priceListUI = (() => {
       if(modal.open && modal.querySelector('#tariff'))modal.close();
       return false;
     }
-    const [slug,query]=location.hash.slice(prefix.length).split('?');
-    const q=new URLSearchParams(query).get('q');
-    open(q||keys.indexOf(slug.slice(1)),true);
+    const slug=location.hash.slice(prefix.length).split('?')[0];
+    open(keys.indexOf(slug.slice(1)),true);
     return true;
   }
   return {open,route};
