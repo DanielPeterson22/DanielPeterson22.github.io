@@ -55,7 +55,7 @@ const tiriWorks = (() => {
     return `
       <div class="gw-media">
         <button class="gw-photo" type="button" aria-label="${zoom} — ${item.name}">
-          <span class="gw-pair">${[before(),after()].map((label,i)=>`<span class="gw-side"><img width="512" height="512" loading="lazy" src="${item.key}-${i}.webp" alt="${label} — ${item.name}"><span class="gw-tag">${label}</span></span>`).join('')}</span>
+          <span class="gw-pair">${[before(),after()].map((label,i)=>`<span class="gw-side"><img width="512" height="512" loading="lazy" src="detail-${item.key}-${i}.webp" alt="${label} — ${item.name}"><span class="gw-tag">${label}</span></span>`).join('')}</span>
         </button>
         <div class="gw-credit"><span>${t('AI rekonstrukcija pēc arhīva foto','ИИ-реконструкция по архивным фото','AI reconstruction from archive photos')}</span>
         <button class="gw-enlarge" type="button">${t('Arhīva foto','Открыть оригиналы','View originals')}</button></div>

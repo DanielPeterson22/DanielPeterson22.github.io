@@ -19,3 +19,54 @@
 .mapshot button{display:grid;place-content:center;justify-items:center;gap:12px;width:100%;height:100%;background:#f6f5f2;color:#232323;font:500 15px var(--font);text-decoration:underline;text-underline-offset:5px}
 .mapshot button:before{content:'';width:38px;height:44px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48' fill='none' stroke='%23171717' stroke-width='1.7'%3E%3Cpath d='M20 45S4 28 4 18a16 16 0 1 1 32 0c0 10-16 27-16 27Z'/%3E%3Ccircle cx='20' cy='18' r='6'/%3E%3C/svg%3E")}
 .mapshot button:hover{background:#eeedea}
+
+/* Street portrait and workshop series */
+main>.hero{background:#171717;color:white;max-width:none;grid-template-columns:46% 54%;align-items:center}
+main>.hero .copy{justify-self:start;padding:4vw 2vw 4vw var(--pad);text-align:left}
+main>.hero .copy h1{width:min(26vw,42svh);margin:0}
+main>.hero .copy p{font-size:clamp(29px,3vw,60px);margin:2.6vw 0}
+main>.hero .choices{justify-content:flex-start;gap:clamp(14px,2vw,40px);flex-wrap:wrap}
+main>.hero .choices .link{color:white;text-decoration:underline;text-underline-offset:5px}
+main>.hero .choices .btn{color:#171717;background:white}
+main>.hero .choices .btn:hover{background:#eee}
+main>.hero>.reel{width:100%;height:clamp(410px,min(52vw,77svh),980px);aspect-ratio:auto}
+main>.hero>.reel img{object-fit:cover;object-position:50% 53%}
+main>.hero .reel button{bottom:0;right:0;background:#171717;color:white;box-shadow:none;padding-inline:20px}
+#services .collection article:first-child img{object-position:center 42%}
+#works{background:#f6f6f5}
+#works #gw-panel{align-items:center}
+#works .gw-story{padding-top:0}
+#works .gw-pair{gap:clamp(4px,.55vw,12px)}
+#works .gw-tag{text-align:left;padding:10px 0;font-weight:600}
+#works .gw-credit{border-top:1px solid #ccc;padding-top:10px;margin-top:3px}
+#works .gw-side img{aspect-ratio:1;object-fit:contain}
+@media(min-width:761px) and (max-width:1100px){
+ main>.hero .copy{padding-left:5vw}
+ main>.hero .choices>*{font-size:14px;padding-inline:8px}
+ #works #gw-panel{grid-template-columns:1.55fr 1fr;gap:3.5vw}
+}
+@media(max-width:760px) and (orientation:portrait){
+ main>.hero{display:flex;align-items:stretch}
+ main>.hero>.reel{height:min(89vw,48svh);width:100%}
+ main>.hero .copy{padding:27px var(--pad) 30px}
+ main>.hero .copy h1{width:min(43vw,200px)}
+ main>.hero .copy p{font-size:clamp(24px,6.6vw,32px);margin:17px 0 21px}
+ main>.hero .choices{gap:18px}
+ main>.hero .choices>*{font-size:14px}
+ main>.hero .choices .btn{padding-inline:13px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ main>.hero{display:grid}
+ main>.hero>.reel{height:max(295px,calc(100svh - 76px))}
+ main>.hero .copy{padding:14px 2vw 14px 5vw}
+ main>.hero .copy p{font-size:clamp(19px,3.3vw,29px);margin:14px 0}
+ main>.hero .choices{gap:8px}
+ main>.hero .choices>*{font-size:13px;padding:8px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ main>.hero .copy{display:flex;flex-direction:column;align-items:center;text-align:center}
+ main>.hero .choices{justify-content:center}
+}
+@media(min-width:541px) and (max-width:760px) and (orientation:landscape){
+ main>.hero .copy{display:flex;flex-direction:column;align-items:flex-start}
+}
