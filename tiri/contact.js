@@ -7,7 +7,7 @@ function consult(mode,subject='') {
   const endpoint = location.protocol === 'https:' && document.documentElement.dataset.contact === 'enabled';
   subject = String(subject||'').trim().slice(0,200);
   const key = kind+'|'+subject;
-  const draft = consultDrafts.get(key) || {volume:'',frequency:'',company:'',reply:'',message:'',photos:[],consent:false,busy:false};
+  const draft = consultDrafts.get(key) || {town:'',street:'',extra:'',volume:'',frequency:'',company:'',reply:'',message:'',photos:[],consent:false,busy:false};
   if(subject && !consultDrafts.has(key)) draft.message=t('Vēlos konsultāciju. ','Нужна консультация. ','I would like advice about ')+subject;
   consultDrafts.set(key,draft);
   if (draft.busy && document.getElementById('consult') && modal.open) return;
@@ -32,8 +32,8 @@ function consult(mode,subject='') {
   } catch {}
   const picker=`<div>
         <div class="attachments">
-          <label class="pick">${t('Pievienot foto','Добавить фото','Add photos')}<input type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
-          <small>${limits} · JPG, PNG, WebP</small>
+          <label class="pick">${t('Pievienot foto','Добавить фото','Add photos')}<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple></label>
+          <small>${limits} · JPG, PNG, WebP, HEIC</small>
         </div>
         <div class="previews"></div>
         <div role="status" data-files></div>
@@ -45,14 +45,20 @@ function consult(mode,subject='') {
       <p>${business ? t('Piedāvājam individuālas cenas, pasūtījumu grafiku un transportu uzņēmumiem.','Для компаний предусмотрены индивидуальные цены, условия и транспорт.','We arrange individual rates, service terms and transport for businesses.') : t('Nofotografējiet visu lietu un bojāto vietu tuvplānā. Aptuvenu cenu pateiksim pēc foto, precīzu — pēc apskates darbnīcā.', 'Снимите вещь целиком и повреждение крупным планом. По фото оценим стоимость, точную цену назовём после осмотра в мастерской.', 'Take one photo of the whole item and a close-up of the affected area. We can estimate the cost from photos and confirm it after inspection at the workshop.')}</p>
       ${business ? `<label>${t('Uzņēmuma nosaukums','Название компании','Company name')}<input type="text" name="company" required maxlength="110" autocomplete="organization"></label>
         <div class="orderSpecs">
+          <label>${t('Pilsēta vai novads','Город или край','Town or municipality')}<input type="text" name="town" autocomplete="address-level2" required maxlength="80"></label>
+          <label>${t('Pakalpojuma adrese','Адрес обслуживания','Service address')}<input type="text" name="street" autocomplete="address-line1" required maxlength="160"></label>
+        </div>
+        <small>${t('Adrese vajadzīga transporta izmaksu aprēķinam.','По адресу рассчитаем стоимость перевозки.','We use the address to estimate transport costs.')}</small>
+        <div class="orderSpecs">
           <label>${volume}<input type="text" name="volume" maxlength="48" placeholder="${t('50 kg','50 кг','50 kg')}"></label>
           <label>${frequency}<input type="text" name="frequency" maxlength="64" placeholder="${t('Reizi nedēļā','Раз в неделю','Weekly')}"></label>
         </div>` : ''}
-      ${endpoint ? `<label>${t('Tālrunis vai e-pasts','Телефон или почта','Phone or email')}<input type="text" name="reply" required maxlength="135" autocapitalize="off" spellcheck="false"></label>` : ''}
-      <label>${business ? t('Pakalpojums','Услуга','Service') : t('Ziņa meistaram', 'Сообщение мастеру', 'Message for the specialist')}${endpoint ? '' : ' · '+t('pēc izvēles','по желанию','optional')}
-        <textarea name="message" rows="2" maxlength="${business?520:700}" ${endpoint?'required':''} placeholder="${business ? t('Gultas veļas mazgāšana un gludināšana','Стирка и глажка постельного белья','Washing and pressing bed linen') : t('Piemēram, zamšādas jakai uz piedurknes ir traips.', 'Например, на рукаве замшевой куртки пятно.', 'For example, there’s a stain on my suede jacket sleeve.')}"></textarea>
+      ${endpoint || business ? `<label>${t('Tālrunis vai e-pasts','Телефон или почта','Phone or email')}<input type="text" name="reply" required maxlength="135" autocapitalize="off" spellcheck="false"></label>` : ''}
+      <label>${business ? t('Pakalpojums','Услуга','Service') : t('Ziņa meistaram', 'Сообщение мастеру', 'Message for the specialist')}${endpoint || business ? '' : ' · '+t('pēc izvēles','по желанию','optional')}
+        <textarea name="message" rows="2" maxlength="${business?520:700}" ${endpoint||business?'required':''} placeholder="${business ? t('Gultas veļas mazgāšana un gludināšana','Стирка и глажка постельного белья','Washing and pressing bed linen') : t('Piemēram, zamšādas jakai uz piedurknes ir traips.', 'Например, на рукаве замшевой куртки пятно.', 'For example, there’s a stain on my suede jacket sleeve.')}"></textarea>
       </label>
-      ${endpoint ? `${picker}
+      ${business ? `<label>${t('Papildu informācija (pēc izvēles)','Дополнительно (по желанию)','Additional information (optional)')}<textarea name="extra" rows="2" maxlength="240"></textarea></label>` : ''}
+      ${endpoint ? `<input type="text" name="website" tabindex="-1" aria-hidden="true" autocomplete="off" hidden>${picker}
       <label class="approval"><input type="checkbox" name="consent" required><span>${t('Piekrītu, ka Tīri.lv apstrādā manus datus un foto, lai atbildētu uz šo pieprasījumu.','Согласен на обработку моих данных и фото компанией Tīri.lv для ответа на запрос.','I agree to Tīri.lv using my details and photos to respond to this enquiry.')}</span></label>
       ` : alternatives}
       <div data-notice role="status" tabindex="-1"></div>
@@ -86,14 +92,14 @@ function consult(mode,subject='') {
     }
   };
   function sync() {
-    for(const name of ['message','company','reply','volume','frequency']) if(fields[name]) draft[name] = fields[name].value;
+    for(const name of ['message','company','reply','town','street','extra','volume','frequency']) if(fields[name]) draft[name] = fields[name].value;
     if(fields.consent) draft.consent = fields.consent.checked;
   }
-  for(const name of ['message','company','reply','volume','frequency']) if(fields[name]) fields[name].value = draft[name];
+  for(const name of ['message','company','reply','town','street','extra','volume','frequency']) if(fields[name]) fields[name].value = draft[name];
   if(fields.consent) fields.consent.checked = draft.consent;
-  root.oninput = e => {sync(); e.target.setCustomValidity?.(''); notice.textContent = '';};
+  root.oninput = e => {draft.id=null;sync(); e.target.setCustomValidity?.(''); notice.textContent = '';};
   const description = () => [draft.message.trim(),draft.volume.trim() && volume+' '+draft.volume.trim(),draft.frequency.trim() && frequency+' '+draft.frequency.trim()].filter(Boolean).join('\n');
-  const text = () => [title,draft.company.trim(),draft.reply.trim(),description()].filter(Boolean).join('\n');
+  const text = () => [title,draft.company.trim(),business && t('Adrese','Адрес','Address')+' · '+draft.town.trim()+', '+draft.street.trim(),draft.reply.trim(),description(),draft.extra.trim()].filter(Boolean).join('\n');
   const payload = () => ({files:draft.photos.map(p=>p.file),text:text()});
   const share = get('[data-share]');
   if(share) share.onclick=async()=>{
@@ -120,13 +126,16 @@ function consult(mode,subject='') {
       image.alt=t('Foto','Фото','Photo')+' '+(i+1);
       image.onerror=()=>{
         if (!btn.isConnected) return;
+        if(/\.hei[cf]$/i.test(file.name)||/^image\/hei[cf]/.test(file.type)){
+          image.remove();btn.prepend('HEIC');return;
+        }
         btn.click();
         get('[data-files]').textContent=t('Neizdevās atvērt foto. Izvēlieties citu failu.','Фото не открылось. Выберите другой файл.','Could not display this photo. Choose another file.');
       };
       image.src = url;
       btn.onclick = () => {
         URL.revokeObjectURL(url);
-        draft.photos.splice(i,1);
+        draft.id=null;draft.photos.splice(i,1);
         get('[data-files]').textContent='';
         renderPhotos();
         get('input[type=file]').focus();
@@ -141,8 +150,8 @@ function consult(mode,subject='') {
     const error = get('[data-files]');
     error.textContent='';
     if(!files.length) return;
-    if(files.some(file=>!file.size || !['image/jpeg','image/png','image/webp'].includes(file.type))) {
-      error.textContent=t('Izvēlieties JPG, PNG vai WebP foto.','Выберите фото JPG, PNG или WebP.','Choose JPG, PNG or WebP photos.');
+    if(files.some(file=>!file.size || (!['image/jpeg','image/png','image/webp','image/heic','image/heif'].includes(file.type) && !/\.hei[cf]$/i.test(file.name)))) {
+      error.textContent=t('Izvēlieties JPG, PNG, WebP vai HEIC foto.','Выберите фото JPG, PNG, WebP или HEIC.','Choose JPG, PNG, WebP or HEIC photos.');
       return;
     }
     const all = [...draft.photos.map(p=>p.file), ...files];
@@ -154,14 +163,14 @@ function consult(mode,subject='') {
       error.textContent=t('Foto jau ir pievienots. Izvēlieties citus foto.','Фото уже добавлено. Выберите другие фотографии.','Photo already added. Select different photos.');
       return;
     }
-    for(const file of files) draft.photos.push({file,url:URL.createObjectURL(file)});
+    draft.id=null;for(const file of files) draft.photos.push({file,url:URL.createObjectURL(file)});
     renderPhotos();
   };
   if(input) renderPhotos();
   function valid() {
     sync();
     const required = t('Lūdzu, aizpildiet šo lauku.','Заполните это поле.','Please fill out this field.');
-    for(const name of ['company','reply','message','consent']) {
+    for(const name of ['company','town','street','reply','message','consent']) {
       const field = fields[name];
       if(!field || !field.required) continue;
       let error = '';
@@ -192,8 +201,8 @@ function consult(mode,subject='') {
   }
   get('[data-clear]').onclick = () => {
     clearDraft();
-    draft.message=draft.company=draft.reply=draft.frequency=draft.volume='';
-    draft.photos=[];draft.consent=false;
+    draft.message=draft.town=draft.street=draft.extra=draft.company=draft.reply=draft.frequency=draft.volume='';
+    draft.photos=[];draft.consent=false;draft.id=null;
     consultDrafts.set(key,draft);
     consult(kind,subject);
     document.querySelector('#consult textarea').focus();
@@ -209,8 +218,8 @@ function consult(mode,subject='') {
     if (!endpoint) { get('[data-wa]').click(); return; }
     if (!valid()) return;
     const data = new FormData(root);
-    data.set('message',description());
-    data.delete('volume');data.delete('frequency');
+    data.set('message',draft.message.trim());
+    draft.id = draft.id || crypto.randomUUID(); data.set('request_id',draft.id);
     data.set('kind',kind);
     data.set('lang',t('lv','ru','en'));
     for(const {file} of draft.photos) data.append('photos[]',file);
@@ -223,17 +232,18 @@ function consult(mode,subject='') {
     modal.onclick=null;
     notice.textContent=t('Nosūtām…','Отправляем…','Sending…');
     const controller = new AbortController();
-    const timer=setTimeout(()=>controller.abort(),30000);
+    const timer=setTimeout(()=>controller.abort(),60000);
     try {
-      const response = await fetch('/contact.php',{method:'POST',body:data,mode:'same-origin',credentials:'omit',redirect:'error',signal:controller.signal});
-      if(!response.ok || (await response.json()).accepted !== true) throw Error();
+      const response = await fetch('/api/contact',{method:'POST',body:data,mode:'same-origin',credentials:'omit',redirect:'error',signal:controller.signal});
+      const result=await response.json();
+      if(!response.ok || result.accepted !== true) throw Error(String(response.status));
       clearDraft();
       track('accepted');
       if(document.getElementById('consult')===root) {
         root.innerHTML=`<h2>${t('Paldies!','Спасибо!','Thank you!')}</h2><p role="status">${t('Jūsu pieprasījums pieņemts nosūtīšanai.','Заявка принята к отправке.','Your enquiry has been accepted for delivery.')}</p>`;
       }
-    } catch {
-      notice.textContent=t('Nosūtīšanu nevarēja apstiprināt. Izmantojiet WhatsApp vai e-pastu.', 'Не удалось подтвердить отправку. Напишите в WhatsApp или по почте.', 'We could not confirm submission. Please use WhatsApp or email.');
+    } catch (error) {
+      notice.textContent=error.message==='415' ? t('Neizdevās nolasīt foto. Izmēģiniet JPG.','Не удалось прочитать фото. Попробуйте JPG.','Cannot read the photo. Try JPG.') : t('Nosūtīšanu nevarēja apstiprināt. Izmantojiet WhatsApp vai e-pastu.', 'Не удалось подтвердить отправку. Напишите в WhatsApp или по почте.', 'We could not confirm submission. Please use WhatsApp or email.');
       get('details').open=true;
       notice.focus();
     } finally {

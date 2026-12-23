@@ -86,12 +86,29 @@ document.querySelectorAll('[data-map]').forEach((a,i)=>a.onclick=()=>{
  const title=a.closest('article').querySelector('h3').textContent
  openPanel(`<h2>${title}</h2><iframe title="${title}" referrerpolicy="no-referrer-when-downgrade" src="${maps[i].replace('!1sru!2slv','!1s'+document.documentElement.lang+'!2slv')}" allowfullscreen></iframe>${a.nextElementSibling.outerHTML}`)
 })
+function holidayInRiga(day) {
+ if (/-(12-(24|25|26|31)|01-01|05-01|05-04|06-23|06-24|11-18)$/.test(day)) return true;
+ const year=Number(day.slice(0,4)),floor=Math.floor;
+ const a=year%19,b=floor(year/100),c=year%100,d=floor(b/4),e=b%4,f=floor((b+8)/25),g=floor((b-f+1)/3);
+ const h=(19*a+b-d-g+15)%30,i=floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=floor((a+11*h+22*l)/451);
+ const n=h+l-7*m+114, easter=Date.UTC(year,floor(n/31)-1,n%31+1);
+ if([-2,0,1,49].includes((Date.parse(day)-easter)/86400000))return true;
+ return ['05-04','11-18'].some(md=>{
+   const t=Date.parse(year+'-'+md), weekday=new Date(t).getUTCDay();
+   return (weekday===0||weekday===6) && Date.parse(day)===t+86400000*(weekday===0?1:2);
+ });
+}
 function clock(now=new Date()){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Riga',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(now).map(p=>[p.type,p.value]))
  document.querySelectorAll('[data-hours]').forEach((el,i)=>{
- const open=!['Sun','Sat'].includes(parts.weekday)&&+parts.hour>=9+i&&+parts.hour<18
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Riga'}).format(now);
+ const rule=window.TIRI_HOURS?.[day]?.[i];
+ const open=rule!==undefined ? rule!==null && +parts.hour>=rule[0] && +parts.hour<rule[1] : !['Sun','Sat'].includes(parts.weekday)&&+parts.hour>=9+i&&+parts.hour<18
  el.classList.toggle('open',open)
- el.textContent=open?t('Pēc grafika atvērts līdz 18.00','По графику открыто до 18:00','Scheduled open until 18:00'):t('Pēc grafika slēgts','По графику закрыто','Scheduled closed')
+ const holiday=rule===undefined && holidayInRiga(day)
+ if(holiday)el.classList.remove('open')
+ el.textContent=holiday ? t('Svētku diena · lūdzam piezvanīt','Праздничный день · уточните по телефону','Holiday · please call') : open?t('Pēc grafika atvērts līdz 18.00','По графику открыто до 18:00','Scheduled open until 18:00'):t('Pēc grafika slēgts','По графику закрыто','Scheduled closed')
+ if(rule && open)el.textContent=el.textContent.replace('18.00',rule[1]+'.00').replace('18:00',rule[1]+':00')
  })
 }
 clock();setInterval(clock,60000)
