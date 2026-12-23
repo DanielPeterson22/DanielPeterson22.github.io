@@ -5,7 +5,7 @@ const tiriWorks = (() => {
       {
         tab:t('Soma','Сумка','Handbag'),
         name:t('Bēša Saint Laurent soma','Бежевая сумка Saint Laurent','Beige Saint Laurent handbag'),
-        body:t('Gaišajā ādā redzamas lietošanas pēdas gar šuvēm. Otrajā foto tuvplānā redzama somas mala pēc apstrādes.','На сгибах и вдоль швов светлой сумки видны следы носки. На втором снимке можно рассмотреть край клапана после обработки.','The folds and seams show how the pale leather has worn. The second image shows the edge of the flap after treatment.'),
+        body:t('Gaišajā ādā redzamas lietošanas pēdas gar šuvēm. Arhīva foto tuvplānā redzama somas mala pēc apstrādes.','На сгибах и вдоль швов светлой сумки видны следы носки. На архивном фото можно рассмотреть край клапана после обработки.','The folds and seams show how the pale leather has worn. The archive photo shows the edge of the flap after treatment.'),
         key:'handbag', overview:'work-handbag.webp', source:'maza-somina.jpg', wide:true, category:2,
         rate:t('Somu krāsošana','Покраска сумок','Bag dyeing'), row:'Soma'
       },
@@ -33,7 +33,7 @@ const tiriWorks = (() => {
       {
         tab:t('Dīvāns','Диван','Sofa'),
         name:t('Ādas dīvāns','Кожаный диван','Leather sofa'),
-        body:t('Gaišā dīvāna sēdvieta un roku balsts pirms un pēc atjaunošanas. Apskatiet tuvplānā, kā mainījies ādas tonis uz roku balsta.','Сиденье и подлокотник светлого дивана до и после восстановления. На крупном плане заметно, как изменился оттенок кожи на подлокотнике.','The seat and armrest of a light leather sofa before and after restoration. The close-up shows the change in tone on the armrest.'),
+        body:t('Gaišā dīvāna sēdvieta un roku balsts pirms un pēc atjaunošanas. Apskatiet tuvplānā, kā mainījies ādas tonis uz roku balsta.','Сиденье и подлокотник светлого дивана до и после восстановления. На архивном снимке заметно, как изменился оттенок кожи на подлокотнике.','The seat and armrest of a light leather sofa before and after restoration. The archive photo shows the change in tone on the armrest.'),
         key:'sofa', overview:'work-sofa.webp', source:'gallery-balts-divans.webp', wide:true, category:10,
         rate:t('Divvietīga dīvāna krāsošana','Покраска двухместного дивана','Two-seater sofa dyeing'), row:'Divvietīgs dīvāns'
       }
@@ -54,11 +54,11 @@ const tiriWorks = (() => {
     const zoom=t('Palielināt attēlu','Увеличить фото','Enlarge photos');
     return `
       <div class="gw-media">
-        <figure class="gw-overview"><img src="${item.overview}" width="502" height="502" loading="lazy" decoding="async" alt="${item.name}">
-          <figcaption>${t('AI veidots kopskats pēc arhīva foto','Общий вид · ИИ-реконструкция по архивным фото','Full view · AI reconstruction from archive photos')}</figcaption></figure>
-        <button class="gw-photo" type="button" aria-label="${zoom} — ${item.name}">${pair(item)}</button>
-        <div class="gw-credit"><span>${credit()}</span>
-        <button class="gw-enlarge" type="button">${zoom}</button></div>
+        <button class="gw-photo" type="button" aria-label="${zoom} — ${item.name}">
+          <span class="gw-pair">${[before(),after()].map((label,i)=>`<span class="gw-side"><img width="512" height="512" loading="lazy" src="${item.key}-${i}.webp" alt="${label} — ${item.name}"><span class="gw-tag">${label}</span></span>`).join('')}</span>
+        </button>
+        <div class="gw-credit"><span>${t('AI rekonstrukcija pēc arhīva foto','ИИ-реконструкция по архивным фото','AI reconstruction from archive photos')}</span>
+        <button class="gw-enlarge" type="button">${t('Arhīva foto','Открыть оригиналы','View originals')}</button></div>
       </div>
       <div class="gw-story">
         <h3>${item.name}</h3>
@@ -127,7 +127,7 @@ const tiriWorks = (() => {
       });
     }
     const chosen=items().findIndex(item=>item.key===new URL(location.href).searchParams.get('work'));
-    if(chosen>=0)show(chosen,false,false);
+    show(Math.max(0,chosen),false,false);
     let start=null, lastSwipe=-Infinity;
     root.addEventListener('keydown',e=>{
       if(!e.target.matches('[role=tab]'))return;
