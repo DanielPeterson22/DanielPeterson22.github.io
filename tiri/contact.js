@@ -40,7 +40,7 @@ function consult(mode,subject='') {
       </div>
 `;
   openPanel(`
-    <form id="consult" autocomplete="off" novalidate>
+    <form id="consult" method="post" autocomplete="off" novalidate>
       <h2>${title}</h2>
       <p>${business ? t('Piedāvājam individuālas cenas, pasūtījumu grafiku un transportu uzņēmumiem.','Для компаний предусмотрены индивидуальные цены, условия и транспорт.','We arrange individual rates, service terms and transport for businesses.') : t('Nofotografējiet visu lietu un bojāto vietu tuvplānā. Aptuvenu cenu pateiksim pēc foto, precīzu — pēc apskates darbnīcā.', 'Снимите вещь целиком и повреждение крупным планом. По фото оценим стоимость, точную цену назовём после осмотра в мастерской.', 'Take one photo of the whole item and a close-up of the affected area. We can estimate the cost from photos and confirm it after inspection at the workshop.')}</p>
       ${business ? `<label>${t('Uzņēmuma nosaukums','Название компании','Company name')}<input type="text" name="company" required maxlength="110" autocomplete="organization"></label>
@@ -177,7 +177,7 @@ function consult(mode,subject='') {
       if(name==='consent') {
         if(!draft.consent) error = t('Nepieciešama piekrišana.','Подтвердите согласие.','Please confirm your consent.');
       } else if(!draft[name].trim()) error=required;
-      else if(name==='reply' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.reply.trim()) && !/^\+?[0-9]{7,15}$/.test(draft.reply.replace(/[ ()-]/g,''))) {
+      else if(name==='reply' && !/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,63}$/.test(draft.reply.trim()) && !/^\+?[0-9]{7,15}$/.test(draft.reply.trim().replace(/[ ()-]/g,''))) {
         error=t('Pārbaudiet tālruni vai e-pastu.','Проверьте телефон или почту.','Check your phone number or email.');
       }
       field.setCustomValidity(error);
@@ -219,7 +219,10 @@ function consult(mode,subject='') {
     if (!valid()) return;
     const data = new FormData(root);
     data.set('message',draft.message.trim());
-    draft.id = draft.id || crypto.randomUUID(); data.set('request_id',draft.id);
+    draft.id = draft.id || (crypto.randomUUID?.() || 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{
+      const n=crypto.getRandomValues(new Uint8Array(1))[0]&15;
+      return (c==='x'?n:(n&3)|8).toString(16);
+    })); data.set('request_id',draft.id);
     data.set('kind',kind);
     data.set('lang',t('lv','ru','en'));
     for(const {file} of draft.photos) data.append('photos[]',file);
@@ -243,7 +246,7 @@ function consult(mode,subject='') {
         root.innerHTML=`<h2>${t('Paldies!','Спасибо!','Thank you!')}</h2><p role="status">${t('Jūsu pieprasījums pieņemts nosūtīšanai.','Заявка принята к отправке.','Your enquiry has been accepted for delivery.')}</p>`;
       }
     } catch (error) {
-      notice.textContent=error.message==='415' ? t('Neizdevās nolasīt foto. Izmēģiniet JPG.','Не удалось прочитать фото. Попробуйте JPG.','Cannot read the photo. Try JPG.') : t('Nosūtīšanu nevarēja apstiprināt. Izmantojiet WhatsApp vai e-pastu.', 'Не удалось подтвердить отправку. Напишите в WhatsApp или по почте.', 'We could not confirm submission. Please use WhatsApp or email.');
+      notice.textContent=error.message==='429' ? t('Pārāk daudz pieprasījumu. Mēģiniet pēc 10 minūtēm vai sazinieties ar mums.','Слишком много попыток. Повторите через 10 минут или свяжитесь с нами.','Too many attempts. Try again in 10 minutes or contact us directly.') : error.message==='415' ? t('Neizdevās nolasīt foto. Izmēģiniet JPG.','Не удалось прочитать фото. Попробуйте JPG.','Cannot read the photo. Try JPG.') : t('Nosūtīšanu nevarēja apstiprināt. Izmantojiet WhatsApp vai e-pastu.', 'Не удалось подтвердить отправку. Напишите в WhatsApp или по почте.', 'We could not confirm submission. Please use WhatsApp or email.');
       get('details').open=true;
       notice.focus();
     } finally {

@@ -2,7 +2,8 @@ const maps=["https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2175.55472408
 const $=s=>document.querySelector(s), modal=$('#modal'), L=['lv','ru','en'].indexOf(document.documentElement.lang),t=(...a)=>a[L]
 function openPanel(html){
  modal.removeAttribute('aria-labelledby')
- modal.innerHTML=`<button class="close" type="button" aria-label="${t('Aizvērt','Закрыть','Close')}" onclick="modal.close()">×</button>${html}`
+ modal.innerHTML=`<button class="close" type="button" aria-label="${t('Aizvērt','Закрыть','Close')}">×</button>${html}`
+ modal.querySelector('.close').onclick=()=>modal.close()
  modal.setAttribute('aria-label',modal.querySelector('h2')?.textContent||'Tīri.lv')
  if(!modal.open)modal.showModal()
  modal.scrollTop=0; modal.querySelector('.close').focus({preventScroll:true})
@@ -81,7 +82,17 @@ document.querySelectorAll('.collection article, .servicePage, .places article').
   if(label)control.setAttribute('aria-label',label+' · '+heading)
  })
 })
-document.querySelectorAll('button[onclick^="tariff("],button[onclick^="consult("],button[data-map],button[onclick^="privacy("]').forEach(control=>control.setAttribute('aria-haspopup','dialog'))
+document.querySelectorAll('button[data-action],button[data-map]').forEach(control=>{
+ const {action,category}=control.dataset
+ if(action!=='menu')control.setAttribute('aria-haspopup','dialog')
+ const actions={
+  menu:()=>toggleMenu(), prices:()=>tariff(Number(category)), privacy:()=>privacy(),
+  personal:()=>consult(), business:()=>consult('business'),
+  service:()=>consult('personal',document.querySelector('h1').textContent),
+  sofa:()=>consult('personal',control.closest('.sofa').querySelector('h2').textContent)
+ }
+ if(action)control.addEventListener('click',actions[action])
+})
 document.querySelectorAll('[data-map]').forEach((a,i)=>a.onclick=()=>{
  const title=a.closest('article').querySelector('h3').textContent
  openPanel(`<h2>${title}</h2><iframe title="${title}" referrerpolicy="no-referrer-when-downgrade" src="${maps[i].replace('!1sru!2slv','!1s'+document.documentElement.lang+'!2slv')}" allowfullscreen></iframe>${a.nextElementSibling.outerHTML}`)
