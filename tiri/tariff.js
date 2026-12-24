@@ -166,6 +166,7 @@ const priceListUI = (() => {
           </div>
         </div>
         <div class="pt-body" tabindex="0" role="region" aria-label="${title}">
+          <div class="pt-card"><strong>${escape(document.body.dataset.cardLine)}</strong><small>${escape(document.body.dataset.cardNote)}</small></div>
           <details class="pt-info">
             <summary>${t('Piemaksas līdz 50%, atlaides un termiņi','Доплаты до 50%, скидки и сроки','Surcharges up to 50%, discounts and timing')}</summary>
             <ul>${notes[L].split(/\.\s+/).map(line=>'<li>'+escape(line.replace(/\.$/,''))+'.</li>').join('')}</ul>

@@ -87,3 +87,12 @@
 #tariff .pt-choice{font:500 14px/1.5 var(--font);padding:10px 12px;color:var(--ink);background:#f4f4f4;margin:8px 0}
 #tariff .pt-choice:focus{outline:1px solid var(--ink)}
 #tariff .pt-footer .btn:focus-visible{outline-color:white}
+
+#client-card{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;margin-top:clamp(28px,4vw,60px);padding:24px 0;border-block:1px solid var(--line);scroll-margin-top:12px}
+#client-card h2{margin:0;font-size:clamp(30px,3vw,54px);line-height:1.15}
+#client-card strong,.pt-card strong{display:block;font-weight:600;color:var(--accent)}
+#client-card small,.pt-card small{display:block;color:#535353;font-size:14px;line-height:1.45;margin-top:4px}
+#tariff .pt-card{padding:14px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+#tariff .pt-card small{font-size:13px}
+.card-print{margin-inline:var(--pad)}
+@media(max-width:720px){#client-card{grid-template-columns:1fr;gap:12px;padding:20px 0}}
