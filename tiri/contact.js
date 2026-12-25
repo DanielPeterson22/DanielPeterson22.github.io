@@ -15,7 +15,7 @@ function consult(mode,subject='') {
   const title = business ? t('Uzņēmumiem','Для компаний','Business enquiry') : t('Konsultācija pēc foto','Консультация по фото','Photo consultation');
   const limits = t('Līdz 3 foto, kopā līdz 8 MB','До 3 фото, всего до 8 МБ','Up to 3 photos, 8 MB total');
   const manual = t('Pievienojiet foto WhatsApp vai e-pastā pirms nosūtīšanas.','Прикрепите фото в WhatsApp или письме перед отправкой.','Attach your photos in WhatsApp or your email app before sending.');
-  const volume=t('Apjoms','Объём','Volume');
+  const volume=t('Apjoms (kg mēnesī)','Объём (кг в месяц)','Volume (kg per month)');
   const frequency=t('Biežums','Частота','Frequency');
   const alternatives = `
     <div class="via">
@@ -50,7 +50,7 @@ function consult(mode,subject='') {
         </div>
         <small>${t('Adrese vajadzīga transporta izmaksu aprēķinam.','По адресу рассчитаем стоимость перевозки.','We use the address to estimate transport costs.')}</small>
         <div class="orderSpecs">
-          <label>${volume}<input type="text" name="volume" maxlength="48" placeholder="${t('50 kg','50 кг','50 kg')}"></label>
+          <label>${volume}<input type="text" name="volume" maxlength="48" placeholder="${t('50 kg mēnesī','50 кг в месяц','50 kg per month')}"></label>
           <label>${frequency}<input type="text" name="frequency" maxlength="64" placeholder="${t('Reizi nedēļā','Раз в неделю','Weekly')}"></label>
         </div>` : ''}
       ${endpoint || business ? `<label>${t('Tālrunis vai e-pasts','Телефон или почта','Phone or email')}<input type="text" name="reply" required maxlength="135" autocapitalize="off" spellcheck="false"></label>` : ''}
