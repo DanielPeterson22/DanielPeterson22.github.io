@@ -9,16 +9,3 @@ document.querySelectorAll('.reel').forEach(box=>{
   box.classList.toggle('second',second);
  };
 });
-document.querySelectorAll('.mapshot').forEach(box=>{
- const button=document.createElement('button');
- button.type='button';
- button.textContent=t('Atvērt karti','Открыть карту','Open map');
- button.onclick=()=>{
-  const frame=box.querySelector('iframe');
-  frame.src=maps[1].replace('!1sru!2slv','!1s'+document.documentElement.lang+'!2slv');
-  frame.hidden=false;
-  button.remove();
- };
- box.querySelector('iframe').hidden=true;
- box.append(button);
-});
